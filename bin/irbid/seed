@@ -1,0 +1,347 @@
+#!/usr/bin/env perl
+#
+# Seed the Irbid pilot: bodies, categories (with Arabic names and time
+# limits), report states, demo staff users and sample reports.
+#
+#   bin/irbid/seed            # dry run, rolls back
+#   bin/irbid/seed --commit   # write to the database
+#   bin/irbid/seed --commit --no-reports   # setup only, no sample reports
+#
+# Safe to re-run: bodies, categories, states and users are updated in place.
+# Sample reports are only created when no Irbid reports exist yet.
+
+use strict;
+use warnings;
+use v5.14;
+use utf8;
+
+BEGIN {
+    use File::Basename qw(dirname);
+    use File::Spec;
+    my $d = dirname(File::Spec->rel2abs($0));
+    require "$d/../../setenv.pl";
+}
+
+use DateTime;
+use Getopt::Long::Descriptive;
+use Path::Tiny;
+use FixMyStreet;
+use FixMyStreet::DB;
+use FixMyStreet::App::Model::PhotoSet;
+
+binmode STDOUT, ':utf8';
+
+my ($opt, $usage) = describe_options(
+    '%c %o',
+    [ 'commit', 'Actually write to the database' ],
+    [ 'no-reports', 'Do not create sample reports' ],
+    [ 'password=s', 'Password for the demo staff users', { default => 'irbid-demo-2026' } ],
+    [ 'help', 'Print usage and exit', { shortcircuit => 1 } ],
+);
+print($usage->text), exit if $opt->help;
+
+my $schema = FixMyStreet::DB->schema;
+my $db = $schema->storage;
+$db->txn_begin;
+say $opt->commit ? 'Committing to the database' : 'DRY RUN: nothing will be saved (use --commit)';
+
+my $EVERYWHERE = 161;   # The Fake MapIt's single area; see conf/general.yml-irbid
+my $COBRAND = 'irbid';
+
+# ---------------------------------------------------------------- bodies
+
+my %BODIES = (
+    gim => { en => 'Greater Irbid Municipality', ar => 'بلدية إربد الكبرى' },
+    ywc => { en => 'Yarmouk Water Company', ar => 'شركة مياه اليرموك' },
+    pwd => { en => 'Public Works directorate (Irbid)', ar => 'مديرية الأشغال العامة في إربد' },
+    jsc => { en => 'Irbid Joint Services Council', ar => 'مجلس الخدمات المشتركة لمحافظة إربد' },
+);
+
+my %body;
+foreach my $key (qw(gim ywc pwd jsc)) {
+    my $b = $schema->resultset('Body')->find_or_new({ name => $BODIES{$key}{en} });
+    $b->cobrand($COBRAND);
+    $b->send_method('Email');
+    $b->deleted(0);
+    $b->in_storage ? $b->update : $b->insert;
+    $b->body_areas->find_or_create({ area_id => $EVERYWHERE });
+    $b->add_translation_for('name', 'ar', $BODIES{$key}{ar});
+    $body{$key} = $b;
+    say "Body: $BODIES{$key}{en} (id ", $b->id, ')';
+}
+
+# ---------------------------------------------------------------- categories
+#
+# The municipality receives all three pilot categories. The other bodies get
+# staff-only versions of the categories they handle, so a coordinator can
+# reassign a report by changing its category; residents never see them.
+# Email addresses are placeholders: set the real ones in the admin
+# (Bodies > body > category) before going live.
+
+my @CATEGORIES = (
+    { body => 'gim', key => 'pothole', state => 'confirmed', sla => 168,
+      en => 'Potholes and road damage', ar => 'حفر وتلف الطرق',
+      email => 'roads@gim.irbid.example' },
+    { body => 'gim', key => 'drain', state => 'confirmed', sla => 72,
+      en => 'Blocked or broken rainwater drains', ar => 'مصارف مياه الأمطار',
+      email => 'drains@gim.irbid.example' },
+    { body => 'gim', key => 'waste', state => 'confirmed', sla => 48,
+      en => 'Waste piles / missed collection', ar => 'تجمع النفايات',
+      email => 'cleaning@gim.irbid.example' },
+    { body => 'pwd', key => 'pothole', state => 'staff', sla => 168,
+      en => 'Potholes and road damage (Public Works)', ar => 'حفر وتلف الطرق (الأشغال العامة)',
+      email => 'roads@pwd.irbid.example' },
+    { body => 'ywc', key => 'drain', state => 'staff', sla => 72,
+      en => 'Blocked or broken rainwater drains (Yarmouk Water)', ar => 'مصارف مياه الأمطار (مياه اليرموك)',
+      email => 'operations@ywc.irbid.example' },
+    { body => 'jsc', key => 'waste', state => 'staff', sla => 48,
+      en => 'Waste piles / missed collection (Joint Services Council)', ar => 'تجمع النفايات (مجلس الخدمات المشتركة)',
+      email => 'waste@jsc.irbid.example' },
+);
+
+my %contact;
+foreach my $c (@CATEGORIES) {
+    my $contact = $schema->resultset('Contact')->find_or_new({
+        body_id => $body{$c->{body}}->id, category => $c->{en},
+    });
+    $contact->email($c->{email}) unless $contact->in_storage;
+    $contact->state($c->{state});
+    $contact->editor('bin/irbid/seed');
+    $contact->whenedited(\'current_timestamp');
+    $contact->note('Irbid pilot setup');
+    # Time limit in hours before the overdue job alerts the coordinator,
+    # editable in the admin category form.
+    $contact->set_extra_metadata(irbid_sla_hours => $c->{sla})
+        unless $contact->get_extra_metadata('irbid_sla_hours');
+    $contact->set_extra_metadata(irbid_category_key => $c->{key});
+    $contact->in_storage ? $contact->update : $contact->insert;
+    $contact->add_translation_for('category', 'ar', $c->{ar});
+    $contact{"$c->{body}:$c->{key}"} = $contact;
+    say "  Category: $c->{en} -> $c->{email} [$c->{state}, $c->{sla}h]";
+}
+
+# ---------------------------------------------------------------- states
+#
+# Report lifecycle (labels are FixMyStreet's internal names):
+#   confirmed (new)      -> investigating (under review) -> in progress (assigned)
+#   -> fixed (awaiting the reporter's confirmation) -> closed
+#   Rejections: not responsible, duplicate, unable to fix, insufficient information
+
+my %STATES = (
+    # label => [ type, English name, Arabic name ]
+    'investigating' => [ 'open', 'Under review', 'قيد المراجعة' ],
+    'in progress' => [ 'open', 'In progress', 'قيد التنفيذ' ],
+    'fixed' => [ 'fixed', 'Fixed', 'تم الإصلاح' ],
+    'not responsible' => [ 'closed', 'Rejected: not our responsibility', 'مرفوض: ليس من اختصاص الجهة' ],
+    'duplicate' => [ 'closed', 'Rejected: duplicate', 'مرفوض: بلاغ مكرر' ],
+    'unable to fix' => [ 'closed', 'Rejected: cannot be fixed', 'مرفوض: لا يمكن معالجته' ],
+    'insufficient information' => [ 'closed', 'Rejected: not enough information', 'مرفوض: معلومات غير كافية' ],
+);
+# Hard-coded core states (ids -1 and -2) can still be translated.
+my %HARDCODED = ( -1 => 'جديد', -2 => 'مغلق' );
+
+my $state_rs = $schema->resultset('State');
+foreach my $label (sort keys %STATES) {
+    my ($type, $en, $ar) = @{$STATES{$label}};
+    my $s = $state_rs->find_or_new({ label => $label });
+    $s->type($type);
+    $s->name($en);
+    $s->in_storage ? $s->update : $s->insert;
+    $s->add_translation_for('name', 'ar', $ar);
+}
+foreach my $id (keys %HARDCODED) {
+    $schema->resultset('Translation')->update_or_create({
+        tbl => 'state', object_id => $id, col => 'name', lang => 'ar', msgstr => $HARDCODED{$id},
+    }, { key => 'translation_tbl_object_id_col_lang_key' });
+}
+# Core states the pilot does not use; only removed if no report uses them.
+foreach my $label ('planned', 'action scheduled', 'internal referral', 'cancelled') {
+    my $s = $state_rs->find({ label => $label }) or next;
+    next if $schema->resultset('Problem')->search({ state => $label })->count;
+    $s->delete;
+}
+$state_rs->clear;
+say 'States: ', join(', ', sort keys %STATES);
+
+# ---------------------------------------------------------------- staff
+
+my @COORDINATOR_PERMS = qw(
+    moderate report_edit report_edit_category report_edit_priority
+    report_inspect report_mark_private report_view_private planned_reports
+    contribute_as_another_user contribute_as_body assign_report_to_user
+    view_body_contribute_details user_edit template_edit view_dashboard
+);
+my @SUPERVISOR_PERMS = qw(
+    report_inspect report_view_private view_body_contribute_details view_dashboard
+);
+
+my %role;
+foreach ([ 'Coordinator', \@COORDINATOR_PERMS ], [ 'Supervisor', \@SUPERVISOR_PERMS ]) {
+    my ($name, $perms) = @$_;
+    my $r = $schema->resultset('Role')->find_or_new({ body_id => $body{gim}->id, name => $name });
+    $r->permissions($perms);
+    $r->in_storage ? $r->update : $r->insert;
+    $role{$name} = $r;
+}
+
+my @USERS = (
+    { email => 'coordinator@irbid.example', name => 'منسق البلاغات (تجريبي)', role => 'Coordinator' },
+    { email => 'supervisor@irbid.example', name => 'المشرف (تجريبي)', role => 'Supervisor' },
+);
+foreach my $u (@USERS) {
+    my $user = $schema->resultset('User')->find_or_new({ email => $u->{email} });
+    $user->name($u->{name});
+    $user->email_verified(1);
+    $user->from_body($body{gim}->id);
+    $user->password($opt->password) unless $user->in_storage;
+    $user->in_storage ? $user->update : $user->insert;
+    $user->user_roles->find_or_create({ role_id => $role{$u->{role}}->id });
+    say "Staff: $u->{email} ($u->{role})";
+}
+say '  Demo staff password: ', $opt->password, ' (change it after the first login)';
+
+# ---------------------------------------------------------------- sample reports
+
+if ($opt->no_reports) {
+    finish();
+}
+if ($schema->resultset('Problem')->search({ cobrand => $COBRAND })->count) {
+    say 'Irbid reports already exist; not adding sample reports.';
+    finish();
+}
+
+my @residents = map {
+    my $user = $schema->resultset('User')->find_or_create({
+        email => "resident$_\@irbid.example", email_verified => 1, name => "مواطن تجريبي $_",
+    });
+    $user;
+} 1..12;
+my $coordinator = $schema->resultset('User')->find({ email => 'coordinator@irbid.example' });
+
+# key, state, age (hours), hours until fixed, body, reporter, confirmed by reporter, reopened, by phone, title, detail
+my @SAMPLES = (
+    [ pothole => 'confirmed',       5,  undef, gim =>  1, undef, 0, 0, 'حفرة عميقة أمام المخبز', 'حفرة عميقة في منتصف الطريق أمام المخبز، تسبب خطراً على السيارات والدراجات.' ],
+    [ waste   => 'in progress',    60,  undef, gim =>  2, undef, 0, 0, 'نفايات متراكمة بجانب الحاوية', 'لم تُجمع النفايات منذ يومين وتتراكم الأكياس بجانب الحاوية.' ],
+    [ drain   => 'in progress',    90,  undef, ywc =>  3, undef, 0, 1, 'مصرف مسدود يغمر الشارع', 'المصرف مسدود بالكامل ويغمر الشارع عند هطول المطر.' ],
+    [ pothole => 'fixed',         200,    120, gim =>  4, undef, 0, 0, 'تشقق كبير في الإسفلت', 'تشقق طويل في الإسفلت على طول المسرب الأيمن.' ],
+    [ waste   => 'closed',        300,     30, gim =>  5,     1, 0, 0, 'لم تُجمع النفايات يوم الأحد', 'فاتت سيارة النفايات الشارع يوم الأحد.' ],
+    [ drain   => 'closed',        400,     60, gim =>  6,     1, 0, 0, 'غطاء مصرف مكسور', 'غطاء المصرف مكسور ويشكل خطراً على المشاة.' ],
+    [ pothole => 'in progress',   190,  undef, pwd =>  7, undef, 1, 0, 'حفر متعددة على الطريق الرئيسي', 'عدة حفر متتالية على الطريق الرئيسي قرب الإشارة.' ],
+    [ waste   => 'investigating',  20,  undef, gim =>  8, undef, 0, 0, 'أكياس نفايات قرب المدرسة', 'أكياس نفايات مرمية على الرصيف قرب مدخل المدرسة.' ],
+    [ pothole => 'closed',        500,    150, gim =>  1,     1, 0, 0, 'حفرة عند الدوار', 'حفرة كبيرة عند مدخل الدوار.' ],
+    [ drain   => 'not responsible',120, undef, gim =>  9, undef, 0, 0, 'مياه من خزان منزلي', 'تتدفق المياه إلى الشارع من خزان منزل.' ],
+    [ waste   => 'closed',        350,     70, jsc => 10,     0, 1, 0, 'حاوية ممتلئة باستمرار', 'الحاوية ممتلئة دائماً وتحتاج إلى تفريغ أكثر.' ],
+    [ pothole => 'confirmed',       2,  undef, gim => 11, undef, 0, 1, 'هبوط في الرصيف', 'هبوط في بلاط الرصيف أمام المحلات.' ],
+    [ drain   => 'fixed',         100,     50, ywc => 12, undef, 0, 0, 'مصرف مسدود بالأتربة', 'المصرف مسدود بالأتربة والحجارة.' ],
+    [ waste   => 'in progress',    30,  undef, gim =>  2, undef, 0, 0, 'مخلفات بناء على الرصيف', 'مخلفات بناء متروكة على الرصيف تعيق المشاة.' ],
+    [ pothole => 'closed',        600,    200, pwd =>  3,     1, 0, 0, 'حفرة بعد أعمال حفر', 'بقيت حفرة بعد انتهاء أعمال الحفر في الشارع.' ],
+    [ drain   => 'in progress',    40,  undef, gim =>  4, undef, 0, 0, 'مصرف بلا غطاء', 'فتحة مصرف مكشوفة بدون غطاء.' ],
+    [ pothole => 'investigating',  10,  undef, gim =>  5, undef, 0, 0, 'حفرة متكررة قرب المقهى', 'الحفرة نفسها عادت للظهور بعد إصلاحها سابقاً.' ],
+    [ waste   => 'closed',        260,     40, gim =>  6,     1, 0, 0, 'نفايات حول حاوية السوق', 'نفايات متناثرة حول حاوية السوق.' ],
+    [ drain   => 'closed',        700,    100, ywc =>  7,     0, 0, 0, 'تجمع مياه عند الإشارة', 'تتجمع المياه عند الإشارة الضوئية بعد كل مطر.' ],
+    [ waste   => 'duplicate',      80,  undef, gim =>  8, undef, 0, 0, 'بلاغ مكرر للحاوية نفسها', 'الحاوية نفسها المبلغ عنها سابقاً.' ],
+);
+my @POINTS = (
+    [32.5600,35.8470],[32.5585,35.8520],[32.5560,35.8500],[32.5545,35.8455],[32.5525,35.8490],
+    [32.5610,35.8530],[32.5570,35.8560],[32.5530,35.8540],[32.5505,35.8470],[32.5620,35.8450],
+    [32.5590,35.8430],[32.5550,35.8520],[32.5515,35.8520],[32.5575,35.8480],[32.5600,35.8500],
+    [32.5540,35.8575],[32.5601,35.8471],[32.5561,35.8501],[32.5625,35.8500],[32.5520,35.8450],
+);
+my @POTHOLE_PHOTOS = map { path(FixMyStreet->path_to("t/images/$_"))->slurp_raw }
+    qw(33717571655_46dfc6f65f_z.jpg 37855543925_9dbbbecf41_z.jpg 19119222668_a3c866d7c8_z.jpg);
+
+my $now = DateTime->now;
+my $i = 0;
+foreach my $s (@SAMPLES) {
+    my ($key, $state, $age, $fix, $bkey, $res, $confirmed, $reopened, $phone, $title, $detail) = @$s;
+    my ($lat, $lon) = @{$POINTS[$i]};
+    my $contact = $contact{"$bkey:$key"};
+    my $created = $now->clone->subtract(hours => $age);
+    my $user = $residents[$res - 1];
+
+    my $photo;
+    if ($key eq 'pothole' && $i % 2 == 0) {
+        $photo = FixMyStreet::App::Model::PhotoSet->new({
+            data_items => [ $POTHOLE_PHOTOS[$i % @POTHOLE_PHOTOS] ],
+        })->data;
+    }
+
+    my $p = $schema->resultset('Problem')->create({
+        postcode => '', latitude => $lat, longitude => $lon, areas => ",$EVERYWHERE,",
+        bodies_str => $contact->body_id, category => $contact->category,
+        title => $title, detail => $detail, name => $user->name, user => $user,
+        anonymous => 0, used_map => 1, cobrand => $COBRAND, lang => 'ar',
+        state => $state, created => $created, confirmed => $created,
+        lastupdate => $created, whensent => $created->clone->add(minutes => 5),
+        send_method_used => 'Email', photo => $photo,
+        service => $phone ? 'phone' : '',
+        non_public => 0,
+    });
+    if ($phone) {
+        $p->set_extra_metadata(contributed_as => 'another_user');
+        $p->set_extra_metadata(contributed_by => $coordinator->id);
+    }
+    $p->set_extra_metadata(irbid_photo_approved => 1) if $photo;
+    $p->update;
+
+    # Status history as staff updates
+    my @updates;
+    push @updates, [ $created->clone->add(hours => 2), 'investigating', 'تمت مراجعة البلاغ.' ]
+        unless $state eq 'confirmed';
+    if ($bkey ne 'gim') {
+        push @updates, [ $created->clone->add(hours => 3), 'in progress', 'أُحيل البلاغ إلى ' . $BODIES{$bkey}{ar} . '.' ];
+    } elsif ($state ne 'confirmed' && $state ne 'investigating') {
+        push @updates, [ $created->clone->add(hours => 4), 'in progress', 'تم تكليف الفريق المختص.' ]
+            unless $state =~ /not responsible|duplicate/;
+    }
+    if ($state =~ /not responsible|duplicate/) {
+        push @updates, [ $created->clone->add(hours => 6), $state, 'تم إغلاق البلاغ: ' . $STATES{$state}[2] . '.' ];
+    }
+    if ($fix) {
+        push @updates, [ $created->clone->add(hours => $fix), 'fixed', 'تم إصلاح المشكلة. يرجى تأكيد ذلك.' ];
+        if ($reopened) {
+            push @updates, [ $created->clone->add(hours => $fix + 10), 'in progress', 'أفاد المواطن أن المشكلة لم تُصلح بعد، وأُعيد فتح البلاغ.' ];
+            push @updates, [ $created->clone->add(hours => $fix + 40), 'fixed', 'تم الإصلاح مرة أخرى.' ];
+        }
+        if ($state eq 'closed') {
+            push @updates, [ $created->clone->add(hours => $fix + 50), 'closed',
+                $confirmed ? 'أكد المواطن أن المشكلة أُصلحت.' : 'أُغلق البلاغ دون تأكيد من المواطن.' ];
+        }
+    } elsif ($reopened) {
+        push @updates, [ $created->clone->add(hours => $age / 2), 'in progress', 'أفاد المواطن أن المشكلة لم تُصلح بعد، وأُعيد فتح البلاغ.' ];
+    }
+
+    foreach my $u (@updates) {
+        my ($when, $ustate, $text) = @$u;
+        next if $when > $now;
+        my $by_reporter = $text =~ /أكد المواطن|أفاد المواطن/;
+        $p->add_to_comments({
+            user => $by_reporter ? $user : $coordinator,
+            name => $by_reporter ? $user->name : $BODIES{gim}{ar},
+            text => $text, state => 'confirmed', problem_state => $ustate,
+            created => $when, confirmed => $when, cobrand => $COBRAND, lang => 'ar',
+            anonymous => 0, mark_fixed => $ustate eq 'fixed' ? 1 : 0,
+            mark_open => $by_reporter && $ustate eq 'in progress' ? 1 : 0,
+            extra => $by_reporter ? undef : { is_body_user => $body{gim}->id },
+        });
+        $p->update({ lastupdate => $when });
+    }
+    if (defined $confirmed) {
+        $p->add_to_questionnaires({
+            whensent => $created->clone->add(hours => $fix + 1),
+            whenanswered => $created->clone->add(hours => $fix + 50),
+            ever_reported => 1,
+            old_state => 'fixed',
+            new_state => $confirmed ? 'fixed - user' : 'confirmed',
+        });
+    }
+    $i++;
+}
+say "Sample reports: $i";
+
+finish();
+
+sub finish {
+    $opt->commit ? $db->txn_commit : $db->txn_rollback;
+    exit;
+}

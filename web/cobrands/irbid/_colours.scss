@@ -1,0 +1,36 @@
+/* Irbid cobrand: colours and type. $direction is set by the -rtl entry files. */
+$direction: left !default;
+
+$brand: #00463c;      // deep green
+$brand_dark: #002f28;
+$lime: #e6f5c8;
+$coral: #ff6f59;      // calls to action and "open" state
+
+$primary: $coral;
+$primary_b: #000000;
+$primary_text: #ffffff;
+
+$base_bg: #ffffff;
+$base_fg: #10201c;
+
+$nav_background_colour: $brand;
+$nav_colour: #ffffff;
+$nav_hover_background_colour: $brand_dark;
+
+$col_big_numbers: $brand;
+$col_click_map: $coral;
+$col_click_map_dark: darken($coral, 10%);
+
+$front-main-background-desktop: $brand;
+
+$link-color: #006b5c;
+$link-hover-color: $brand;
+
+$plex: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+$body-font: $plex;
+$meta-font: $plex;
+$heading-font: $plex;
+
+// Front page hero: white text on the brand green.
+$front-main-background: $brand;
+$front-main-color: #ffffff;

@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ar": "منطقة التجربة (مؤقتة) - وسط إربد",
+        "name_en": "Pilot area (placeholder) - downtown Irbid",
+        "note": "Placeholder polygon. Replace with the neighbourhood boundary supplied by the municipality."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [35.8415, 32.5635], [35.8560, 32.5640], [35.8610, 32.5585],
+          [35.8575, 32.5495], [35.8440, 32.5480], [35.8395, 32.5545],
+          [35.8415, 32.5635]
+        ]]
+      }
+    }
+  ]
+}

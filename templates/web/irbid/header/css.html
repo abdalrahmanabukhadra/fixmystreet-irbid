@@ -1,0 +1,11 @@
+[%# Irbid: Arabic pages load the right-to-left build of the cobrand CSS. -%]
+[% SET css_suffix = lang_code == 'ar' ? '-rtl' : '' %]
+[% SET base_css = version('/cobrands/irbid/base' _ css_suffix _ '.css') %]
+[% SET layout_css = version('/cobrands/irbid/layout' _ css_suffix _ '.css') %]
+
+<link rel="preload" href="/cobrands/irbid/fonts/IBMPlexSansArabic-Arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="[% base_css %]">
+<link rel="stylesheet" href="[% layout_css %]" media="screen and (min-width:48em)">
+<link rel="stylesheet" href="[% version('/vendor/OpenLayers/theme/default/style.css') %]">
+
+[% extra_css | safe %]

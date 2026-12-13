@@ -1,0 +1,13 @@
+<div class="tablewrapper bordered footer-marketing irbid-footer">
+    <p>
+        [% IF lang_code != 'ar' %]
+            <a href="[% c.cobrand.language_switch_url('ar') %]" lang="ar" dir="rtl">العربية</a>
+        [% ELSE %]
+            <a href="[% c.cobrand.language_switch_url('en') %]" lang="en" dir="ltr">English</a>
+        [% END %]
+    </p>
+    <p>
+        [% loc('This site runs on the <a href="https://fixmystreet.org/">FixMyStreet Platform</a> by <a href="https://www.mysociety.org/">mySociety</a>.') %]
+        [% loc('It is free software under the GNU Affero General Public License: <a href="https://github.com/abdalrahmanabukhadra/fixmystreet-irbid">get the source code</a>.') %]
+    </p>
+</div>
