@@ -11,10 +11,10 @@
 %]
 
 <div id="ns_fms_pan_zoom" style="position: absolute;" class="olControlPanZoom olControlNoSelect" unselectable="on">
-    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% north %]" id="ns_fms_pan_zoom_panup" class="olButton">pan up</span></button>
-    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% west %]" id="ns_fms_pan_zoom_panleft" class="olButton">pan left</span></button>
-    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% east %]" id="ns_fms_pan_zoom_panright" class="olButton">pan right</span></button>
-    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% south %]" id="ns_fms_pan_zoom_pandown" class="olButton">pan down</span></button>
-    <button [% 'disabled' IF map.zoom >= map.numZoomLevels - 1 %] form="nojs-map-controls-form" name="nojs-map-controls" value="[% zoom_in %]" id="ns_fms_pan_zoom_zoomin" class="olButton">zoom in</span></button>
-    <button [% 'disabled' IF map.zoom <= 0 %] form="nojs-map-controls-form" name="nojs-map-controls" value="[% zoom_out %]" id="ns_fms_pan_zoom_zoomout" class="olButton">zoom out</span></button>
+    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% north %]" id="ns_fms_pan_zoom_panup" class="olButton">[% loc('pan up') %]</span></button>
+    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% west %]" id="ns_fms_pan_zoom_panleft" class="olButton">[% loc('pan left') %]</span></button>
+    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% east %]" id="ns_fms_pan_zoom_panright" class="olButton">[% loc('pan right') %]</span></button>
+    <button form="nojs-map-controls-form" name="nojs-map-controls" value="[% south %]" id="ns_fms_pan_zoom_pandown" class="olButton">[% loc('pan down') %]</span></button>
+    <button [% 'disabled' IF map.zoom >= map.numZoomLevels - 1 %] form="nojs-map-controls-form" name="nojs-map-controls" value="[% zoom_in %]" id="ns_fms_pan_zoom_zoomin" class="olButton">[% loc('zoom in') %]</span></button>
+    <button [% 'disabled' IF map.zoom <= 0 %] form="nojs-map-controls-form" name="nojs-map-controls" value="[% zoom_out %]" id="ns_fms_pan_zoom_zoomout" class="olButton">[% loc('zoom out') %]</span></button>
 </div>

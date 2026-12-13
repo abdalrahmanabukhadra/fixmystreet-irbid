@@ -29,6 +29,11 @@ sub country { 'JO' }
 # First language is the default when the browser asks for neither.
 sub languages { [ 'ar,العربية,ar_JO', 'en-gb,English,en_GB' ] }
 
+# Arabic strings come from core's Arabic file with the Irbid translations
+# merged over it (bin/irbid/make-po builds autoIrbid.mo). English has no
+# autoIrbid.mo, so it shows the original English strings.
+sub language_domain { 'autoIrbid' }
+
 # Arabic first: with no ar./en. subdomain, show Arabic rather than letting
 # the browser's language decide (core would fall back to English).
 sub set_lang_and_domain {
@@ -62,6 +67,15 @@ sub disambiguate_location {
 sub default_map_zoom { 4 }
 
 sub suggest_duplicates { 1 }
+
+# The cobrand's own body is the municipality; the other three bodies also
+# carry cobrand 'irbid' (so their staff can use the site), so core's
+# find-by-cobrand would match four rows.
+sub body {
+    FixMyStreet::DB->resultset('Body')->search(
+        { cobrand => 'irbid', name => 'Greater Irbid Municipality' }
+    )->first;
+}
 
 # Emails link back to the language the report was made in.
 sub base_url_with_lang {

@@ -12,7 +12,7 @@
           <a href="[% photo.url_full%]" rel="fancy">
             <img alt="Photo of this report" src="[% photo.url %]">
           [% END %]
-          <span>zoom</span></a>
+          <span>[% loc('zoom') %]</span></a>
         [% IF can_moderate %]
           <p class="moderate-edit">
             <label>
@@ -44,7 +44,7 @@
       <div class="update-img">
         <a href="[% photo.url_temp_full %]" rel="fancy">
           <img alt="Photo of this report (moderated)" src="[% photo.url_temp %]">
-        <span>zoom</span></a>
+        <span>[% loc('zoom') %]</span></a>
         <p>
           <label>
             <input type="checkbox" name="[% object.text ? 'update' : 'problem' %]_restore_[% loop.index %]">

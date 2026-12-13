@@ -1157,7 +1157,7 @@ $.extend(fixmystreet.set_up, {
             init: function() {
               // Add aria-label for accessibility
               // From https://github.com/dropzone/dropzone/pull/2214
-              this.hiddenFileInput.setAttribute("aria-label", "hidden file upload");
+              this.hiddenFileInput.setAttribute("aria-label", translation_strings.hidden_file_upload || "hidden file upload");
 
               this.on("addedfile", function(file) {
                 if (max_photos == 1 && prevFile) {

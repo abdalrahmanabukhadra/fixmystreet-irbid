@@ -1,5 +1,5 @@
 [% IF pager AND pager.total_entries > 1 %]
-    <nav aria-label="Pagination" class="pagination" data-page="[% pager.current_page | html %]">
+    <nav aria-label="[% loc('Pagination') %]" class="pagination" data-page="[% pager.current_page | html %]">
         [% IF pager.previous_page %]
             <a class="prev" href="[% c.uri_with({ $param => pager.previous_page, ajax => undefined }) %][% '#' _ hash IF hash %]">[% loc('Previous') %]</a>
         [% END %]

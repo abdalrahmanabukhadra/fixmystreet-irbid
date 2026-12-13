@@ -13,12 +13,14 @@ sub get_radius_containing_population ($$;$) {
     # Don't call out to a real gaze when testing.
     return 10.0 if FixMyStreet->test_mode;
 
-    my $dist = eval {
-        mySociety::Locale::in_gb_locale {
+    # The eval must be inside in_gb_locale, so that the locale is restored
+    # even if the call to Gaze fails.
+    my $dist = mySociety::Locale::in_gb_locale {
+        eval {
             mySociety::Gaze::get_radius_containing_population($lat, $lon, $population);
         };
     };
-    if ($@) {
+    if (!$dist) {
         # Error fetching from gaze, let's fall back to 10km
         $dist = 10;
     }

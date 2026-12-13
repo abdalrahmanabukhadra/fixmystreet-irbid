@@ -154,6 +154,12 @@ cp conf/general.yml-irbid conf/general.yml
 script/update
 ```
 
+Then build the Irbid Arabic translations (needs `gettext` and `python3`):
+
+```bash
+bin/irbid/make-po
+```
+
 The Perl modules are pinned in `cpanfile.snapshot`; some of those versions
 are only on `cpan.metacpan.org` and `backpan.perl.org`, so both hosts must
 be reachable.
@@ -226,7 +232,7 @@ Re-running it is safe: it updates what is already there.
 |---|---|
 | Rebuild CSS after editing `web/cobrands/irbid/*.scss` | `bin/make_css irbid` |
 | Rebuild CSS on every save | `bin/make_css --watch irbid` |
-| Recompile translations after editing a `.po` file | `commonlib/bin/gettext-makemo` |
+| Rebuild Arabic translations after editing `locale/irbid/*.py` | `bin/irbid/make-po` |
 | Send queued reports by email | `bin/send-reports` |
 | Run the cobrand's tests | `script/test t/cobrand/irbid.t` |
 
