@@ -1,0 +1,13 @@
+Subject: حسابك غير النشط على [% site_name %]
+
+مرحبًا [% user.name %]،
+
+لم يُستخدم حسابك [% user.username %] على [% site_name %] منذ [% email_from %] [% nget('month', 'months', email_from) %]، ونحذف الحسابات تلقائيًا بعد [% anonymize_from %] [% nget('month', 'months', anonymize_from) %] من عدم الاستخدام. إذا أردت الإبقاء على حسابك، فسجّل الدخول إلى الموقع:
+
+[% url %]
+
+شكرًا لاستخدامك الموقع.
+
+[% INCLUDE 'signature.txt' %]
+
+أُرسلت هذه الرسالة تلقائيًا من عنوان بريد لا تتم متابعته، فالرجاء عدم الرد عليها.

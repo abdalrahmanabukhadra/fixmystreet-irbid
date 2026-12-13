@@ -1,0 +1,20 @@
+[%
+
+email_columns = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% only_column_style %]">
+  <h1 style="[% h1_style %]">حسابك غير نشط</h1>
+  <p style="[% p_style %]">لم يُستخدم حسابك [% user.username %] على [% site_name %] منذ [% email_from %] [% nget('month', 'months', email_from) %]، ونحذف الحسابات تلقائيًا بعد [% anonymize_from %] [% nget('month', 'months', anonymize_from) %] من عدم الاستخدام.</p>
+  <p style="[% p_style %]">إذا أردت الإبقاء على حسابك، فسجّل الدخول إلى الموقع:</p>
+  <p style="margin: 20px auto; text-align: center">
+    <a style="[% button_style %]" href="[% url %]">تسجيل الدخول</a>
+  </p>
+</th>
+
+[% INCLUDE '_email_bottom.html' %]

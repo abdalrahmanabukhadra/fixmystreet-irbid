@@ -77,6 +77,25 @@ sub body {
     )->first;
 }
 
+# /reports goes straight to the municipality's list of reports: the
+# all-bodies summary is not useful for a single-municipality pilot.
+sub all_reports_single_body { { name => 'Greater Irbid Municipality' } }
+
+# The only MapIt area is the fake "Everywhere" one, so name it as the
+# pilot area on the alerts page.
+sub council_rss_alert_options {
+    my ( $self, $all_areas, $c ) = @_;
+    my $name = _('the pilot area');
+    my @options = map { {
+        type     => 'council',
+        id       => sprintf( 'area:%s', $_->{id} ),
+        text     => sprintf( _('Problems within %s'), $name ),
+        rss_text => sprintf( _('RSS feed of problems within %s'), $name ),
+        uri      => $c->uri_for( '/rss/area/' . $_->{id} ),
+    } } values %$all_areas;
+    return ( \@options, undef );
+}
+
 # Emails link back to the language the report was made in.
 sub base_url_with_lang {
     my $self = shift;

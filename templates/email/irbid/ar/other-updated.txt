@@ -1,0 +1,14 @@
+Subject: تم تسجيل تحديثك
+
+مرحبًا [% update.name %]،
+
+تم تسجيل تحديثك على [% site_name %]:
+[% cobrand.base_url_for_report(problem) %][% update.url %]
+
+نص تحديثك:
+
+[% update.text %]
+
+[% signature %]
+
+أُرسلت هذه الرسالة تلقائيًا من عنوان بريد لا تتم متابعته، فالرجاء عدم الرد عليها.

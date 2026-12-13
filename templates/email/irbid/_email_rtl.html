@@ -1,0 +1,13 @@
+[%# Right-to-left layout for HTML emails: processed automatically for Arabic
+    (ar/_email_setting_overrides.html), and by the body email (email_rtl). ~%]
+[%
+td_style = td_style.replace('text-align: left;', 'text-align: right; direction: rtl;')
+body_style = body_style _ " direction: rtl;"
+wrapper_style = "$td_style background: $body_background_color; color: $body_text_color;"
+secondary_column_style = secondary_column_style.replace('border-left', 'border-right')
+contact_th_style = contact_th_style.replace('text-align: left', 'text-align: right').replace('0.4em 1em 0 0', '0.4em 0 0 1em')
+submit_footer_td_style = submit_footer_td_style.replace('text-align: left', 'text-align: right')
+list_item_photo_style = list_item_photo_style.replace('float: right', 'float: left').replace('0 0 1em 1em', '0 1em 1em 0')
+preview_photo_style = preview_photo_style.replace('0 0 1em 1em', '0 1em 1em 0')
+ul_attrs = 'style="margin:0; margin-right: 25px; padding:0;" align="right" type="disc"'
+%]

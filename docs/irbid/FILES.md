@@ -18,7 +18,26 @@ mySociety merge cleanly. No core file is modified.
 | `SETUP.md` | Development setup |
 | `locale/irbid/ar_*.py` | Arabic translations (source tables, one Python dict each) |
 | `bin/irbid/make-po` | Builds `locale/ar.UTF-8/LC_MESSAGES/Irbid.po` from those tables, merges it over the core Arabic file into `autoIrbid.po`/`.mo` (the cobrand's gettext domain) |
+| `templates/web/irbid/about/faq-{ar,en-gb}.html`, `privacy-{ar,en-gb}.html` | Help and privacy pages (privacy is a draft for legal review; `[RETENTION_PERIOD]` to fill in) |
+| `templates/email/irbid/ar/` | Arabic versions of every email residents receive (text and HTML) |
+| `templates/email/irbid/_email_rtl.html`, `ar/_email_setting_overrides.html` | Right-to-left layout for Arabic HTML emails, through core's settings hook |
+| `templates/email/irbid/_email_color_overrides.html` | Brand colours in emails |
+| `templates/email/irbid/submit.{txt,html}` | Arabic report email sent to the bodies |
+| `templates/email/irbid/alert-problem-{area,council}.*`, `signature.txt` | English emails that would otherwise name the fake "Everywhere" area or "The FixMyStreet team" |
 | `locale/ar.UTF-8/LC_MESSAGES/Irbid.po` | Generated Irbid translations, kept in git so translators can review them |
+
+## Core templates overridden
+
+Only these core templates are replaced by Irbid copies; check them when
+pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
+
+- `templates/web/base/header.html` (sets `lang`/`dir`)
+- `templates/web/base/header/css.html` (RTL stylesheets, font preload)
+- `templates/web/base/site-name.html`, `templates/email/default/site-name.txt`
+- `templates/web/base/front/footer-marketing.html`
+- `templates/web/base/about/faq-en-gb.html`, `about/privacy.html` (new per-language pages)
+- Email: `submit`, `signature.txt`, `alert-problem-area`, `alert-problem-council`, and the
+  Arabic copies in `templates/email/irbid/ar/` of the resident emails
 
 ## Core issues found (candidates for upstream fixes)
 

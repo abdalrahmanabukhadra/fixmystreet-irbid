@@ -1,0 +1,45 @@
+Subject: بلاغ جديد رقم [% report.id %]: [% report.title %]
+
+السادة [% bodies_name %] المحترمين،
+
+أرسل أحد مستخدمي [% site_name %] البلاغ التالي عن مشكلة في منطقة المشروع التجريبي، ويرى أنها تحتاج إلى متابعتكم.
+
+لعرض البلاغ كاملًا على الخريطة، أو لإضافة تحديث عليه، افتحوا الرابط:
+
+    [% url %]
+
+----------
+
+رقم البلاغ: [% report.id %]
+
+الاسم: [% report.name %]
+
+البريد الإلكتروني: [% report.user.email OR "غير متوفر" %]
+
+الهاتف: [% report.user.phone OR "غير متوفر" %]
+
+الفئة: [% report.category_display %]
+
+العنوان: [% report.title %]
+
+التفاصيل: [% report.detail %]
+
+[% FOR field IN report.get_extra_fields %][% IF field.value_label OR field.value.length ~%]
+[% field.description OR field.name %]: [% field.value_label OR field.value %]
+
+[% END %][% END ~%]
+
+خط العرض: [% report.latitude %]
+
+خط الطول: [% report.longitude %]
+
+الموقع على خريطة OpenStreetMap: [% osm_url %]
+
+[% closest_address %]----------
+
+الرد على هذه الرسالة يصل مباشرة إلى مقدّم البلاغ.
+
+مع التحية،
+فريق [% site_name %]
+
+إذا كان هناك عنوان بريد إلكتروني أنسب لاستقبال بلاغات هذه الفئة لديكم، فنرجو إعلام بلدية إربد الكبرى.

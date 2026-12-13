@@ -1,0 +1,28 @@
+[%
+
+email_columns = 2;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% primary_column_style %]" id="primary_column">
+  [% start_padded_box | safe %]
+  <h1 style="[% h1_style %]">تم تسجيل بلاغك</h1>
+  <p style="[% p_style %]">تم تسجيل بلاغك إلى [% report.body %] على [% site_name %].</p>
+  [% IF report.non_public %]
+  <p style="[% p_style %]">بلاغك <b>خاص</b> ولن يظهر للعامة. يمكنك عرضه من الرابط أدناه، أو بتسجيل الدخول بالبريد الإلكتروني المرتبط به.</p>
+  [% END %]
+  <p style="margin: 20px auto; text-align: center">
+    <a style="[% button_style %]" href="[% cobrand.base_url_for_report(report) %][% report.view_url %]">عرض بلاغي</a>
+  </p>
+  [% end_padded_box | safe %]
+</th>
+[% WRAPPER '_email_sidebar.html' object = report %]
+    <h2 style="[% h2_style %]">[% report.title | html %]</h2>
+    [% report.detail | html_para_email(secondary_p_style) %]
+[% END %]
+
+[% INCLUDE '_email_bottom.html' %]

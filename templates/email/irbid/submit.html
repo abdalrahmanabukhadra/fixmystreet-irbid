@@ -1,0 +1,58 @@
+[%
+
+email_columns = 2;
+email_rtl = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% primary_column_style %]" id="primary_column">
+  [% start_padded_box | safe %]
+  <h1 style="[% h1_style %]">بلاغ جديد رقم [% report.id %]</h1>
+  <p style="[% p_style %]">أرسل أحد مستخدمي [% site_name %] البلاغ التالي عن مشكلة في منطقة المشروع التجريبي، ويرى أنها تحتاج إلى متابعتكم.</p>
+
+  <p style="margin: 20px auto; text-align: center">
+    <a style="[% button_style %]" href="[% url %]">عرض البلاغ كاملًا</a>
+  </p>
+  <h2 style="[% h2_style %] margin: 30px 0 10px 0">مقدّم البلاغ:</h2>
+  <table [% table_reset | safe %]>
+    <tr>
+      <th style="[% contact_th_style %]">الاسم</th>
+      <td style="[% contact_td_style %]">[% report.name | html %]</td>
+    </tr>
+    <tr>
+      <th style="[% contact_th_style %]">البريد الإلكتروني</th>
+      <td style="[% contact_td_style %]">
+        [%~ IF report.user.email ~%]
+          <a href="mailto:[% report.user.email | html %]">[% report.user.email | html %]</a>
+        [%~ ELSE ~%]
+          <strong>لا يوجد بريد إلكتروني، رقم الهاتف فقط</strong>
+        [%~ END ~%]
+      </td>
+    </tr>
+    [%~ IF report.user.phone %]
+      <tr>
+        <th style="[% contact_th_style %]">الهاتف</th>
+        <td style="[% contact_td_style %]"><a href="tel:[% report.user.phone | html %]" dir="ltr">[% report.user.phone | html %]</a></td>
+      </tr>
+    [%~ END %]
+  </table>
+  <p style="[% p_style %] margin-top: 0.5em;">الرد على هذه الرسالة يصل مباشرة إلى [% report.name | html %]، مقدّم البلاغ.</p>
+  [% end_padded_box | safe %]
+</th>
+[% WRAPPER '_email_sidebar.html' object = report %]
+    <h2 style="[% h2_style %]">[% report.title | html %]</h2>
+    <p style="[% secondary_p_style %]"><strong>رقم البلاغ:</strong> [% report.id %]</p>
+    <p style="[% secondary_p_style %]"><strong>الفئة:</strong> [% report.category_display %]</p>
+    [% report.detail | html_para_email(secondary_p_style) %]
+    <p style="[% secondary_p_style %]">
+      <strong>الموقع:</strong>
+      <a href="[% osm_url %]" dir="ltr">[% report.latitude %], [% report.longitude %]</a>
+      [% IF closest_address %]<br>[% closest_address | trim | replace("\n\n", "<br>") %][% END %]
+    </p>
+[% END %]
+
+[% INCLUDE '_email_bottom.html' %]

@@ -488,6 +488,9 @@ msgstr "جديد"
 msgid "Open main navigation"
 msgstr "افتح القائمة الرئيسية"
 
+msgid "Open menu to navigate this page content"
+msgstr "افتح قائمة التنقل في محتوى هذه الصفحة"
+
 msgid "Or <a href=\"/\">search for a different location</a>"
 msgstr "أو <a href=\"/\">ابحث عن موقع آخر</a>"
 
@@ -1152,6 +1155,9 @@ msgstr "مسافة"
 
 msgid "the local council"
 msgstr "البلدية"
+
+msgid "the pilot area"
+msgstr "منطقة المشروع التجريبي"
 
 msgid "unassigned"
 msgstr "غير مكلّف"

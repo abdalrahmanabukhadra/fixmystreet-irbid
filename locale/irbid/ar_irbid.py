@@ -60,4 +60,7 @@ T = {
     'Pagination': 'التنقل بين الصفحات',
     'Add a postcode or address. Alternatively, there is a geolocate button at the end of this form': 'أدخل عنوانًا أو اسم شارع، أو استخدم زر تحديد الموقع في نهاية النموذج',
     'hidden file upload': 'رفع ملف (مخفي)',
+    'the pilot area': 'منطقة المشروع التجريبي',
+    'Open menu to navigate this page content': 'افتح قائمة التنقل في محتوى هذه الصفحة',
+    'Frequently asked questions': 'الأسئلة الشائعة',
 }

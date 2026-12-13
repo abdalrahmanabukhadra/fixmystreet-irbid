@@ -1,0 +1,17 @@
+[% FOR report IN data %]
+<div style="[% list_item_style %]">
+  [% INCLUDE '_photo.html' %]
+  <p style="[% list_item_date_style %]">
+    [% cobrand.prettify_dt( report.confirmed ) %]. رقم البلاغ:&nbsp;[% report.id %]
+  </p>
+  <h2 style="[% list_item_h2_style %]">
+    <a href="[% cobrand.base_url_for_report( report ) %]/report/[% report.id %]">
+      [%~ report.title | html ~%]
+    </a>
+  </h2>
+  [% report.detail | html_para_email(list_item_p_style) %]
+  <p style="[% list_item_date_style %]">
+    [% report.nearest %]
+  </p>
+</div>
+[% END %]

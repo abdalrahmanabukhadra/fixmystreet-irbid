@@ -1,0 +1,3 @@
+Best wishes,
+
+The [% site_name %] team

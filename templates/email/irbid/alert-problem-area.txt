@@ -1,0 +1,18 @@
+Subject: New [% site_name %] reports in the pilot area
+
+The following new [% site_name %] reports have been added in the pilot area:
+
+[% INCLUDE '_email_report_list.txt' %]
+
+[% signature %]
+
+
+Unsubscribe?
+
+If you no longer wish to receive an email whenever there are new reports in
+the pilot area, please follow this link:
+
+[% unsubscribe_url %]
+
+This email was sent automatically, from an unmonitored email account - so please
+do not reply to it.

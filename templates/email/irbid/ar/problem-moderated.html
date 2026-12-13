@@ -1,0 +1,24 @@
+[%
+
+email_columns = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% only_column_style %]">
+  <h1 style="[% h1_style %]">تمت مراجعة بلاغك</h1>
+  [% IF types == 'hide' %]
+  <p style="[% p_style %]">تم إخفاء بلاغك «[% moderated_data.title | html %]» عن الموقع.</p>
+  [% ELSE %]
+  <p style="[% p_style %]">تم تعديل ما يلي في بلاغك «[% moderated_data.title | html %]»: [% types | html %]</p>
+  <p style="margin: 20px auto; text-align: center">
+    <a style="[% button_style %]" href="[% report_uri %]">عرض البلاغ</a>
+  </p>
+  [% END %]
+  <p style="[% p_style %]">إذا رأيت أن هذه المراجعة لم تكن في محلها، <a href="[% report_complain_uri %]">تواصل معنا</a>.</p>
+</th>
+
+[% INCLUDE '_email_bottom.html' %]
