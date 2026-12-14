@@ -21,6 +21,7 @@ use utf8;
 
 use JSON::MaybeXS;
 use Scalar::Util qw(blessed);
+use DateTime::Format::Pg;
 use Path::Tiny;
 use FixMyStreet;
 
@@ -339,7 +340,54 @@ sub admin_pages {
     my $user = $self->{c}->user;
     $pages->{photoreview} = [ _('Photos to review'), 3 ]
         if $user->has_body_permission_to('moderate');
+    $pages->{performance} = [ _('Performance'), 4 ]
+        if $self->user_can_view_performance;
     return $pages;
+}
+
+=head2 Performance
+
+C</admin/performance> (L<FixMyStreet::App::Controller::Admin::Performance>)
+shows how the pilot's reports were handled against their time limits, for
+municipality staff with the C<view_dashboard> permission.
+
+=cut
+
+# Core's dashboard CSV (one body's reports) gets the same time-limit columns.
+sub dashboard_export_problems_add_columns {
+    my ($self, $csv) = @_;
+    $csv->add_csv_columns(
+        irbid_sla_hours => 'Time limit (hours)',
+        irbid_hours_to_fix => 'Hours to fix',
+        irbid_within_limit => 'Fixed within time limit',
+        irbid_channel => 'How it was reported',
+        interest_count => 'I see it too',
+    );
+    $csv->csv_extra_data(sub {
+        my ($report, $hashref) = @_;
+        my $sla = $self->sla_hours($report);
+        my $hours;
+        if (my $fixed = $hashref->{fixed}) {
+            $fixed = DateTime::Format::Pg->parse_datetime($fixed) unless ref $fixed;
+            $hours = sprintf('%.1f', ($fixed->epoch - $report->confirmed->epoch) / 3600);
+        }
+        my $service = $report->service || '';
+        return {
+            irbid_sla_hours => $sla // '',
+            irbid_hours_to_fix => $hours // '',
+            irbid_within_limit => (defined $hours && $sla) ? ($hours <= $sla ? 'Yes' : 'No') : '',
+            irbid_channel => $service eq 'phone' ? 'Phone' : $service eq 'in person' ? 'In person' : 'Website',
+        };
+    });
+}
+
+sub user_can_view_performance {
+    my $self = shift;
+    my $user = $self->{c} && $self->{c}->user_exists ? $self->{c}->user : return 0;
+    return 1 if $user->is_superuser;
+    my $body = $self->body or return 0;
+    return $user->from_body && $user->from_body->id == $body->id
+        && $user->has_permission_to('view_dashboard', $body->id);
 }
 
 =head2 area_check

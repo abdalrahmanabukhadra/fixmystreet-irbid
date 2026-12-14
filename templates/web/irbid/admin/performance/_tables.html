@@ -1,0 +1,120 @@
+[%# Shared by index.html and print.html. Expects summary, overdue. -%]
+[% MACRO hours(h) BLOCK; IF h.defined; h FILTER format('%.0f'); ELSE; '–'; END; END %]
+[% MACRO pct(p) BLOCK; IF p.defined; p _ '%'; ELSE; '–'; END; END %]
+[% t = summary.total %]
+<div class="irbid-perf__tiles">
+  <div class="irbid-perf__tile"><span class="irbid-perf__num">[% t.received %]</span>[% loc('Reports received') %]</div>
+  <div class="irbid-perf__tile"><span class="irbid-perf__num">[% pct(t.within_limit_pct) %]</span>[% loc('Fixed within the time limit') %]</div>
+  <div class="irbid-perf__tile"><span class="irbid-perf__num">[% hours(t.median_hours_to_fix) %]</span>[% loc('Typical hours to fix (median)') %]</div>
+  <div class="irbid-perf__tile"><span class="irbid-perf__num">[% hours(t.median_hours_to_respond) %]</span>[% loc('Typical hours to first response (median)') %]</div>
+  <div class="irbid-perf__tile"><span class="irbid-perf__num">[% t.open %]</span>[% loc('Still open') %]</div>
+  <div class="irbid-perf__tile[% ' irbid-perf__tile--warn' IF t.overdue %]"><span class="irbid-perf__num">[% t.overdue %]</span>[% loc('Overdue now') %]</div>
+</div>
+
+<h2>[% loc('By category') %]</h2>
+<div class="irbid-perf__scroll">
+<table class="irbid-perf__table">
+  <thead><tr>
+    <th scope="col">[% loc('Category') %]</th>
+    <th scope="col">[% loc('Time limit (hours)') %]</th>
+    <th scope="col">[% loc('Received') %]</th>
+    <th scope="col">[% loc('Fixed') %]</th>
+    <th scope="col">[% loc('Fixed within time limit') %]</th>
+    <th scope="col">[% loc('Typical hours to fix') %]</th>
+    <th scope="col">[% loc('Still open') %]</th>
+    <th scope="col">[% loc('Overdue now') %]</th>
+    <th scope="col">[% loc('Rejected') %]</th>
+    <th scope="col">[% loc('Reopened') %]</th>
+    <th scope="col">[% loc('“I see it too”') %]</th>
+  </tr></thead>
+  <tbody>
+  [% FOR r IN summary.categories %]
+  <tr>
+    <th scope="row">[% r.name | html %]</th>
+    <td>[% r.sla_hours || '–' %]</td>
+    <td>[% r.received %]</td>
+    <td>[% r.fixed %]</td>
+    <td>[% r.within_limit %] ([% pct(r.within_limit_pct) %])</td>
+    <td>[% hours(r.median_hours_to_fix) %]</td>
+    <td>[% r.open %]</td>
+    <td[% ' class="irbid-perf__warn"' IF r.overdue %]>[% r.overdue %]</td>
+    <td>[% r.rejected %]</td>
+    <td>[% r.reopened %]</td>
+    <td>[% r.seen_too %]</td>
+  </tr>
+  [% END %]
+  </tbody>
+  <tfoot><tr>
+    <th scope="row">[% loc('Total') %]</th>
+    <td></td>
+    <td>[% t.received %]</td>
+    <td>[% t.fixed %]</td>
+    <td>[% t.within_limit %] ([% pct(t.within_limit_pct) %])</td>
+    <td>[% hours(t.median_hours_to_fix) %]</td>
+    <td>[% t.open %]</td>
+    <td>[% t.overdue %]</td>
+    <td>[% t.rejected %]</td>
+    <td>[% t.reopened %]</td>
+    <td>[% t.seen_too %]</td>
+  </tr></tfoot>
+</table>
+</div>
+
+<div class="irbid-perf__cols">
+<div>
+<h2>[% loc('Where reports are now') %]</h2>
+<table class="irbid-perf__table">
+  <thead><tr><th scope="col">[% loc('Body') %]</th><th scope="col">[% loc('Reports') %]</th></tr></thead>
+  <tbody>
+  [% FOR b IN summary.bodies %]<tr><th scope="row">[% b.name || '–' | html %]</th><td>[% b.received %]</td></tr>[% END %]
+  </tbody>
+</table>
+</div>
+<div>
+<h2>[% loc('How reports came in') %]</h2>
+<table class="irbid-perf__table">
+  <thead><tr><th scope="col">[% loc('Channel') %]</th><th scope="col">[% loc('Reports') %]</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">[% loc('Website') %]</th><td>[% summary.channels.web || 0 %]</td></tr>
+    <tr><th scope="row">[% loc('Phone call') %]</th><td>[% summary.channels.phone || 0 %]</td></tr>
+    <tr><th scope="row">[% loc('In person') %]</th><td>[% summary.channels.in_person || 0 %]</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<h2>[% loc('Overdue now') %] ([% overdue.size %])</h2>
+[% IF overdue.size %]
+<div class="irbid-perf__scroll">
+<table class="irbid-perf__table">
+  <thead><tr>
+    <th scope="col">[% loc('Report ID') %]</th>
+    <th scope="col">[% loc('Category') %]</th>
+    <th scope="col">[% loc('Body') %]</th>
+    <th scope="col">[% loc('Status') %]</th>
+    <th scope="col">[% loc('Hours past the limit') %]</th>
+  </tr></thead>
+  <tbody>
+  [% FOR r IN overdue %]
+  <tr>
+    <th scope="row"><a href="[% r.url %]">[% r.id %]</a> [% r.title | html %]</th>
+    <td>[% r.category_display | html %]</td>
+    <td>[% r.body | html %]</td>
+    <td>[% r.state_display | html %]</td>
+    <td>[% hours((generated.epoch - r.received.epoch) / 3600 - r.sla_hours) %]</td>
+  </tr>
+  [% END %]
+  </tbody>
+</table>
+</div>
+[% ELSE %]
+<p>[% loc('No reports are overdue.') %]</p>
+[% END %]
+
+<h2>[% loc('How these figures are worked out') %]</h2>
+<ul class="irbid-perf__notes">
+  <li>[% loc('Reports received in the period, from any body. Time is counted in calendar hours from when the report was received.') %]</li>
+  <li>[% loc('“Fixed” counts reports that were marked fixed at any point, even if later closed or reopened; the time to fix is to the first time.') %]</li>
+  <li>[% loc('“Typical” is the median: half of reports took less time, half took more.') %]</li>
+  <li>[% loc('“Rejected” is a duplicate, not the body’s responsibility, not possible to fix, or without enough information.') %]</li>
+</ul>

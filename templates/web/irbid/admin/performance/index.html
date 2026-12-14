@@ -1,0 +1,31 @@
+[% INCLUDE 'admin/header.html' title=loc('Performance') %]
+
+[% BLOCK period_links %]
+  [% labels = { last30 => loc('Last 30 days'), this_month => loc('This month'), last_month => loc('Last month'), this_year => loc('This year') } %]
+  [% FOR p IN presets %]
+    [% label = labels.$p %]
+    [% IF period == p %]<strong>[% label %]</strong>[% ELSE %]<a href="?period=[% p %]">[% label %]</a>[% END %]
+    [% ' · ' UNLESS loop.last %]
+  [% END %]
+[% END %]
+
+<div class="irbid-perf">
+<form method="get" action="[% c.uri_for_action('admin/performance/index') %]" class="irbid-perf__period">
+  <p>[% PROCESS period_links %]</p>
+  <p>
+    <label for="start_date">[% loc('From') %]</label>
+    <input type="date" class="form-control" id="start_date" name="start_date" value="[% start_date %]">
+    <label for="end_date">[% loc('To') %]</label>
+    <input type="date" class="form-control" id="end_date" name="end_date" value="[% end_date %]">
+    <input type="submit" class="btn" value="[% loc('Show') %]">
+  </p>
+  <p class="irbid-perf__actions">
+    <a class="btn" href="?start_date=[% start_date %]&amp;end_date=[% end_date %]&amp;format=csv">[% loc('Download reports (CSV)') %]</a>
+    <a class="btn" href="?start_date=[% start_date %]&amp;end_date=[% end_date %]&amp;print=1">[% loc('Printable summary') %]</a>
+  </p>
+</form>
+
+[% INCLUDE 'admin/performance/_tables.html' %]
+</div>
+
+[% INCLUDE 'admin/footer.html' %]

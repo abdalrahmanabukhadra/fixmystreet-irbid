@@ -43,7 +43,7 @@
 
     [% IF NOT c.user.area_ids.size %]
     <p>
-        <label for="ward">[% IF parish_children %]Area:[% ELSE %][% loc('Ward:') %][% END %]</label>
+        <label for="ward">[% IF parish_children %][% loc('Area:') %][% ELSE %][% loc('Ward:') %][% END %]</label>
         <select class="form-control js-multiple" multiple name="ward" id="ward">
           [% IF parish_children %]
             <optgroup label="Wards">
@@ -218,7 +218,8 @@
         %]
       [% END %]
     <tr [% IF class_to_hide %]class="[% class_to_hide %]"[% END %]>
-      <th class="contact-category" scope="row">[% k %]</th>
+      [% UNLESS category_names; category_names = {}; FOR cat IN contacts; category_names.${cat.category} = cat.category_display; END; END %]
+      <th class="contact-category" scope="row">[% category_names.$k || k | html %]</th>
     [% ELSE %]
     <tr>
       <th scope="row">[% k %]</th>

@@ -37,6 +37,9 @@ each a small hook or fix to propose upstream.
 | `templates/email/irbid/irbid-deadlines.*`, `ar/irbid-deadlines.*` | Overdue and escalation emails to staff |
 | `templates/email/irbid/questionnaire.*` | The "is it fixed?" email, saying the municipality has marked it fixed |
 | `conf/crontab-irbid` | Scheduled jobs for a server |
+| **Performance (milestone 5)** | |
+| `perllib/FixMyStreet/Irbid/Performance.pm` | The figures: received, fixed within time limit, typical (median) hours to respond and fix, open, overdue, rejected, reopened, "I see it too"; by category (grouped by `irbid_category_key` across bodies), by body, by channel |
+| `perllib/FixMyStreet/App/Controller/Admin/Performance.pm`, `templates/web/irbid/admin/performance/` | Admin page "Performance" (`/admin/performance`), CSV download of every report (`?format=csv`, UTF-8 with BOM so Excel shows Arabic) and a printable A4 summary (`?print=1`) |
 
 ## Core templates overridden
 
@@ -81,3 +84,4 @@ stay in this fork.
 | `perllib/FixMyStreet/App/Controller/Report/Update.pm` | New cobrand hook `update_check_for_errors` (like the existing `report_check_for_errors`) | Irbid requires an "after" photo to mark a report fixed and a reason to reject it, when staff change the state with an update. |
 | `perllib/FixMyStreet/App/Controller/Report.pm` | New cobrand hook `report_inspect_check_for_errors` | The same rules on the staff inspect form. |
 | `perllib/FixMyStreet/Roles/DB/PhotoSet.pm` | New cobrand hook `photo_cacheable` | Photos are cached to `web/photo/`, which the web server serves as plain files: without this, a photo staff had viewed became public before approval. |
+| `templates/web/base/dashboard/index.html` | Category names shown with `category_display` (translated); "Area:" wrapped in `loc()` | The summary table listed categories by their stored (English) name, and "Area:" was hard-coded English. |

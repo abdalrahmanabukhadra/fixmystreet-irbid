@@ -6,6 +6,7 @@ use mySociety::Locale;
 use Test::MockModule;
 use Test::MockObject;
 use FixMyStreet::Script::Irbid;
+use FixMyStreet::Irbid::Performance;
 
 my $mech = FixMyStreet::TestMech->new;
 my $cobrand = FixMyStreet::Cobrand::Irbid->new;
@@ -231,6 +232,62 @@ FixMyStreet::override_config {
         my $closing = $fixed->comments->search({}, { order_by => { -desc => 'id' } })->first;
         is $closing->user_id, $updates->id, 'by the municipality';
         is $closing->problem_state, 'closed';
+    };
+
+    subtest 'performance' => sub {
+        my $now = DateTime->now(time_zone => FixMyStreet->local_time_zone);
+        my $contact = FixMyStreet::DB->resultset('Contact')->find({ body_id => $body->id, category => 'Waste piles' });
+        $contact->set_extra_metadata(irbid_category_key => 'waste');
+        $contact->update;
+        my $ywc_waste = $mech->create_contact_ok(body_id => $other->id, category => 'Waste piles (YWC)', email => 'w@example.org');
+        $ywc_waste->set_extra_metadata(irbid_category_key => 'waste', irbid_sla_hours => 48);
+        $ywc_waste->update;
+
+        # Fixed in 10 hours (within 48), fixed in 60 hours (late), one passed
+        # to another body and still open, one by phone.
+        my @p = map {
+            my ($fixed_after, $body_id, $category, $service) = @$_;
+            my ($p) = $mech->create_problems_for_body(1, $body_id, 'Perf', {
+                cobrand => 'irbid', category => $category, user => $resident,
+                dt => $now->clone->subtract(days => 20), service => $service // '',
+            });
+            if ($fixed_after) {
+                $mech->create_comment_for_problem($p, $staff, 'Coordinator', 'Fixed', 'f', 'confirmed', 'fixed - council',
+                    { confirmed => $p->confirmed->clone->add(hours => $fixed_after) });
+                $p->update({ state => 'fixed - council' });
+            }
+            $p;
+        } ([ 10, $body->id, 'Waste piles' ], [ 60, $body->id, 'Waste piles' ],
+           [ undef, $other->id, 'Waste piles (YWC)' ], [ undef, $body->id, 'Waste piles', 'phone' ]);
+
+        my $perf = FixMyStreet::Irbid::Performance->new(
+            cobrand => $cobrand, start => $now->clone->subtract(days => 21)->ymd, end => $now->clone->subtract(days => 19)->ymd,
+        );
+        my $s = $perf->summary;
+        my ($waste) = grep { $_->{key} eq 'waste' } @{ $s->{categories} };
+        is $waste->{received}, 4, 'both bodies\' waste categories counted together';
+        is $waste->{fixed}, 2;
+        is $waste->{within_limit}, 1;
+        is $waste->{within_limit_pct}, 50;
+        is $waste->{median_hours_to_fix}, 35;
+        is $waste->{overdue}, 2, 'open for 20 days against 48 hours';
+        is $s->{channels}{phone}, 1, 'phone report';
+        my %bodies = map { $_->{name} => $_->{received} } @{ $s->{bodies} };
+        is $bodies{'Yarmouk Water Company'}, 1, 'report with another body included';
+
+        $mech->log_in_ok($outsider->email);
+        $mech->get('/admin/performance');
+        isnt $mech->res->code, 200, 'other bodies cannot see it';
+
+        $staff->user_body_permissions->create({ body => $body, permission_type => 'view_dashboard' });
+        $mech->log_in_ok($staff->email);
+        $mech->get_ok('/admin/performance');
+        $mech->get_ok('/admin/performance?print=1');
+        $mech->get_ok('/admin/performance?format=csv&period=last30');
+        like $mech->res->header('Content-Disposition'), qr/attachment; filename="irbid-reports-/;
+        my $csv = $mech->content;
+        like $csv, qr/^\x{FEFF}/, 'starts with a byte order mark';
+        ok( (grep { /,48,/ } split /\n/, $csv), 'has the time limit column');
     };
 };
 

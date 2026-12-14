@@ -361,12 +361,21 @@ msgstr "حظر المستخدم"
 msgid "Behaviour"
 msgstr "السلوك"
 
+msgid "Body"
+msgstr "الجهة"
+
+msgid "By category"
+msgstr "حسب الفئة"
+
 msgid "Calendar hours from when the report is received. Reports still open after this time are emailed to the coordinator as overdue, and escalated to supervisors later. Leave empty for no time limit."
 msgstr "ساعات متواصلة (تشمل العطل) تبدأ من وقت استلام البلاغ. البلاغات التي تبقى مفتوحة بعد انتهاء المهلة تُرسل إلى المنسق بالبريد على أنها متأخرة، ثم تُصعَّد إلى المشرفين لاحقًا. اتركه فارغًا إن لم تكن هناك مهلة."
 
 #, c-format
 msgid "Can’t use the map to start a report? <a href=\"%s\" rel=\"nofollow\">Skip this step</a>"
 msgstr "لا يمكنك استخدام الخريطة؟ <a href=\"%s\" rel=\"nofollow\">تخطَّ هذه الخطوة</a>"
+
+msgid "Category"
+msgstr "الفئة"
 
 msgid "Category and State"
 msgstr "الفئة والحالة"
@@ -376,6 +385,9 @@ msgstr "تغيير العنصر"
 
 msgid "Change two-factor authentication"
 msgstr "تغيير التحقق بخطوتين"
+
+msgid "Channel"
+msgstr "طريقة الإبلاغ"
 
 msgid "Checkboxes"
 msgstr "مربعات اختيار"
@@ -531,6 +543,9 @@ msgstr "تم"
 msgid "Down one"
 msgstr "إلى الأسفل"
 
+msgid "Download reports (CSV)"
+msgstr "تنزيل البلاغات (CSV)"
+
 #, c-format
 msgid "Draft report saved on %s"
 msgstr "حُفظت مسودة البلاغ في %s"
@@ -643,6 +658,9 @@ msgstr "أدخل بياناتك يدويًا."
 msgid "Filter"
 msgstr "تصفية"
 
+msgid "First response"
+msgstr "أول استجابة"
+
 msgid "FixMyStreet Name"
 msgstr "اسم التطبيق"
 
@@ -659,6 +677,12 @@ msgstr "تم الإصلاح (الجهة المختصة)"
 msgid "Fixed - User"
 msgstr "تم الإصلاح (حسب المواطن)"
 
+msgid "Fixed within the time limit"
+msgstr "أُصلحت ضمن المهلة"
+
+msgid "Fixed within time limit"
+msgstr "أُصلحت ضمن المهلة"
+
 msgid "Follow a division link to view only reports within that division."
 msgstr "اضغط على رابط منطقة لعرض بلاغاتها فقط."
 
@@ -667,6 +691,9 @@ msgstr "اتبع ارتباط الدائرة لعرض البلاغات الوا�
 
 msgid "Frequently asked questions"
 msgstr "الأسئلة الشائعة"
+
+msgid "From"
+msgstr "من"
 
 msgid "Frontend staff access only to users assigned to this category"
 msgstr "أدوات الموظفين في الواجهة متاحة فقط للمستخدمين المسندين إلى هذه الفئة"
@@ -722,6 +749,24 @@ msgstr "أخفِ البلاغات المقدمة في هذه الفئة"
 
 msgid "Hide update completely?"
 msgstr "إخفاء التحديث بالكامل؟"
+
+msgid "Hours past the limit"
+msgstr "ساعات التأخير بعد المهلة"
+
+msgid "Hours to first response"
+msgstr "الساعات حتى أول استجابة"
+
+msgid "Hours to fix"
+msgstr "الساعات حتى الإصلاح"
+
+msgid "How it was reported"
+msgstr "طريقة الإبلاغ"
+
+msgid "How reports came in"
+msgstr "كيف وصلت البلاغات"
+
+msgid "How these figures are worked out"
+msgstr "كيف تُحسب هذه الأرقام"
 
 msgid "How to report a problem"
 msgstr "كيف تبلغ عن مشكلة"
@@ -801,8 +846,14 @@ msgstr "البلاغ في طريقه إلى الجهة المختصة الآن."
 msgid "Label"
 msgstr "العنوان"
 
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
 msgid "Last failure:"
 msgstr "آخر فشل:"
+
+msgid "Last month"
+msgstr "الشهر الماضي"
 
 msgid "Last send fail:"
 msgstr "آخر فشل في الإرسال:"
@@ -912,6 +963,9 @@ msgstr "لم تُحدَّد جهة"
 msgid "No personal details will be stored, and you will not receive updates about this report."
 msgstr "لن تُحفظ أي بيانات شخصية، ولن تصلك تحديثات عن هذا البلاغ."
 
+msgid "No reports are overdue."
+msgstr "لا توجد بلاغات متأخرة."
+
 msgid "No reports to show on map, here are some nearby:"
 msgstr "لا توجد بلاغات في هذا الجزء من الخريطة، وهذه بلاغات قريبة:"
 
@@ -984,6 +1038,9 @@ msgstr "خارج ساعات الدوام"
 msgid "Overall average"
 msgstr "المتوسط العام"
 
+msgid "Overdue now"
+msgstr "متأخرة الآن"
+
 msgid "Pagination"
 msgstr "التنقل بين الصفحات"
 
@@ -995,6 +1052,12 @@ msgstr "أُلغي تغيير كلمة المرور."
 
 msgid "Password expired"
 msgstr "انتهت صلاحية كلمة المرور"
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Performance summary"
+msgstr "ملخص الأداء"
 
 msgid "Permissions"
 msgstr "الصلاحيات"
@@ -1156,6 +1219,12 @@ msgstr "امنع استخدام هذه الفئة في البلاغات الجد
 msgid "Prevent user from submitting the form until this field is filled in."
 msgstr "امنع المستخدم من إرسال النموذج حتى يملأ هذا الحقل."
 
+msgid "Print or save as PDF"
+msgstr "طباعة أو حفظ بصيغة PDF"
+
+msgid "Printable summary"
+msgstr "ملخص للطباعة"
+
 msgid "Private only"
 msgstr "خاص فقط"
 
@@ -1187,6 +1256,10 @@ msgstr "المشكلات ضمن %.1f كم من %s"
 
 msgid "Processed"
 msgstr "تمت معالجته"
+
+#, c-format
+msgid "Produced on %s."
+msgstr "أُعدّ في %s."
 
 msgid "Protect from Open311 changes"
 msgstr "احمِ من تغييرات Open311"
@@ -1224,11 +1297,17 @@ msgstr "استلام الاستبيانات"
 msgid "Receive update notifications by"
 msgstr "استلم إشعارات التحديثات عبر"
 
+msgid "Received"
+msgstr "وصلت"
+
 msgid "Redact"
 msgstr "تمويه"
 
 msgid "Reject report"
 msgstr "رفض البلاغ"
+
+msgid "Rejected"
+msgstr "مرفوضة"
 
 msgid "Remove option"
 msgstr "احذف الخيار"
@@ -1239,8 +1318,17 @@ msgstr "أزل صلاحيات الموظف"
 msgid "Remove time period"
 msgstr "احذف الفترة الزمنية"
 
+msgid "Reopened"
+msgstr "أُعيد فتحها"
+
 msgid "Report"
 msgstr "إبلاغ"
+
+msgid "Report ID"
+msgstr "رقم البلاغ"
+
+msgid "Report URL"
+msgstr "رابط البلاغ"
 
 msgid "Report a problem"
 msgstr "أبلغ عن مشكلة"
@@ -1305,6 +1393,16 @@ msgstr "تُرسل البلاغات قرب %s إلى جهات مختلفة حس�
 
 msgid "Reports published"
 msgstr "تم نشر البلاغات"
+
+msgid "Reports received"
+msgstr "البلاغات الواردة"
+
+#, c-format
+msgid "Reports received from %s to %s"
+msgstr "البلاغات الواردة من %s إلى %s"
+
+msgid "Reports received in the period, from any body. Time is counted in calendar hours from when the report was received."
+msgstr "تشمل البلاغات الواردة في الفترة المحددة أيًا كانت الجهة المسؤولة عنها. يُحسب الوقت بالساعات المتواصلة (بما فيها العطل) من لحظة استلام البلاغ."
 
 msgid "Reports saved offline."
 msgstr "حُفظت البلاغات على الجهاز."
@@ -1436,6 +1534,9 @@ msgstr "تعيين كلمة المرور"
 msgid "Shortlist all visible"
 msgstr "إضافة كل الظاهر إلى القائمة المختصرة"
 
+msgid "Show"
+msgstr "عرض"
+
 msgid "Show name publicly?"
 msgstr "إظهار الاسم للعامة؟"
 
@@ -1524,6 +1625,9 @@ msgstr "الحالات"
 
 msgid "Status unknown"
 msgstr "الحالة غير معروفة"
+
+msgid "Still open"
+msgstr "ما زالت مفتوحة"
 
 msgid "Still open, via questionnaire"
 msgstr "ما زالت قائمة، حسب الاستبيان"
@@ -1761,6 +1865,9 @@ msgstr "هذا هو النص الذي سيُرسل إلى <strong>مقدّم ا�
 msgid "This means the user will only see front end staff features (such as the inspector form) in their assigned categories."
 msgstr "أي أن المستخدم لن يرى أدوات الموظفين في الواجهة (مثل نموذج المعاينة) إلا في الفئات المسندة إليه."
 
+msgid "This month"
+msgstr "هذا الشهر"
+
 msgid "This page is a quick way to create many new staff users in one go."
 msgstr "تتيح هذه الصفحة إنشاء عدد كبير من حسابات الموظفين دفعة واحدة."
 
@@ -1807,8 +1914,17 @@ msgstr "يُعلم هذا البلدية بأن المشكلة تؤثر في أ�
 msgid "This will be the only time this token is visible, so please make a note of it now."
 msgstr "لن يظهر هذا الرمز مرة أخرى، لذا يرجى تدوينه الآن."
 
+msgid "This year"
+msgstr "هذه السنة"
+
+msgid "Time limit (hours)"
+msgstr "المهلة (بالساعات)"
+
 msgid "Time limit to fix (hours)"
 msgstr "مهلة الإصلاح (بالساعات)"
+
+msgid "To"
+msgstr "إلى"
 
 msgid "To limit this collection of fields to a single cobrand, select it here."
 msgstr "لقصر مجموعة الحقول هذه على نسخة موقع واحدة، اخترها هنا."
@@ -1844,6 +1960,15 @@ msgstr "تم إيقاف التحقق بخطوتين"
 
 msgid "Type"
 msgstr "النوع"
+
+msgid "Typical hours to first response (median)"
+msgstr "الوقت المعتاد حتى أول استجابة (بالساعات، الوسيط)"
+
+msgid "Typical hours to fix"
+msgstr "الوقت المعتاد للإصلاح (بالساعات)"
+
+msgid "Typical hours to fix (median)"
+msgstr "الوقت المعتاد للإصلاح (بالساعات، الوسيط)"
 
 msgid "Unban"
 msgstr "ألغِ الحظر"
@@ -1984,6 +2109,9 @@ msgstr "أبلغنا الجهة المختصة بهذه المشكلات الق�
 
 msgid "When sent:"
 msgstr "وقت الإرسال:"
+
+msgid "Where reports are now"
+msgstr "أين البلاغات الآن"
 
 msgid "Which problems do you want alerts about?"
 msgstr "عن أي مشكلات تريد تنبيهات؟"
@@ -2240,3 +2368,15 @@ msgstr "تكبير"
 
 msgid "zoom out"
 msgstr "تصغير"
+
+msgid "“Fixed” counts reports that were marked fixed at any point, even if later closed or reopened; the time to fix is to the first time."
+msgstr "«أُصلحت» تشمل كل بلاغ حُوّل إلى «تم الإصلاح» في أي وقت، حتى لو أُغلق أو أُعيد فتحه لاحقًا؛ ويُحسب وقت الإصلاح حتى أول مرة."
+
+msgid "“I see it too”"
+msgstr "«أرى المشكلة أيضًا»"
+
+msgid "“Rejected” is a duplicate, not the body’s responsibility, not possible to fix, or without enough information."
+msgstr "«مرفوضة» تعني: بلاغ مكرر، أو ليس من اختصاص الجهة، أو لا يمكن معالجته، أو معلوماته غير كافية."
+
+msgid "“Typical” is the median: half of reports took less time, half took more."
+msgstr "«المعتاد» هو الوسيط: نصف البلاغات استغرق وقتًا أقل منه، والنصف الآخر وقتًا أطول."
