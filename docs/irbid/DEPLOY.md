@@ -69,8 +69,9 @@ Fill in the domain, the email addresses, your email provider's SMTP server
 and login, a database password (`openssl rand -hex 24` makes one) and the
 first administrator's email and password. Leave `STAGING_SITE=1` until
 go-live (see [GO-LIVE.md](GO-LIVE.md)): while it is 1, the site shows a
-"test site" banner and reports are emailed to `CONTACT_EMAIL` instead of the
-municipality's departments.
+"test site" banner, and the email that would go to a department about a
+report goes to the person who made the report instead. Test with your own
+addresses.
 
 Each time a container starts, `docker/irbid/render-config` writes the
 app's `conf/general.yml` from `docker/irbid/general.yml.template` and these
@@ -148,8 +149,9 @@ ls -lh /srv/irbid/backups
 **Copy backups off the server.** A backup on the same disk does not survive
 losing the server. Copy the folder daily to another machine or to cloud
 storage, for example with `rsync` from another server or with
-[rclone](https://rclone.org) to S3-compatible storage, from the server's own
-crontab (`crontab -e`):
+[rclone](https://rclone.org) to S3-compatible storage, from root's crontab
+(`sudo crontab -e`; the backup files are readable by root only, because they
+hold residents' personal data):
 
 ```cron
 45 2 * * * rclone sync /srv/irbid/backups remote:irbid-backups
@@ -170,7 +172,7 @@ irbid up -d
 |---|---|
 | See what is running | `irbid ps` |
 | Logs (website, jobs, HTTPS) | `irbid logs -f app`, `irbid logs -f cron`, `irbid logs -f caddy` |
-| What the workflow job would do now | `irbid exec cron setpriv --reuid=fms --regid=fms --init-groups bin/irbid/workflow --verbose` |
+| What the workflow job would do now | `irbid exec -u fms cron bin/irbid/workflow --verbose` |
 | Restart everything | `irbid restart` |
 | A shell inside the app | `irbid exec app bash` |
 | Database console | `irbid exec postgres psql -U fms fixmystreet` |
@@ -204,7 +206,8 @@ irbid up -d
 * **No HTTPS certificate**: `irbid logs caddy`. Usually DNS does not point
   at the server yet, or port 80 is closed.
 * **No emails**: `irbid logs cron` shows each sending job. Check the SMTP
-  settings; with `STAGING_SITE=1` report emails go to `CONTACT_EMAIL`.
+  settings; with `STAGING_SITE=1` a report's email to the department goes to
+  its reporter instead.
 * **"Internal server error"**: `irbid logs app` shows the error.
 * **Photos missing after a restore**: they are re-created from the uploads
   on first view; check that the photos archive was restored.

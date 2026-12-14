@@ -72,6 +72,7 @@ pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
 | Where | Problem | Worked around in |
 |---|---|---|
 | `web/cobrands/sass/_base.scss`, `.skiplink` | Hidden with a literal `left: -9999em`, which in a right-to-left page adds ~160,000px of horizontal scroll. Should use `#{$left}` like the rest of the file. | `web/cobrands/irbid/_irbid.scss` |
+| `web/cobrands/sass/_base.scss`, `.dev-site-notice` | The "staging site" ribbon uses a literal `left: -5em`, so in a right-to-left page it sticks out past the edge and the page scrolls sideways on phones. | `web/cobrands/irbid/_irbid.scss` |
 | `web/cobrands/sass/_base.scss`, `.problem-back` | `width: calc(100% + 2em)` plus padding without `box-sizing: border-box` overflows narrow screens by 32px. | `web/cobrands/irbid/_irbid.scss` |
 | `templates/web/base/header.html` | The commented RTL example (a second `SET html_att = html_att _ ...`) makes the template engine escape the quotes of the `lang` attribute. | `templates/web/irbid/header.html` |
 
@@ -96,3 +97,4 @@ stay in this fork.
 | `perllib/FixMyStreet/App/Controller/Report.pm` | New cobrand hook `report_inspect_check_for_errors` | The same rules on the staff inspect form. |
 | `perllib/FixMyStreet/Roles/DB/PhotoSet.pm` | New cobrand hook `photo_cacheable` | Photos are cached to `web/photo/`, which the web server serves as plain files: without this, a photo staff had viewed became public before approval. |
 | `templates/web/base/dashboard/index.html` | Category names shown with `category_display` (translated); "Area:" wrapped in `loc()` | The summary table listed categories by their stored (English) name, and "Area:" was hard-coded English. |
+| `perllib/FixMyStreet/DB/Result/Problem.pm` | `meta_line` calls a new cobrand hook `change_service_text` (like the existing `change_category_text`) | The line under a report's title showed "Reported via desktop" or "via phone" with the raw, untranslated `service` value. Irbid shows the channel only for phone and in-person reports, in words. |

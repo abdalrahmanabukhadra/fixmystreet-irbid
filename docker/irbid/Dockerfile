@@ -38,6 +38,7 @@ RUN cp conf/general.yml-irbid conf/general.yml \
 # everything as fms.
 USER root
 RUN cp -a web /opt/fms-web \
+ && ln -sf /usr/share/zoneinfo/Asia/Amman /etc/localtime && echo Asia/Amman > /etc/timezone \
  && mkdir -p /var/www/data && chown fms:fms /var/www/data
 
 EXPOSE 3000

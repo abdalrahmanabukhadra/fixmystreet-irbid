@@ -47,7 +47,7 @@ services:
     <<: *app
     command: web
     healthcheck:
-      test: [ "CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:3000/" ]
+      test: [ "CMD", "curl", "-fsS", "-o", "/dev/null", "-H", "X-Forwarded-Proto: https", "http://localhost:3000/" ]
       interval: 30s
       timeout: 10s
       start_period: 120s

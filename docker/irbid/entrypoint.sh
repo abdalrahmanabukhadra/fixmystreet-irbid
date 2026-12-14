@@ -40,7 +40,7 @@ web)
         as_fms bin/createsuperuser "$SUPERUSER_EMAIL" "$SUPERUSER_PASSWORD" >/dev/null
     fi
     exec setpriv --reuid=fms --regid=fms --init-groups -- env HOME=/home/fms \
-        local/bin/plackup -s Starman --listen :3000 --workers "${WEB_WORKERS:-4}" \
+        bin/cron-wrapper perl local/bin/plackup -s Starman --listen :3000 --workers "${WEB_WORKERS:-4}" \
         --max-requests 1000 -E production app.psgi
     ;;
 cron)

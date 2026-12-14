@@ -2256,6 +2256,12 @@ msgstr "قائمة الصلاحيات الممنوحة للمستخدم مفصو
 msgid "a colon-separated list of roles to assign to that user."
 msgstr "قائمة الأدوار المسندة إلى المستخدم مفصولة بنقطتين."
 
+msgid "a phone call"
+msgstr "مكالمة هاتفية"
+
+msgid "a visit to the municipality"
+msgstr "زيارة إلى البلدية"
+
 msgid "and a defect raised"
 msgstr "وسُجّل عطل"
 

@@ -3,7 +3,8 @@
 
 Each ${NAME} is replaced by the environment variable NAME (set from
 docker/irbid/.env by Docker Compose), quoted as a YAML string. A missing
-variable is an error, so a typo in .env is caught at start-up.
+variable is an error, so a typo in .env is caught at start-up. Comment
+lines are copied unchanged.
 """
 import os
 import re
@@ -22,7 +23,9 @@ def value(m):
     return "'" + os.environ[name].replace("'", "''") + "'"
 
 
-text = re.sub(r'\$\{([A-Z_]+)\}', value, text)
+text = ''.join(
+    line if line.lstrip().startswith('#') else re.sub(r'\$\{([A-Z_]+)\}', value, line)
+    for line in text.splitlines(keepends=True))
 if missing:
     sys.exit('Missing in docker/irbid/.env: ' + ', '.join(sorted(set(missing))))
 with open(out, 'w', encoding='utf-8') as f:

@@ -311,6 +311,16 @@ sub report_new_munge_before_insert {
     $report->service($channel eq 'in_person' ? 'in person' : 'phone');
 }
 
+# The line under a report's title says how it came in only for phone and
+# in-person reports, in words; core would show "desktop" or "mobile" for
+# reports made on the site, untranslated.
+sub change_service_text {
+    my ($self, $service) = @_;
+    return _('a phone call') if $service eq 'phone';
+    return _('a visit to the municipality') if $service eq 'in person';
+    return '';
+}
+
 =head2 I see it too
 
 Signed-in residents can add themselves to a report once ("I see it too",

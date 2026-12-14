@@ -4,6 +4,8 @@
 # Keeps BACKUP_KEEP_DAYS days (default 14). Copy /backups off the server too:
 # see docs/irbid/DEPLOY.md, "Backups".
 set -euo pipefail
+# Backups hold personal data: readable by their owner only.
+umask 077
 [ -f /etc/irbid-backup.env ] && source /etc/irbid-backup.env
 KEEP=${BACKUP_KEEP_DAYS:-14}
 STAMP=$(date +%Y-%m-%d-%H%M)

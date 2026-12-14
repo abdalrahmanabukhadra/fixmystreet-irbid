@@ -164,4 +164,7 @@ T = {
     '“I see it too”': '«أرى المشكلة أيضًا»',
     '“Rejected” is a duplicate, not the body’s responsibility, not possible to fix, or without enough information.': '«مرفوضة» تعني: بلاغ مكرر، أو ليس من اختصاص الجهة، أو لا يمكن معالجته، أو معلوماته غير كافية.',
     '“Typical” is the median: half of reports took less time, half took more.': '«المعتاد» هو الوسيط: نصف البلاغات استغرق وقتًا أقل منه، والنصف الآخر وقتًا أطول.',
+    # Report meta line: "Reported via %s ..." (Cobrand::Irbid::change_service_text)
+    'a phone call': 'مكالمة هاتفية',
+    'a visit to the municipality': 'زيارة إلى البلدية',
 }

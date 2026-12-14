@@ -170,6 +170,22 @@ FixMyStreet::override_config {
         is $r->service, 'in person';
     };
 
+    subtest 'the line under a report says how it came in, in words' => sub {
+        my ($p) = $mech->create_problems_for_body(1, $body->id, 'Channel', {
+            category => 'Potholes and road damage', cobrand => 'irbid', service => 'desktop', name => 'Sara' });
+        $mech->get_ok('/report/' . $p->id);
+        my ($meta) = $mech->content =~ m{<p class="report_meta_info">(.*?)</p>}s;
+        ok $meta && $meta !~ /desktop|\x{0639}\x{0628}\x{0631}/, 'no "desktop" or "via" for a report made on the site'
+            or diag $meta // $mech->content;
+        $p->update({ service => 'phone' });
+        $mech->get_ok('/report/' . $p->id);
+        $mech->content_contains('عبر مكالمة هاتفية', 'phone, in Arabic');
+        $p->update({ service => 'in person' });
+        $mech->get_ok('/report/' . $p->id);
+        $mech->content_contains('عبر زيارة إلى البلدية', 'in person, in Arabic');
+        $p->delete;
+    };
+
     subtest 'workflow job' => sub {
         my $waste = $mech->create_contact_ok(body_id => $body->id, category => 'Waste piles', email => 'waste@example.org');
         $waste->set_extra_metadata(irbid_sla_hours => 48);

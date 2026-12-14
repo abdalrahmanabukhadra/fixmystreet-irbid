@@ -27,6 +27,17 @@ h1, h2, h3 {
   #{$left}: 0.4375rem;
 }
 
+// The same with the red "test site" ribbon (shown while STAGING_SITE is 1):
+// in Arabic it stuck out 99px past the left edge and made phones scroll
+// sideways. Put it in the start corner, mirrored.
+.dev-site-notice {
+  left: auto;
+  #{$left}: -5em;
+  @if $direction == right {
+    transform: rotate(45deg);
+  }
+}
+
 // The "back" link on the reporting form is width: calc(100% + 2em) plus
 // 1em padding each side, which overflows a 360px screen by 32px.
 .problem-back {

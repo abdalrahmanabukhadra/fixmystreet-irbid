@@ -17,6 +17,10 @@ FMS_DB_POSTGIS: 0
 BASE_URL: ${BASE_URL}
 # Caddy terminates HTTPS and tells the app so.
 SECURE_PROXY_SSL_HEADER: [ 'X-Forwarded-Proto', 'https' ]
+# Links use the host and port the visitor used (from Caddy's X-Forwarded-*
+# headers), not the app's internal port 3000. Caddy overwrites any such
+# headers sent by visitors, and the app is not reachable from outside.
+using_frontend_proxy: 1
 CONTENT_SECURITY_POLICY: ''
 
 EMAIL_DOMAIN: ${EMAIL_DOMAIN}
@@ -24,8 +28,8 @@ CONTACT_EMAIL: ${CONTACT_EMAIL}
 CONTACT_NAME: '[APP_NAME]'
 DO_NOT_REPLY_EMAIL: ${DO_NOT_REPLY_EMAIL}
 
-# 1 while testing: shows a "test site" banner, and sends reports to
-# CONTACT_EMAIL instead of the bodies. 0 at go-live.
+# 1 while testing: shows a "test site" banner, and sends each report's
+# email to its reporter instead of the body. 0 at go-live.
 STAGING_SITE: ${STAGING_SITE}
 STAGING_FLAGS:
   send_reports: 0
