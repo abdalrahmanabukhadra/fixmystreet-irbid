@@ -130,7 +130,7 @@ foreach my $c (@CATEGORIES) {
 my %STATES = (
     # label => [ type, English name, Arabic name ]
     'investigating' => [ 'open', 'Under review', 'قيد المراجعة' ],
-    'in progress' => [ 'open', 'In progress', 'قيد التنفيذ' ],
+    'in progress' => [ 'open', 'Assigned', 'مُسند إلى فريق العمل' ],
     'fixed' => [ 'fixed', 'Fixed', 'تم الإصلاح' ],
     'not responsible' => [ 'closed', 'Rejected: not our responsibility', 'مرفوض: ليس من اختصاص الجهة' ],
     'duplicate' => [ 'closed', 'Rejected: duplicate', 'مرفوض: بلاغ مكرر' ],

@@ -1,0 +1,43 @@
+[% INCLUDE 'admin/header.html' title=loc('Photos to review') %]
+
+<p class="fms-admin-info">
+  [% loc('These photos are not shown to the public until you approve them. Before approving, check there are no faces, number plates or other personal details. To black them out, or to remove a photo, open the report and use “Moderate”, then “Redact”.') %]
+</p>
+
+[% IF status_message %]
+  <p class="form-success">[% status_message %]</p>
+[% END %]
+
+[% BLOCK item %]
+  <div class="irbid-review">
+    <p class="irbid-review__photos">
+      [% FOR photo IN object.photos %]
+        <a href="[% photo.url_full %]"><img src="[% photo.url_tn %]" alt="" width="90"></a>
+      [% END %]
+    </p>
+    <p>
+      <a href="[% problem.url %][% '#update_' _ object.id IF type == 'update' %]">[% loc('Report') %] [% problem.id %]: [% problem.title | html %]</a><br>
+      <small>[% type == 'update' ? loc('Update') : loc('Report') %], [% prettify_dt(object.confirmed || object.created) %]</small>
+    </p>
+    <form method="post" action="[% c.uri_for_action('admin/photoreview/index') %]">
+      <input type="hidden" name="token" value="[% csrf_token %]">
+      <input type="hidden" name="approve" value="[% type %]:[% object.id %]">
+      <button type="submit" class="btn btn--primary">[% loc('Approve photos') %]</button>
+      <a class="btn" href="[% problem.url %]">[% loc('Open report to redact or remove') %]</a>
+    </form>
+  </div>
+[% END %]
+
+<h2>[% loc('Reports') %] ([% pending_problems.size %])</h2>
+[% FOR p IN pending_problems %]
+  [% PROCESS item object = p, problem = p, type = 'problem' %]
+[% END %]
+[% UNLESS pending_problems.size %]<p>[% loc('None') %]</p>[% END %]
+
+<h2>[% loc('Updates') %] ([% pending_updates.size %])</h2>
+[% FOR u IN pending_updates %]
+  [% PROCESS item object = u, problem = u.problem, type = 'update' %]
+[% END %]
+[% UNLESS pending_updates.size %]<p>[% loc('None') %]</p>[% END %]
+
+[% INCLUDE 'admin/footer.html' %]

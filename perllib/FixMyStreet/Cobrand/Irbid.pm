@@ -20,6 +20,7 @@ use warnings;
 use utf8;
 
 use JSON::MaybeXS;
+use Scalar::Util qw(blessed);
 use Path::Tiny;
 use FixMyStreet;
 
@@ -122,6 +123,214 @@ sub language_switch_url {
     (my $host = $uri->host) =~ s/^(?:ar|en)\.//;
     $uri->host("$code.$host");
     return $uri->as_string;
+}
+
+=head1 WORKFLOW (milestone 4)
+
+=head2 Settings
+
+Defaults, each overridable in COBRAND_FEATURES (C<feature_name: { irbid: value }>):
+
+=over 4
+
+=item * irbid_escalation_factor (1.5): a report is escalated to supervisors
+once it has been open this many times its category's time limit.
+
+=item * irbid_autoclose_days (14): fixed reports that the reporter has not
+reopened are closed after this many days.
+
+=back
+
+The time limit itself is per category, in calendar hours, edited on the
+category's admin page (stored as the contact's C<irbid_sla_hours>).
+
+=cut
+
+my %DEFAULTS = ( irbid_escalation_factor => 1.5, irbid_autoclose_days => 14 );
+sub workflow_setting {
+    my ($self, $name) = @_;
+    my $v = $self->feature($name);
+    return defined $v && $v ne '' ? $v : $DEFAULTS{$name};
+}
+
+# Category time limit in hours, or undef.
+sub sla_hours {
+    my ($self, $problem) = @_;
+    my $contact = $problem->contact or return;
+    my $hours = $contact->get_extra_metadata('irbid_sla_hours');
+    return $hours && $hours > 0 ? $hours : undef;
+}
+
+# Edited on the category page (templates/web/irbid/admin/bodies/_type_field.html).
+sub contact_extra_fields { [ 'irbid_sla_hours' ] }
+
+sub contact_extra_fields_validation {
+    my ($self, $contact, $errors) = @_;
+    my $hours = $contact->get_extra_metadata('irbid_sla_hours');
+    if (defined $hours && $hours ne '') {
+        if ($hours =~ /^\d+$/ && $hours > 0) {
+            $contact->set_extra_metadata(irbid_sla_hours => $hours + 0);
+        } else {
+            $errors->{irbid_sla_hours} = _('The time limit must be a whole number of hours.');
+        }
+    } else {
+        $contact->unset_extra_metadata('irbid_sla_hours');
+    }
+}
+
+=head2 Photos are held until a member of staff approves them
+
+Photos on reports and on residents' updates are not shown publicly until
+someone with the C<moderate> permission approves them on /admin/photoreview
+(they can first black out faces or number plates with the moderation
+"Redact" tool). Photos added by staff are shown at once. Staff who can
+moderate see every photo.
+
+=cut
+
+sub photo_approved {
+    my ($self, $obj) = @_;
+    my $extra;
+    if (blessed $obj) {
+        return 1 if $obj->get_extra_metadata('irbid_photo_approved');
+        return 1 if $obj->isa('FixMyStreet::DB::Result::Comment') && $obj->user && $obj->user->from_body;
+        return 0;
+    }
+    # Some lists pass a plain hash with the extra column still encoded.
+    $extra = $obj->{extra};
+    $extra = eval { decode_json($extra) } if $extra && !ref $extra;
+    return ref $extra eq 'HASH' && $extra->{irbid_photo_approved} ? 1 : 0;
+}
+
+# Municipality staff with the moderate permission review photos for every
+# report, including ones passed on to another body.
+sub user_can_review_photos {
+    my ($self) = @_;
+    my $c = $self->{c} or return 0;
+    return 0 unless $c->user_exists;
+    my $user = $c->user;
+    return 1 if $user->is_superuser;
+    my $body = $self->body or return 0;
+    return $user->from_body && $user->from_body->id == $body->id
+        && $user->has_body_permission_to('moderate');
+}
+
+# Photos are copied to web/photo/ the first time they are served, and the
+# web server then serves those copies to anyone: only do that once approved.
+sub photo_cacheable {
+    my ($self, $obj) = @_;
+    return $self->photo_approved($obj) ? 1 : 0;
+}
+
+sub allow_photo_display {
+    my ($self, $obj, $num) = @_;
+    return 0 unless $obj;
+    return 1 if $self->photo_approved($obj) || $self->user_can_review_photos;
+    return 0;
+}
+
+=head2 Status rules
+
+Staff marking a report fixed must attach an "after" photo; rejecting a
+report needs a public explanation for the reporter (a duplicate can give
+the original report's number instead).
+
+=cut
+
+sub _is_staff_fixed { my $s = shift; $s ne 'fixed - user' && FixMyStreet::DB::Result::Problem->fixed_states()->{$s} }
+sub _is_rejection { my $s = shift; $s ne 'closed' && FixMyStreet::DB::Result::Problem->closed_states()->{$s} }
+
+sub _status_errors {
+    my ($self, %p) = @_;
+    my %errors;
+    return \%errors if $p{new} eq $p{old};
+    if (_is_staff_fixed($p{new}) && !$p{photo}) {
+        $errors{photo} = _('Please add an “after” photo showing the fix before marking the report fixed.');
+    }
+    if (_is_rejection($p{new}) && !$p{text} && !($p{new} eq 'duplicate' && $p{duplicate_of})) {
+        $errors{update} = _('Please explain to the reporter why the report is being rejected.');
+    }
+    return \%errors;
+}
+
+# The update form (staff can change the state there too).
+sub update_check_for_errors {
+    my ($self, $update) = @_;
+    my $c = $self->{c};
+    my $new = $c->get_param('state') or return {};
+    return $self->_status_errors(
+        new => $new, old => $update->problem->state,
+        photo => $c->stash->{upload_fileid}, text => $update->text,
+    );
+}
+
+# The staff inspector form on the report page.
+sub report_inspect_check_for_errors {
+    my ($self, $problem) = @_;
+    my $c = $self->{c};
+    return [] unless $problem->is_column_changed('state');
+    # Not saved yet, so the database still has the previous state.
+    my $old = $problem->result_source->resultset->find($problem->id)->state;
+    my $errors = $self->_status_errors(
+        new => $problem->state, old => $old,
+        photo => $c->stash->{upload_fileid},
+        text => $c->get_param('include_update') && $c->get_param('public_update'),
+        duplicate_of => $c->get_param('duplicate_of'),
+    );
+    return [ values %$errors ];
+}
+
+# Core sends its questionnaire four weeks after a report is sent; Irbid
+# instead asks the reporter as soon as staff mark it fixed
+# (FixMyStreet::Script::Irbid, run by bin/irbid/workflow).
+sub send_questionnaire { 0 }
+
+=head2 Reports made for someone else
+
+Staff with C<contribute_as_another_user> choose "Another user" and say how
+the report came in (phone call or in person). Core records who entered it
+(C<contributed_by>); the channel goes in the report's C<service> field.
+
+=cut
+
+sub report_new_munge_before_insert {
+    my ($self, $report) = @_;
+    my $c = $self->{c} or return;
+    return unless ($report->get_extra_metadata('contributed_as') || '') eq 'another_user';
+    my $channel = $c->get_param('irbid_channel') || '';
+    $report->service($channel eq 'in_person' ? 'in person' : 'phone');
+}
+
+=head2 I see it too
+
+Signed-in residents can add themselves to a report once ("I see it too",
+L<FixMyStreet::App::Controller::SeeItToo>); they are subscribed to its
+updates. The count is kept in C<interest_count>, the people in the
+C<irbid_seen_by> extra field.
+
+=cut
+
+sub see_it_too { 1 }
+
+sub seen_by {
+    my ($self, $problem) = @_;
+    return $problem->get_extra_metadata('irbid_seen_by') || [];
+}
+
+sub has_seen {
+    my ($self, $problem, $user) = @_;
+    return 0 unless $user;
+    return 1 if $problem->user_id == $user->id;
+    return scalar grep { $_ == $user->id } @{ $self->seen_by($problem) };
+}
+
+sub admin_pages {
+    my $self = shift;
+    my $pages = $self->SUPER::admin_pages();
+    my $user = $self->{c}->user;
+    $pages->{photoreview} = [ _('Photos to review'), 3 ]
+        if $user->has_body_permission_to('moderate');
+    return $pages;
 }
 
 =head2 area_check

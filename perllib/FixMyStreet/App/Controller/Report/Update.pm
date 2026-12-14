@@ -415,6 +415,11 @@ sub check_for_errors : Private {
         $field_errors{photo} = $photo_error;
     }
 
+    # Let the cobrand add its own checks (cf. report_check_for_errors)
+    if ( my $cobrand_errors = $c->cobrand->call_hook(update_check_for_errors => $c->stash->{update}) ) {
+        %field_errors = ( %field_errors, %$cobrand_errors );
+    }
+
     # Now assign the username error according to where it came from
     if ($field_errors{username}) {
         if ($c->get_param('submit_sign_in') || $c->get_param('password_sign_in')) {

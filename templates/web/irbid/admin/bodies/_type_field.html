@@ -1,0 +1,6 @@
+[%# Irbid: per-category time limit (FixMyStreet::Cobrand::Irbid::contact_extra_fields). -%]
+<label for="irbid_sla_hours">[% loc('Time limit to fix (hours)') %]</label>
+<p class="form-hint" id="irbid_sla_hours-hint">[% loc('Calendar hours from when the report is received. Reports still open after this time are emailed to the coordinator as overdue, and escalated to supervisors later. Leave empty for no time limit.') %]</p>
+[% IF errors.irbid_sla_hours %]<p class="form-error">[% errors.irbid_sla_hours %]</p>[% END %]
+<input type="text" inputmode="numeric" class="form-control" id="irbid_sla_hours" aria-describedby="irbid_sla_hours-hint"
+    name="extra[irbid_sla_hours]" size="6" value="[% contact.get_extra_metadata('irbid_sla_hours') | html %]">

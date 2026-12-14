@@ -52,3 +52,27 @@ h1, h2, h3 {
 .nicetable td {
     overflow-wrap: anywhere;
 }
+
+// "I see it too" box on the report page
+.irbid-seen {
+    margin: 1em 0;
+    padding: 0.75em 1em;
+    background: $lime;
+    border-radius: 0.375em;
+    p { margin: 0.25em 0; }
+}
+.irbid-seen__count { font-weight: bold; }
+.irbid-seen__hint { font-size: 0.875em; }
+.irbid-seen__button { margin: 0.5em 0; }
+.irbid-photo-pending {
+    padding: 0.5em 0.75em;
+    background: #fff4d6;
+    border-#{$left}: 4px solid $coral;
+}
+
+// Admin: photos to review
+.irbid-review {
+    padding: 0.75em 0;
+    border-bottom: 1px solid #ccc;
+    img { margin-#{$right}: 0.5em; }
+}

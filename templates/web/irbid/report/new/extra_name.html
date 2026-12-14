@@ -1,0 +1,11 @@
+[%# Irbid: when staff report on someone's behalf, how the report came in.
+    Saved as the report's service (Cobrand::Irbid::report_new_munge_before_insert). -%]
+[% IF c.namespace == 'report/new' AND c.user_exists AND c.user.has_permission_to('contribute_as_another_user', bodies_ids) %]
+<div class="irbid-channel">
+  <label for="irbid_channel">[% loc('If reporting for someone else, how did they contact you?') %]</label>
+  <select class="form-control" id="irbid_channel" name="irbid_channel">
+    <option value="phone"[% ' selected' IF c.get_param('irbid_channel') != 'in_person' %]>[% loc('Phone call') %]</option>
+    <option value="in_person"[% ' selected' IF c.get_param('irbid_channel') == 'in_person' %]>[% loc('In person') %]</option>
+  </select>
+</div>
+[% END %]

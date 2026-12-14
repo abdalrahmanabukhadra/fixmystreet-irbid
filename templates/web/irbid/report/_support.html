@@ -1,0 +1,25 @@
+[%# "I see it too" (FixMyStreet::App::Controller::SeeItToo), and a note for
+    staff when this report's photos are waiting for review. -%]
+[% IF problem.photo AND NOT c.cobrand.photo_approved(problem) AND c.cobrand.user_can_review_photos(problem) %]
+  <p class="irbid-photo-pending">
+    [% loc('This report’s photos are not public yet.') %]
+    <a href="/admin/photoreview">[% loc('Review photos') %]</a>
+  </p>
+[% END %]
+[% IF problem.is_open AND NOT problem.non_public %]
+[% seen_count = problem.interest_count || 0 %]
+<div class="irbid-seen" id="seen">
+  [% IF seen_count %]
+    <p class="irbid-seen__count">[% tprintf( nget('%d more person has seen this problem', '%d more people have seen this problem', seen_count), seen_count ) %]</p>
+  [% END %]
+  [% IF c.user_exists AND c.cobrand.has_seen(problem, c.user.obj) %]
+    <p class="irbid-seen__done">[% IF c.user.id == problem.user_id %][% loc('You reported this problem.') %][% ELSE %][% loc('You have said you see this problem too. We’ll email you when it’s updated.') %][% END %]</p>
+  [% ELSE %]
+    <form method="post" action="/seeit/[% problem.id %]">
+      <input type="hidden" name="token" value="[% csrf_token %]">
+      <button type="submit" class="btn btn--block irbid-seen__button">[% loc('I see it too') %]</button>
+    </form>
+    <p class="irbid-seen__hint">[% c.user_exists ? loc('This tells the municipality more people are affected, and subscribes you to updates.') : loc('You’ll be asked to sign in first, so each person is counted once.') %]</p>
+  [% END %]
+</div>
+[% END %]

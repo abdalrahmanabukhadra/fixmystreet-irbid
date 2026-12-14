@@ -27,6 +27,12 @@ sub get_photoset {
     } elsif (ref $self eq 'FixMyStreet::DB::Result::Problem') {
         $cacheable = !$self->non_public;
     }
+    # A cobrand can stop public cache files being written, e.g. for photos
+    # that are not public yet.
+    if ($cacheable and my $cobrand = $self->result_source->schema->cobrand) {
+        my $hook = $cobrand->call_hook(photo_cacheable => $self);
+        $cacheable = $hook if defined $hook;
+    }
 
     return FixMyStreet::App::Model::PhotoSet->new({
         db_data => $self->photo,

@@ -619,6 +619,14 @@ sub inspect : Private {
             push @{ $c->stash->{errors} }, $photo_error;
         }
 
+        # Let the cobrand add its own checks (cf. report_check_for_errors)
+        if ( my $cobrand_errors = $c->cobrand->call_hook(report_inspect_check_for_errors => $problem) ) {
+            if (@$cobrand_errors) {
+                $valid = 0;
+                push @{ $c->stash->{errors} }, @$cobrand_errors;
+            }
+        }
+
         if ($valid) {
             $problem->lastupdate( \'current_timestamp' );
             $problem->update;
