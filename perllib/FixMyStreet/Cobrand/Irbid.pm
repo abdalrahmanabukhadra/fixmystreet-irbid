@@ -79,6 +79,23 @@ sub body {
     )->first;
 }
 
+=head2 permission_body_override
+
+Municipality staff keep their permissions on a report after passing it to
+one of the other bodies (by changing its category), so they can still
+record what happened: the other bodies only receive reports by email.
+
+=cut
+
+sub permission_body_override {
+    my ($self, $body_ids) = @_;
+    my $gim = $self->body or return;
+    my %pilot = map { $_ => 1 } FixMyStreet::DB->resultset('Body')
+        ->search({ cobrand => 'irbid' })->get_column('id')->all;
+    return unless grep { $pilot{$_} } @$body_ids;
+    return [ @$body_ids, $gim->id ];
+}
+
 # /reports goes straight to the municipality's list of reports: the
 # all-bodies summary is not useful for a single-municipality pilot.
 sub all_reports_single_body { { name => 'Greater Irbid Municipality' } }

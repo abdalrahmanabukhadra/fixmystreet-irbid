@@ -175,9 +175,9 @@ my @COORDINATOR_PERMS = qw(
     contribute_as_another_user contribute_as_body assign_report_to_user
     view_body_contribute_details user_edit template_edit view_dashboard
 );
-my @SUPERVISOR_PERMS = qw(
-    report_inspect report_view_private view_body_contribute_details view_dashboard
-);
+# Supervisors can do everything coordinators can; they also get the
+# escalation emails (irbid_escalation_role) and use the performance page.
+my @SUPERVISOR_PERMS = @COORDINATOR_PERMS;
 
 my %role;
 foreach ([ 'Coordinator', \@COORDINATOR_PERMS ], [ 'Supervisor', \@SUPERVISOR_PERMS ]) {

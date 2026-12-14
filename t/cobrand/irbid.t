@@ -170,6 +170,19 @@ FixMyStreet::override_config {
         is $r->service, 'in person';
     };
 
+    subtest 'municipality staff keep their rights on reports passed to another body' => sub {
+        my ($p) = $mech->create_problems_for_body(1, $other->id, 'Passed on', {
+            category => 'Potholes and road damage', cobrand => 'irbid' });
+        FixMyStreet::DB->schema->cobrand($cobrand);
+        ok $staff->has_permission_to('report_inspect', $p->bodies_str_ids), 'coordinator can still inspect it';
+        ok !$outsider->has_permission_to('report_inspect', $p->bodies_str_ids), 'no rights added for anyone else';
+        $mech->log_in_ok($staff->email);
+        $mech->get_ok('/report/' . $p->id);
+        $mech->content_contains('report_inspect_form', 'the staff form is shown');
+        $mech->log_out_ok;
+        $p->delete;
+    };
+
     subtest 'the line under a report says how it came in, in words' => sub {
         my ($p) = $mech->create_problems_for_body(1, $body->id, 'Channel', {
             category => 'Potholes and road damage', cobrand => 'irbid', service => 'desktop', name => 'Sara' });
