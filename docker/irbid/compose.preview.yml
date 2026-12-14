@@ -1,0 +1,9 @@
+# Add-on for previewing on your own computer: catches the site's emails.
+#   docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml up -d --build
+# Site: https://irbid.localhost   Emails: http://localhost:8025
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"

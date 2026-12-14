@@ -47,6 +47,44 @@
 
 ![ملخص الأداء للطباعة](docs/irbid/screenshots/m5-printable-summary-ar.png)
 
+## تجربة الموقع على جهازك
+
+تحتاج إلى [Docker Desktop](https://www.docker.com/products/docker-desktop/) (ويندوز أو
+ماك) أو Docker على لينكس، وإلى git. يجب ألا يستخدم أي برنامج آخر المنفذين 80 و443.
+نفّذ الأوامر الآتية في الطرفية (PowerShell على ويندوز):
+
+<div dir="ltr">
+
+```bash
+git clone https://github.com/abdalrahmanabukhadra/fixmystreet-irbid.git
+cd fixmystreet-irbid
+git checkout irbid
+git config submodule.commonlib.url https://github.com/mysociety/commonlib.git
+git submodule update --init commonlib
+cp docker/irbid/preview.env docker/irbid/.env
+docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml up -d --build
+```
+
+</div>
+
+يستغرق التشغيل الأول من ١٥ إلى ٤٠ دقيقة. ثم أضف الموظفين التجريبيين و٢٠ بلاغًا
+نموذجيًا:
+
+<div dir="ltr">
+
+```bash
+docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml run --rm app bin/irbid/seed --commit
+```
+
+</div>
+
+* افتح **https://irbid.localhost** (بالعربية) أو **https://en.irbid.localhost**
+  (بالإنجليزية). سيحذّرك المتصفح من أن الشهادة غير موثوقة لأنها شهادة تجريبية
+  محلية: اختر «متقدم» ثم المتابعة.
+* صفحات الموظفين: ادخل بـ `supervisor@irbid.example` أو `coordinator@irbid.example`
+  وكلمة المرور `irbid-demo-2026`، ثم افتح https://irbid.localhost/admin
+* كل رسائل البريد التي يرسلها الموقع تظهر على **http://localhost:8025**.
+
 ## الوثائق
 
 | الوثيقة | لمن |

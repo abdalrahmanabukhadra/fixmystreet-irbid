@@ -72,6 +72,40 @@ in [docs/irbid/FILES.md](docs/irbid/FILES.md).
 | [docs/irbid/staff-guide-ar.md](docs/irbid/staff-guide-ar.md) | Municipality staff (Arabic) |
 | [docs/irbid/FILES.md](docs/irbid/FILES.md) | What was added and changed, file by file |
 
+## See it on your own computer
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+(Windows or Mac) or Docker on Linux, and git. Nothing else on the computer
+should be using ports 80 and 443. In a terminal (PowerShell on Windows):
+
+```bash
+git clone https://github.com/abdalrahmanabukhadra/fixmystreet-irbid.git
+cd fixmystreet-irbid
+git checkout irbid
+git config submodule.commonlib.url https://github.com/mysociety/commonlib.git
+git submodule update --init commonlib
+cp docker/irbid/preview.env docker/irbid/.env
+docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml up -d --build
+```
+
+The first start takes 15 to 40 minutes (it builds the image). Then add the
+demo staff and 20 sample reports:
+
+```bash
+docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml run --rm app bin/irbid/seed --commit
+```
+
+* Open **https://irbid.localhost** (Arabic) or **https://en.irbid.localhost**
+  (English). The browser warns that the certificate is not trusted, because
+  it is a local test certificate: choose "Advanced" and continue.
+* Staff pages: log in as `supervisor@irbid.example` or
+  `coordinator@irbid.example`, password `irbid-demo-2026`, then open
+  https://irbid.localhost/admin
+* Every email the site sends is caught at **http://localhost:8025**.
+
+Stop it with `docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml down`
+(add `-v` to delete the data too).
+
 ## Quick start (development)
 
 ```bash
