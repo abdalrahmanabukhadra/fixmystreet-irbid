@@ -1,0 +1,105 @@
+# FixMyStreet configuration for the Irbid pilot in production.
+#
+# Do not edit conf/general.yml in the container: it is written from this
+# file each time a container starts (docker/irbid/render-config), filling in
+# each ${NAME} from docker/irbid/.env. Values are quoted for YAML there.
+# Settings that are the same everywhere are written out here.
+
+FMS_DB_HOST: 'postgres'
+FMS_DB_PORT: '5432'
+FMS_DB_NAME: 'fixmystreet'
+FMS_DB_USER: 'fms'
+FMS_DB_PASS: ${DB_PASSWORD}
+FMS_DB_SSLMODE: 'disable'
+FMS_DB_POSTGIS: 0
+
+# The Arabic site; ar. and en. subdomains choose the language.
+BASE_URL: ${BASE_URL}
+# Caddy terminates HTTPS and tells the app so.
+SECURE_PROXY_SSL_HEADER: [ 'X-Forwarded-Proto', 'https' ]
+CONTENT_SECURITY_POLICY: ''
+
+EMAIL_DOMAIN: ${EMAIL_DOMAIN}
+CONTACT_EMAIL: ${CONTACT_EMAIL}
+CONTACT_NAME: '[APP_NAME]'
+DO_NOT_REPLY_EMAIL: ${DO_NOT_REPLY_EMAIL}
+
+# 1 while testing: shows a "test site" banner, and sends reports to
+# CONTACT_EMAIL instead of the bodies. 0 at go-live.
+STAGING_SITE: ${STAGING_SITE}
+STAGING_FLAGS:
+  send_reports: 0
+  skip_checks: 0
+  hide_staging_banner: 0
+
+EXAMPLE_PLACES: [ 'شارع الجامعة', 'دوار القبة' ]
+LANGUAGES:
+  - 'ar,العربية,ar_JO'
+  - 'en-gb,English,en_GB'
+DB_FULL_TEXT_SEARCH_CONFIG: 'english'
+TIME_ZONE: 'Asia/Amman'
+
+# Persistent volumes (see compose.yml).
+GEO_CACHE: '/var/www/data/cache/'
+PHOTO_STORAGE_BACKEND: 'FileSystem'
+PHOTO_STORAGE_OPTIONS:
+  UPLOAD_DIR: '/var/www/data/upload/'
+
+# The pilot uses the built-in "fake MapIt" (one area, 161, "Everywhere");
+# the pilot polygon is checked by the cobrand. The web container serves it.
+MAPIT_URL: 'http://app:3000/fakemapit/'
+MAPIT_TYPES: [ 'ZZZ' ]
+MAPIT_ID_WHITELIST: []
+MAPIT_GENERATION: 0
+MAPIT_TYPES_CHILDREN: ''
+
+GEOCODER: ''
+GOOGLE_MAPS_API_KEY: ''
+BING_MAPS_API_KEY: ''
+GEOCODING_DISAMBIGUATION: ''
+MAP_TYPE: 'OSM'
+
+ALLOWED_COBRANDS:
+  - irbid: '.'
+COBRAND_FEATURES: ''
+
+RSS_LIMIT: '20'
+OPEN311_LIMIT: 1000
+ALL_REPORTS_PER_PAGE: 100
+
+FACEBOOK_APP_ID: ''
+FACEBOOK_APP_SECRET: ''
+TWITTER_KEY: ''
+TWITTER_SECRET: ''
+
+# Outgoing email. SMTP_TYPE is '', 'ssl' or 'tls'.
+SMTP_SMARTHOST: ${SMTP_HOST}
+SMTP_TYPE: ${SMTP_TYPE}
+SMTP_PORT: ${SMTP_PORT}
+SMTP_USERNAME: ${SMTP_USERNAME}
+SMTP_PASSWORD: ${SMTP_PASSWORD}
+
+CHECK_HAVEIBEENPWNED: 0
+CHECK_USERCHECK: ''
+GAZE_URL: 'https://gaze.mysociety.org/gaze'
+MEMCACHED_HOST: 'memcached'
+CACHE_TIMEOUT: 3600
+AREA_LINKS_FROM_PROBLEMS: '0'
+TESTING_COUNCILS: ''
+MESSAGE_MANAGER_URL: ''
+RECAPTCHA: ''
+PHONE_COUNTRY: 'JO'
+SMS_AUTHENTICATION: 0
+TWILIO_ACCOUNT_SID: ''
+TWILIO_AUTH_TOKEN: ''
+TWILIO_FROM_PARAMETER: ''
+TWILIO_MESSAGING_SERVICE_SID: ''
+LOGIN_REQUIRED: 0
+SIGNUPS_DISABLED: 0
+FETCH_COMMENTS_PROCESSES_MIN: 0
+FETCH_COMMENTS_PROCESSES_MAX: 0
+FETCH_COMMENTS_PROCESS_TIMEOUT: 0
+QUEUE_DAEMON_PROCESSES: 4
+O311_POLLING_INTERVAL: 2
+O311_POLLING_MAX_TRIES: 5
+WASTEWORKS_BACKEND_TMP_DIR: '/tmp'

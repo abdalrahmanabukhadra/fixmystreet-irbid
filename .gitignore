@@ -70,3 +70,5 @@ gh_fixmycommunity
 [Kk]iit[Cc]*
 [Tt]ransport[Ff]ocus*
 locale/*/LC_MESSAGES/autoIrbid.po
+docker/irbid/.env
+docker/irbid/backups/

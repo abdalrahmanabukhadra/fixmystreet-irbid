@@ -1,0 +1,16 @@
+# Scheduled jobs for the Irbid pilot in production (the cron container).
+# Output goes to the container's log (docker compose logs cron) via /var/log/irbid/cron.log
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+FMS=/var/www/fixmystreet
+
+# Send new reports and updates to the bodies by email
+*/5 * * * * fms cd $FMS && flock -n /tmp/send-reports.lock bin/send-reports >> /var/log/irbid/cron.log 2>&1
+# Email alerts to subscribers (report updates, "I see it too", areas)
+2,32 * * * * fms cd $FMS && flock -n /tmp/send-alerts.lock bin/send-alerts >> /var/log/irbid/cron.log 2>&1
+# Overdue and escalation emails, questionnaire on fix, closing reports left fixed
+17 * * * * fms cd $FMS && flock -n /tmp/workflow.lock bin/irbid/workflow --commit --verbose >> /var/log/irbid/cron.log 2>&1
+# Remove expired login sessions
+40 3 * * * fms cd $FMS && bin/expire-sessions >> /var/log/irbid/cron.log 2>&1
+# Daily backup of the database and photos (docker/irbid/backup.sh)
+15 2 * * * root cd $FMS && docker/irbid/backup.sh >> /var/log/irbid/cron.log 2>&1

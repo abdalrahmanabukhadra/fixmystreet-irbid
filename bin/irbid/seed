@@ -6,6 +6,8 @@
 #   bin/irbid/seed            # dry run, rolls back
 #   bin/irbid/seed --commit   # write to the database
 #   bin/irbid/seed --commit --no-reports   # setup only, no sample reports
+#   bin/irbid/seed --commit --production   # for the live site: no sample
+#                                          # reports and no demo staff accounts
 #
 # Safe to re-run: bodies, categories, states and users are updated in place.
 # Sample reports are only created when no Irbid reports exist yet.
@@ -35,6 +37,7 @@ my ($opt, $usage) = describe_options(
     '%c %o',
     [ 'commit', 'Actually write to the database' ],
     [ 'no-reports', 'Do not create sample reports' ],
+    [ 'production', 'For the live site: no sample reports and no demo staff (add real staff in the admin)' ],
     [ 'password=s', 'Password for the demo staff users', { default => 'irbid-demo-2026' } ],
     [ 'updates-email=s', 'Address of the account the municipality\'s automatic updates are posted as (it cannot log in)', { default => 'updates@gim.irbid.example' } ],
     [ 'help', 'Print usage and exit', { shortcircuit => 1 } ],
@@ -189,6 +192,7 @@ my @USERS = (
     { email => 'coordinator@irbid.example', name => 'منسق البلاغات (تجريبي)', role => 'Coordinator' },
     { email => 'supervisor@irbid.example', name => 'المشرف (تجريبي)', role => 'Supervisor' },
 );
+@USERS = () if $opt->production;
 foreach my $u (@USERS) {
     my $user = $schema->resultset('User')->find_or_new({ email => $u->{email} });
     $user->name($u->{name});
@@ -199,7 +203,7 @@ foreach my $u (@USERS) {
     $user->user_roles->find_or_create({ role_id => $role{$u->{role}}->id });
     say "Staff: $u->{email} ($u->{role})";
 }
-say '  Demo staff password: ', $opt->password, ' (change it after the first login)';
+say '  Demo staff password: ', $opt->password, ' (change it after the first login)' if @USERS;
 
 # Automatic updates (e.g. closing reports left fixed, bin/irbid/workflow)
 # are posted as this account, shown with the municipality's name.
@@ -212,7 +216,7 @@ say 'Automatic updates posted as: ', $opt->updates_email;
 
 # ---------------------------------------------------------------- sample reports
 
-if ($opt->no_reports) {
+if ($opt->no_reports || $opt->production) {
     finish();
 }
 if ($schema->resultset('Problem')->search({ cobrand => $COBRAND })->count) {

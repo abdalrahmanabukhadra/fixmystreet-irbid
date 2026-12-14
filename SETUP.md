@@ -1,7 +1,8 @@
 # Setting up FixMyStreet for Irbid (development)
 
-This fork adds an `irbid` cobrand to mySociety's FixMyStreet Platform. Core
-code is unchanged, so updates from upstream can be merged
+This fork adds an `irbid` cobrand to mySociety's FixMyStreet Platform. Changes
+to core code are limited to a few small hooks, listed in
+[docs/irbid/FILES.md](docs/irbid/FILES.md), so updates from upstream can be merged
 (see [Updating from upstream](#updating-from-upstream)).
 
 There are two ways to run it locally:

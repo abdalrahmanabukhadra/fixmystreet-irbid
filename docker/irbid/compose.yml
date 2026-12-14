@@ -1,0 +1,88 @@
+# Production stack for the Irbid pilot. From the top of the checkout:
+#
+#   cp docker/irbid/.env.example docker/irbid/.env    # then edit it
+#   docker compose -f docker/irbid/compose.yml up -d --build
+#
+# See docs/irbid/DEPLOY.md.
+name: irbid
+
+x-app: &app
+  build:
+    context: ../..
+    dockerfile: docker/irbid/Dockerfile
+  image: irbid-fixmystreet:latest
+  env_file: .env
+  environment:
+    BASE_URL: https://${DOMAIN}
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    memcached:
+      condition: service_started
+  volumes:
+    - data:/var/www/data            # uploaded photos, geocoder cache
+    - web:/var/www/fixmystreet/web  # static files + approved photo cache, shared with Caddy
+    - ${BACKUP_DIR:-./backups}:/backups
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [ app ]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - web:/srv/web:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  app:
+    <<: *app
+    command: web
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:3000/" ]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+
+  cron:
+    <<: *app
+    command: cron
+    depends_on:
+      app:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fms
+      POSTGRES_DB: fixmystreet
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U fms -d fixmystreet" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  memcached:
+    image: memcached:1.6
+    restart: unless-stopped
+    command: [ "memcached", "-m", "128" ]
+
+volumes:
+  pgdata:
+  data:
+  web:
+  caddy_data:
+  caddy_config:

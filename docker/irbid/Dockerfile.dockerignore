@@ -1,0 +1,13 @@
+# Build context for docker/irbid/Dockerfile (the whole checkout, minus these)
+.git
+local
+node_modules
+conf/general.yml
+docker/irbid/.env
+docs/theme
+web/photo
+web/cobrands/*/*.css
+locale/*/LC_MESSAGES/*.mo
+locale/*/LC_MESSAGES/autoIrbid.po
+../upload
+../cache

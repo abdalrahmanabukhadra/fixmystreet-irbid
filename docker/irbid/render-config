@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Write conf/general.yml from docker/irbid/general.yml.template.
+
+Each ${NAME} is replaced by the environment variable NAME (set from
+docker/irbid/.env by Docker Compose), quoted as a YAML string. A missing
+variable is an error, so a typo in .env is caught at start-up.
+"""
+import os
+import re
+import sys
+
+template, out = sys.argv[1], sys.argv[2]
+text = open(template, encoding='utf-8').read()
+missing = []
+
+
+def value(m):
+    name = m.group(1)
+    if name not in os.environ:
+        missing.append(name)
+        return "''"
+    return "'" + os.environ[name].replace("'", "''") + "'"
+
+
+text = re.sub(r'\$\{([A-Z_]+)\}', value, text)
+if missing:
+    sys.exit('Missing in docker/irbid/.env: ' + ', '.join(sorted(set(missing))))
+with open(out, 'w', encoding='utf-8') as f:
+    f.write(text)

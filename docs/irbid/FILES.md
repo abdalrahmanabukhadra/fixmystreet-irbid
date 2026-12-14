@@ -40,6 +40,17 @@ each a small hook or fix to propose upstream.
 | **Performance (milestone 5)** | |
 | `perllib/FixMyStreet/Irbid/Performance.pm` | The figures: received, fixed within time limit, typical (median) hours to respond and fix, open, overdue, rejected, reopened, "I see it too"; by category (grouped by `irbid_category_key` across bodies), by body, by channel |
 | `perllib/FixMyStreet/App/Controller/Admin/Performance.pm`, `templates/web/irbid/admin/performance/` | Admin page "Performance" (`/admin/performance`), CSV download of every report (`?format=csv`, UTF-8 with BOM so Excel shows Arabic) and a printable A4 summary (`?print=1`) |
+| **Production (milestone 6)** | |
+| `docker/irbid/Dockerfile`, `Dockerfile.dockerignore` | The production image (Ubuntu 24.04, Perl modules, compiled CSS and translations) |
+| `docker/irbid/compose.yml` | Caddy (HTTPS), app (Starman), cron, PostgreSQL 16, memcached |
+| `docker/irbid/Caddyfile` | HTTPS for the domain and its `ar.`/`en.` subdomains; serves static files and approved photos |
+| `docker/irbid/general.yml.template`, `render-config`, `.env.example` | Production configuration, filled in from `docker/irbid/.env` (not in git) at each start |
+| `docker/irbid/entrypoint.sh` | Starts the web server (after upgrading the database) or the scheduled jobs |
+| `docker/irbid/crontab` | Scheduled jobs in the `cron` container |
+| `docker/irbid/backup.sh`, `restore.sh` | Nightly database and photo backups; restore |
+| `bin/irbid/seed --production` | Bodies, categories and states only, without demo staff or sample reports |
+| `docs/irbid/DEPLOY.md`, `GO-LIVE.md`, `staff-guide-ar.md` | Server guide, go-live checklist, Arabic guide for staff |
+| `README.irbid.md`, `README.irbid.ar.md` | Overview in English and Arabic (`README.md` has a one-line pointer to them) |
 
 ## Core templates overridden
 

@@ -1,0 +1,40 @@
+# HTTPS front end for the Irbid pilot. Caddy gets and renews Let's Encrypt
+# certificates for the three names automatically (ports 80 and 443 must be
+# open and DNS must point at this server).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN}, ar.{$DOMAIN}, en.{$DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 20MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Files that exist in the app's web/ folder (CSS, JS, images, fonts and
+	# approved photos already cached) are served directly; everything else
+	# goes to the app, as in core's nginx example.
+	@file {
+		file {
+			root /srv/web
+		}
+		not path */
+	}
+	handle @file {
+		root * /srv/web
+		@versioned path *.css *.js *.woff2 *.svg *.png *.jpg *.jpeg *.gif *.webp
+		header @versioned Cache-Control "public, max-age=2592000"
+		file_server
+	}
+	handle {
+		reverse_proxy app:3000 {
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+}
