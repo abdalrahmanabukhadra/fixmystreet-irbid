@@ -108,6 +108,8 @@ sudo apt-get install -y make g++ jhead liblocale-gettext-perl libpng-dev \
   postgresql-server-dev-all gnuplot libexpat1-dev libssl-dev zlib1g-dev \
   libxml2-dev libreadline-dev locales
 sudo locale-gen en_GB.UTF-8 ar_JO.UTF-8
+# Only needed to run core's own test suite, which tests other cobrands' languages:
+sudo locale-gen cy_GB.UTF-8 sv_SE.UTF-8 nb_NO.UTF-8 de_CH.UTF-8
 ```
 
 (`conf/packages.generic` also lists `ttf-bitstream-vera`, which no longer

@@ -16,8 +16,10 @@ mySociety merge cleanly. No core file is modified.
 | `web/cobrands/irbid/*.scss` | Styles; `base-rtl.scss` / `layout-rtl.scss` build the mirrored version |
 | `web/cobrands/irbid/fonts/` | IBM Plex Sans Arabic (SIL Open Font License), served locally |
 | `SETUP.md` | Development setup |
+| `t/cobrand/irbid.t` | Tests: pilot area, Arabic/RTL default, `/reports` redirect, admin access, locale after a failed Gaze lookup |
+| `templates/web/irbid/admin/_index_intro.html` | Admin welcome text for municipality staff |
 | `locale/irbid/ar_*.py` | Arabic translations (source tables, one Python dict each) |
-| `bin/irbid/make-po` | Builds `locale/ar.UTF-8/LC_MESSAGES/Irbid.po` from those tables, merges it over the core Arabic file into `autoIrbid.po`/`.mo` (the cobrand's gettext domain) |
+| `bin/irbid/make-po` | Changes core's Arabic term تقرير to بلاغ (report) in strings the tables don't override, then builds `locale/ar.UTF-8/LC_MESSAGES/Irbid.po` from those tables, merges it over the core Arabic file into `autoIrbid.po`/`.mo` (the cobrand's gettext domain) |
 | `templates/web/irbid/about/faq-{ar,en-gb}.html`, `privacy-{ar,en-gb}.html` | Help and privacy pages (privacy is a draft for legal review; `[RETENTION_PERIOD]` to fill in) |
 | `templates/email/irbid/ar/` | Arabic versions of every email residents receive (text and HTML) |
 | `templates/email/irbid/_email_rtl.html`, `ar/_email_setting_overrides.html` | Right-to-left layout for Arabic HTML emails, through core's settings hook |

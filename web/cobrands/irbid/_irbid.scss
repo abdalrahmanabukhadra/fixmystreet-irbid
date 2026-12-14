@@ -47,3 +47,8 @@ h1, h2, h3 {
   white-space: nowrap;
   &:hover, &:focus { color: $lime; text-decoration: none; }
 }
+
+// Long words (e.g. cookie names) in tables must not widen the page.
+.nicetable td {
+    overflow-wrap: anywhere;
+}

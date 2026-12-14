@@ -96,6 +96,15 @@ sub council_rss_alert_options {
     return ( \@options, undef );
 }
 
+# Municipality staff (the coordinator and supervisors) can use the admin,
+# limited by their role's permissions. Other bodies only receive emails.
+sub admin_allow_user {
+    my ( $self, $user ) = @_;
+    return 1 if $user->is_superuser;
+    my $body = $self->body or return;
+    return $user->from_body && $user->from_body->id == $body->id;
+}
+
 # Emails link back to the language the report was made in.
 sub base_url_with_lang {
     my $self = shift;

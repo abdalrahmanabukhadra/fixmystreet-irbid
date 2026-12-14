@@ -69,11 +69,45 @@ def template_entries():
     return out
 
 
+# Irbid says بلاغ (report) everywhere; core's Arabic mostly says تقرير.
+TERMS = [('التقارير', 'البلاغات'), ('تقارير', 'بلاغات'), ('تقرير', 'بلاغ')]
+
+
+def core_terminology(tmpl, table):
+    """Core Arabic strings not in our tables, with Irbid's terminology.
+
+    Returns msgid -> msgstr (or list of plural forms) for every current,
+    non-fuzzy core translation that uses a word in TERMS."""
+    text = open(f'{LC}/FixMyStreet.po', encoding='utf-8').read()
+    out = {}
+    for block in text.split('\n\n'):
+        if re.search(r'^#,.*fuzzy', block, re.M) or block.startswith('#~'):
+            continue
+        m = re.search(r'^msgid ((?:".*"\n?)+)', block, re.M)
+        if not m:
+            continue
+        msgid = unquote(m.group(1))
+        if not msgid or msgid in table or msgid not in tmpl:
+            continue
+        forms = [unquote(f) for f in re.findall(r'^msgstr(?:\[\d\])? ((?:".*"\n?)+)', block, re.M)]
+        if not forms or not all(forms) or not any(t in f for f in forms for t, _ in TERMS):
+            continue
+        for old, new in TERMS:
+            forms = [f.replace(old, new) for f in forms]
+        plural = tmpl[msgid][0]
+        if plural and len(forms) != 6:
+            continue
+        out[msgid] = forms if plural else forms[0]
+    return out
+
+
 def main():
     tmpl = template_entries()
     table = {}
     for name in TABLES:
         table.update(load_table(name))
+    terms = core_terminology(tmpl, table)
+    table.update(terms)
 
     header = open(f'{LC}/FixMyStreet.po', encoding='utf-8').read().split('\n\n')[0]
     header = re.sub(r'"Project-Id-Version: .*?\\n"', '"Project-Id-Version: Irbid cobrand\\\\n"', header)
@@ -114,7 +148,7 @@ def main():
     subprocess.run(['msgcat', '--use-first', '--no-wrap', '-o', f'{LC}/autoIrbid.po', po, f'{LC}/FixMyStreet.po'], check=True)
     subprocess.run(['msgfmt', '-o', f'{LC}/autoIrbid.mo', f'{LC}/autoIrbid.po'], check=True)
 
-    print(f'{len(entries)} Irbid strings written to {po}')
+    print(f'{len(entries)} Irbid strings written to {po} ({len(terms)} core strings reworded for terminology)')
     if new:
         print(f'{len(new)} are not in {TEMPLATE} (cobrand strings, or core strings that have changed):')
         for m in new:

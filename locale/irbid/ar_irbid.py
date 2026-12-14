@@ -63,4 +63,21 @@ T = {
     'the pilot area': 'منطقة المشروع التجريبي',
     'Open menu to navigate this page content': 'افتح قائمة التنقل في محتوى هذه الصفحة',
     'Frequently asked questions': 'الأسئلة الشائعة',
+    'View private reports': 'عرض البلاغات الخاصة',
+    'Mark private reports': 'تعليم البلاغات كخاصة',
+    'View the dashboard': 'عرض لوحة المتابعة',
+    # Dashboard (core's Arabic for 'Date range' is wrong: it says 'Save changes').
+    '<h2>Reports, Statistics and Actions for</h2> <h1>%s</h1>': '<h2>البلاغات والإحصاءات والإجراءات لـ</h2> <h1>%s</h1>',
+    'Date range': 'الفترة الزمنية',
+    'Group by:': 'التجميع حسب:',
+    'Category and State': 'الفئة والحالة',
+    'Device and Site': 'الجهاز والموقع',
+    'Export as CSV': 'تصدير بصيغة CSV',
+    'Group by %s': 'التجميع حسب %s',
+    'Currently grouped by %s': 'مجمّعة حاليًا حسب %s',
+    '-- Select --': '-- اختر --',
+    # Core Arabic mistranslations.
+    '%s currently does not accept reports from FixMyStreet.': 'لا تستقبل %s البلاغات من هذا الموقع حاليًا.',
+    "Please provide some explanation as to why you're reopening this report": 'وضّح لماذا تعيد فتح هذا البلاغ',
+    'Back to all reports': 'العودة إلى كل البلاغات',
 }

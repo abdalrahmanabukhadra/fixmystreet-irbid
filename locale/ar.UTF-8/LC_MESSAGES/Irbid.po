@@ -23,6 +23,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
+msgid " -- Select a cobrand -- "
+msgstr " -- اختر نسخة الموقع -- "
+
+#, c-format
+msgid "%d address"
+msgid_plural "%d addresses"
+msgstr[0] "%d عنوان"
+msgstr[1] "%d عنوان"
+msgstr[2] "%d عنوانان"
+msgstr[3] "%d عناوين"
+msgstr[4] "%d عنوانًا"
+msgstr[5] "%d عنوان"
+
 #, c-format
 msgid "%d characters maximum"
 msgstr "الحد الأقصى %d حرفًا"
@@ -38,6 +51,10 @@ msgstr[4] "%d شهرًا"
 msgstr[5] "%d شهر"
 
 #, c-format
+msgid "%d users already existed"
+msgstr "%d مستخدمين كانوا موجودين مسبقًا"
+
+#, c-format
 msgid "%d year"
 msgid_plural "%d years"
 msgstr[0] "%d سنة"
@@ -46,6 +63,14 @@ msgstr[2] "%d سنة"
 msgstr[3] "%d سنوات"
 msgstr[4] "%d سنة"
 msgstr[5] "%d سنة"
+
+#, c-format
+msgid "%s - Summary reports"
+msgstr "%s - ملخص البلاغات"
+
+#, c-format
+msgid "%s currently does not accept reports from FixMyStreet."
+msgstr "لا تستقبل %s البلاغات من هذا الموقع حاليًا."
 
 #, c-format
 msgid "%s day"
@@ -97,8 +122,20 @@ msgstr[3] "%s تحديثات على المشكلات"
 msgstr[4] "%s تحديثًا على المشكلات"
 msgstr[5] "%s تحديث على المشكلات"
 
+msgid "(Optional - above text included by default)"
+msgstr "(اختياري - يُضاف النص أعلاه تلقائيًا)"
+
+msgid "(a-z and space only)"
+msgstr "(أحرف إنجليزية صغيرة a-z ومسافات فقط)"
+
 msgid "(covers roughly 200,000 people)"
 msgstr "(تغطي نحو 200,000 شخص)"
+
+msgid "(for this report)"
+msgstr "(لهذا البلاغ)"
+
+msgid "(for this update)"
+msgstr "(لهذا التحديث)"
 
 msgid "(like graffiti, fly tipping, broken paving slabs, or street lighting)"
 msgstr "(مثل الحفر، ومصارف مياه الأمطار المسدودة، وتراكم النفايات)"
@@ -112,6 +149,9 @@ msgstr "(أُرسل إلى الجميع)"
 msgid "-- Please select --"
 msgstr "-- يرجى الاختيار --"
 
+msgid "-- Select --"
+msgstr "-- اختر --"
+
 #, c-format
 msgid "<big>%s</big> completed in past month"
 msgid_plural "<big>%s</big> completed in past month"
@@ -121,6 +161,54 @@ msgstr[2] "<big>%s</big> أُنجز في الشهر الماضي"
 msgstr[3] "<big>%s</big> أُنجز في الشهر الماضي"
 msgstr[4] "<big>%s</big> أُنجز في الشهر الماضي"
 msgstr[5] "<big>%s</big> أُنجز في الشهر الماضي"
+
+#, c-format
+msgid "<big>%s</big> fixed in past month"
+msgid_plural "<big>%s</big> fixed in past month"
+msgstr[0] "<big>%s</big> بلاغ تم حله في الشهر الماضي"
+msgstr[1] "<big>%s</big> بلاغ تم حله في الشهر الماضي"
+msgstr[2] "<big>%s</big> من البلاغات التي تم حلها في الشهر الماضي"
+msgstr[3] "<big>%s</big> من البلاغات التي تم حلها في الشهر الماضي"
+msgstr[4] "<big>%s</big> من البلاغات التي تم حلها في الشهر الماضي"
+msgstr[5] "<big>%s</big> من البلاغات التي تم حلها في الشهر الماضي"
+
+#, c-format
+msgid "<big>%s</big> report in past week"
+msgid_plural "<big>%s</big> reports in past week"
+msgstr[0] "<big>%s</big> بلاغ في الأسبوع الماضي"
+msgstr[1] "<big>%s</big> بلاغ في الأسبوع الماضي"
+msgstr[2] "<big>%s</big> من البلاغات في الأسبوع الماضي"
+msgstr[3] "<big>%s</big> من البلاغات في الأسبوع الماضي"
+msgstr[4] "<big>%s</big> من البلاغات في الأسبوع الماضي"
+msgstr[5] "<big>%s</big> من البلاغات في الأسبوع الماضي"
+
+#, c-format
+msgid "<big>%s</big> report recently"
+msgid_plural "<big>%s</big> reports recently"
+msgstr[0] "<big>%s</big> بلاغ مؤخرًا"
+msgstr[1] "<big>%s</big> بلاغ مؤخرًا"
+msgstr[2] "<big>%s</big> من البلاغات مؤخرًا"
+msgstr[3] "<big>%s</big> من البلاغات مؤخرًا"
+msgstr[4] "<big>%s</big> من البلاغات مؤخرًا"
+msgstr[5] "<big>%s</big> من البلاغات مؤخرًا"
+
+#, c-format
+msgid "<big>%s</big> update on reports"
+msgid_plural "<big>%s</big> updates on reports"
+msgstr[0] "<big>%s</big> تحديث على البلاغات"
+msgstr[1] "<big>%s</big> تحديث على البلاغات"
+msgstr[2] "<big>%s</big> من التحديثات على البلاغات"
+msgstr[3] "<big>%s</big> من التحديثات على البلاغات"
+msgstr[4] "<big>%s</big> من التحديثات على البلاغات"
+msgstr[5] "<big>%s</big> من التحديثات على البلاغات"
+
+#, c-format
+msgid "<h2>Reports, Statistics and Actions for</h2> <h1>%s</h1>"
+msgstr "<h2>البلاغات والإحصاءات والإجراءات لـ</h2> <h1>%s</h1>"
+
+#, c-format
+msgid "<label for=\"statuses\">Show</label> %s reports <label for=\"filter_categories\">about</label> %s"
+msgstr "<label for=\"statuses\">عرض</label> البلاغات %s <label for=\"filter_categories\">عن</label> %s"
 
 #, c-format
 msgid "<span>%s</span> saved."
@@ -135,23 +223,69 @@ msgstr "<strong>لا</strong>، سأؤكد تحديثي عبر البريد ال
 msgid "<u>Take or choose existing photo</u>"
 msgstr "<u>التقط صورة أو اختر صورة موجودة</u>"
 
+msgid "A service ID (Open311 or similar)."
+msgstr "معرّف خدمة (Open311 أو ما يشبهه)."
+
 msgid "Access denied"
 msgstr "غير مسموح بالدخول"
 
 msgid "Activate two-factor authentication"
 msgstr "تفعيل التحقق بخطوتين"
 
+msgid ""
+"Add a <strong>body</strong> for each administrative body, such as a council or department\n"
+"          to which problem reports can be sent. You can add one or more contacts (for different\n"
+"          categories of problem) to each body."
+msgstr ""
+"أضف <strong>هيئة</strong> لكل هيئة إدارية مثل مجلس أو إدارة\n"
+"          ليتم إرسال بلاغات المشكلات إليها. يمكنك إضافة جهة اتصال واحدة أو أكثر (لفئات مختلفة\n"
+"          من المشكلة) إلى كل هيئة."
+
 msgid "Add a postcode or address. Alternatively, there is a geolocate button at the end of this form"
 msgstr "أدخل عنوانًا أو اسم شارع، أو استخدم زر تحديد الموقع في نهاية النموذج"
+
+msgid "Add another parent category"
+msgstr "أضف فئة رئيسية أخرى"
+
+msgid "Add extra fields"
+msgstr "أضف حقولًا إضافية"
+
+msgid "Add fixed state"
+msgstr "أضف حالة إصلاح"
+
+msgid "Add staff user"
+msgstr "أضف موظفًا"
+
+msgid "Add time period"
+msgstr "أضف فترة زمنية"
 
 msgid "Add/edit site message"
 msgstr "إضافة أو تعديل رسالة الموقع"
 
+#, c-format
+msgid "Adding this report to your shortlist will remove it from %s’s shortlist."
+msgstr "اضافة البلاغ للقائمة القصيرة خاصتك سيحذفه من %s’s  القائمة القصيرة."
+
 msgid "Aerial map"
 msgstr "صورة جوية"
 
+msgid "All Reports"
+msgstr "كل البلاغات"
+
+msgid "All Reports as CSV"
+msgstr "جميع البلاغات بتنسيق CSV"
+
+msgid "All cobrands"
+msgstr "كل نسخ الموقع"
+
+msgid "All reports"
+msgstr "كل البلاغات"
+
 msgid "All time"
 msgstr "كل الفترات"
+
+msgid "Allow anonymous reports on this category"
+msgstr "اسمح بالبلاغات دون اسم في هذه الفئة"
 
 msgid "Already been reported?"
 msgstr "هل أُبلغ عنها من قبل؟"
@@ -159,8 +293,18 @@ msgstr "هل أُبلغ عنها من قبل؟"
 msgid "Alternatively, we can hide your name on <strong>all of your reports and updates</strong> across the site:"
 msgstr "أو يمكننا إخفاء اسمك من <strong>جميع بلاغاتك وتحديثاتك</strong> في الموقع:"
 
+msgid "An email address or service ID (Open311 or similar)."
+msgstr "عنوان بريد إلكتروني أو معرّف خدمة (Open311 أو ما يشبهه)."
+
+msgid "An email address."
+msgstr "عنوان بريد إلكتروني."
+
 msgid "Are you sure you wish to delete this draft report?"
 msgstr "هل أنت متأكد من حذف مسودة البلاغ هذه؟"
+
+#, c-format
+msgid "As this is a staging site and %s is false, reports made on this site will be sent to the problem reporter, not the contact given for the report’s category."
+msgstr "بما أن هذا الموقع هو موقع مؤقت وقيمة %s هي غير حقيقي false، فإن البلاغات التي تُنشأ في هذا الموقع ستُرسل إلى المبلغ عن المشكلة وليس جهة الاتصال المحددة لفئة البلاغ."
 
 msgid "Assign"
 msgstr "تكليف"
@@ -168,11 +312,23 @@ msgstr "تكليف"
 msgid "Assign problem reports to users"
 msgstr "تكليف المستخدمين بالبلاغات"
 
+msgid "Assign selected to role:"
+msgstr "أسند المحدد إلى الدور:"
+
 msgid "Assign to"
 msgstr "تكليف"
 
 msgid "Assign to:"
 msgstr "تكليف:"
+
+msgid "Assigned categories only"
+msgstr "الفئات المسندة فقط"
+
+msgid "Assigned to"
+msgstr "مسند إلى"
+
+msgid "Assigned to:"
+msgstr "مسند إلى:"
 
 msgid "Automatically populate report subject/detail"
 msgstr "تعبئة عنوان البلاغ وتفاصيله تلقائيًا"
@@ -180,15 +336,33 @@ msgstr "تعبئة عنوان البلاغ وتفاصيله تلقائيًا"
 msgid "Average time between a problem being reported and being fixed, last 100 reports."
 msgstr "متوسط الوقت بين الإبلاغ عن المشكلة وإصلاحها، لآخر 100 بلاغ."
 
+msgid "Back to all reports"
+msgstr "العودة إلى كل البلاغات"
+
+msgid "Background Colour"
+msgstr "لون الخلفية"
+
+msgid "Ban user"
+msgstr "حظر المستخدم"
+
+msgid "Behaviour"
+msgstr "السلوك"
+
 #, c-format
 msgid "Can’t use the map to start a report? <a href=\"%s\" rel=\"nofollow\">Skip this step</a>"
 msgstr "لا يمكنك استخدام الخريطة؟ <a href=\"%s\" rel=\"nofollow\">تخطَّ هذه الخطوة</a>"
+
+msgid "Category and State"
+msgstr "الفئة والحالة"
 
 msgid "Change asset"
 msgstr "تغيير العنصر"
 
 msgid "Change two-factor authentication"
 msgstr "تغيير التحقق بخطوتين"
+
+msgid "Checkboxes"
+msgstr "مربعات اختيار"
 
 msgid "Choose another"
 msgstr "اختر غيره"
@@ -220,8 +394,17 @@ msgstr "أغلق القائمة الرئيسية"
 msgid "Closed"
 msgstr "مغلق"
 
+msgid "Closed to updates"
+msgstr "مغلق أمام التحديثات"
+
+msgid "Codes for extra data must not contain spaces"
+msgstr "رموز البيانات الإضافية يجب ألا تحتوي على مسافات"
+
 msgid "Collapse map"
 msgstr "تصغير الخريطة"
+
+msgid "Confirmed: "
+msgstr "تاريخ التأكيد: "
 
 msgid "Continue draft report..."
 msgstr "متابعة مسودة البلاغ..."
@@ -236,6 +419,9 @@ msgstr "رقم المرجع لدى الجهة:&nbsp;%s"
 msgid "Council:"
 msgstr "الجهة:"
 
+msgid "Create message"
+msgstr "أنشئ رسالة"
+
 msgid "Create reports/updates as anonymous user"
 msgstr "إنشاء بلاغات وتحديثات باسم مستخدم مجهول"
 
@@ -245,8 +431,31 @@ msgstr "إنشاء بلاغات وتحديثات باسم الجهة المخت�
 msgid "Create your account"
 msgstr "أنشئ حسابك"
 
+#, c-format
+msgid "Created %d new users"
+msgstr "تم إنشاء %d مستخدمين جدد"
+
+msgid "Created Body"
+msgstr "الجهة المنشأة"
+
+msgid "Created By"
+msgstr "أنشأه"
+
 msgid "Credit Card"
 msgstr "بطاقة ائتمان"
+
+#, c-format
+msgid "Currently grouped by %s"
+msgstr "مجمّعة حاليًا حسب %s"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Date range"
+msgstr "الفترة الزمنية"
+
+msgid "Datetime picker"
+msgstr "اختيار التاريخ والوقت"
 
 msgid "Deactivate two-factor authentication"
 msgstr "إيقاف التحقق بخطوتين"
@@ -254,15 +463,51 @@ msgstr "إيقاف التحقق بخطوتين"
 msgid "Default to creating reports/updates as the council"
 msgstr "إنشاء البلاغات والتحديثات باسم الجهة المختصة افتراضيًا"
 
+msgid "Delete theme"
+msgstr "احذف المظهر"
+
 msgid "Describe why you are moderating this"
 msgstr "اذكر سبب التعديل"
+
+msgid "Destination"
+msgstr "الوجهة"
 
 #, c-format
 msgid "Detailed information is limited to %d characters."
 msgstr "المعلومات التفصيلية محدودة بـ %d حرفًا."
 
+msgid "Details hint text"
+msgstr "نص إرشادي لحقل التفاصيل"
+
+msgid "Details label"
+msgstr "عنوان حقل التفاصيل"
+
+msgid "Device and Site"
+msgstr "الجهاز والموقع"
+
 msgid "Direct Debit"
 msgstr "خصم مباشر"
+
+msgid "Disable form when this category is selected"
+msgstr "عطّل النموذج عند اختيار هذه الفئة"
+
+msgid "Disable form when this option is selected"
+msgstr "عطّل النموذج عند اختيار هذا الخيار"
+
+msgid "Disable reopening of reports in this category"
+msgstr "امنع إعادة فتح البلاغات في هذه الفئة"
+
+msgid "Disable updates on reports in this category"
+msgstr "امنع التحديثات على البلاغات في هذه الفئة"
+
+msgid "Disabled:"
+msgstr "معطّل:"
+
+msgid "Display as"
+msgstr "اعرض على شكل"
+
+msgid "Displayed label"
+msgstr "العنوان المعروض"
 
 msgid "Done"
 msgstr "تم"
@@ -286,8 +531,23 @@ msgstr "ارسم مستطيلات على الصورة ثم اضغط «تم»."
 msgid "Drop pin on the map to start a new report"
 msgstr "ضع علامة على الخريطة لبدء بلاغ جديد"
 
+msgid "Drop-down list"
+msgstr "قائمة منسدلة"
+
 msgid "Duplicate of"
 msgstr "مكرر للبلاغ"
+
+msgid "Edit report category"
+msgstr "عدل تصنيف البلاغ"
+
+msgid "Edit report priority"
+msgstr "عدل أولوية البلاغ"
+
+msgid "Edit reports"
+msgstr "عدل البلاغات"
+
+msgid "Edit user"
+msgstr "عدّل المستخدم"
 
 msgid "Edit users' details/search for their reports"
 msgstr "تعديل بيانات المستخدمين والبحث في بلاغاتهم"
@@ -295,8 +555,35 @@ msgstr "تعديل بيانات المستخدمين والبحث في بلاغ�
 msgid "Edit your update"
 msgstr "عدّل تحديثك"
 
+#, c-format
+msgid "Editing report %d"
+msgstr "تعديل البلاغ %d"
+
 msgid "Email me a link or text me a code to sign in"
 msgstr "أرسل لي رابطًا بالبريد أو رمزًا برسالة نصية لتسجيل الدخول"
+
+msgid ""
+"Enable <strong>Open311 update-sending</strong> if the endpoint will send and receive\n"
+"          updates to existing reports. If you're not sure, it probably does not, so leave this unchecked.\n"
+"          For more information, see \n"
+"          <a href='https://www.mysociety.org/2013/02/20/open311-extended/' class='admin-offsite-link'>this article</a>."
+msgstr ""
+"الرجاء تمكين <strong>إرسال التحديث عبر Open311</strong> إذا كانت نقطة النهاية سترسل وتستلم التحديثات إلى/من\n"
+"البلاغات الموجودة. إذا لم تكن متأكدًا، فمن المحتمل أنها لا تفعل ذلك، لذا اترك هذا الخيار بدون تحديد.\n"
+"لمزيد من المعلومات، راجع\n"
+"<a href='https://www.mysociety.org/2013/02/20/open311-extended/' class='admin-offsite-link'>هذه المقالة</a>."
+
+msgid ""
+"Enable this <strong>can be devolved</strong> setting if one or more contacts have a \n"
+"          different endpoint (and send method) from the body's. For example, if reports for some categories of\n"
+"          problem must be emailed, while others can be sent over Open311."
+msgstr ""
+"الرجاء تمكين هذا الإعداد <strong>يمكن التحويل</strong> في حالة وجود جهة اتصال واحدة أو أكثر\n"
+"لها نقطة نهاية مختلفة (وأسلوب إرسال مختلف) عن نقطة نهاية وأسلوب إرسال الهيئة. على سبيل المثال، إذا كانت بلاغات بعض فئات\n"
+"المشكلة يجب إرسالها عبر البريد الإلكتروني، بينما بلاغات أخرى يمكن إرسالها عبر Open311."
+
+msgid "End time"
+msgstr "وقت الانتهاء"
 
 msgid "Enter a nearby UK postcode, or street name and area"
 msgstr "أدخل اسم شارع أو معلم أو منطقة قريبة"
@@ -310,6 +597,24 @@ msgstr "أدخل تفاصيل المشكلة"
 msgid "Enter the road name, postcode or the area closest to the problem"
 msgstr "أدخل اسم الشارع أو المنطقة الأقرب إلى المشكلة"
 
+msgid "Existing users won't be modified."
+msgstr "لن يتم تعديل المستخدمين الموجودين."
+
+msgid "Export as CSV"
+msgstr "تصدير بصيغة CSV"
+
+msgid "External status code"
+msgstr "رمز الحالة الخارجي"
+
+msgid "External status code:"
+msgstr "رمز الحالة الخارجي:"
+
+msgid "Extra question shown to user"
+msgstr "سؤال إضافي يظهر للمستخدم"
+
+msgid "Failed bodies:"
+msgstr "الجهات التي فشل الإرسال إليها:"
+
 msgid "File type not recognised. Please upload an image."
 msgstr "نوع الملف غير معروف. يرجى رفع صورة."
 
@@ -321,6 +626,9 @@ msgstr "أدخل بياناتك يدويًا."
 
 msgid "Filter"
 msgstr "تصفية"
+
+msgid "FixMyStreet Name"
+msgstr "اسم التطبيق"
 
 #, c-format
 msgid "FixMyStreet ref:&nbsp;%s"
@@ -338,11 +646,30 @@ msgstr "تم الإصلاح (حسب المواطن)"
 msgid "Follow a division link to view only reports within that division."
 msgstr "اضغط على رابط منطقة لعرض بلاغاتها فقط."
 
+msgid "Follow a ward link to view only reports within that ward."
+msgstr "اتبع ارتباط الدائرة لعرض البلاغات الواقعة ضمن تلك الدائرة فقط."
+
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+msgid "Frontend staff access only to users assigned to this category"
+msgstr "أدوات الموظفين في الواجهة متاحة فقط للمستخدمين المسندين إلى هذه الفئة"
+
 msgid "General Enquiry"
 msgstr "استفسار عام"
 
+msgid "Give this collection of fields a name. It is not shown publicly, just here in the admin."
+msgstr "أعطِ مجموعة الحقول هذه اسمًا. لا يظهر للعامة، بل هنا في لوحة الإدارة فقط."
+
 msgid "Go"
 msgstr "بحث"
+
+#, c-format
+msgid "Group by %s"
+msgstr "التجميع حسب %s"
+
+msgid "Group by:"
+msgstr "التجميع حسب:"
 
 msgid "Have you ever reported a problem to a council before, or is this your first time?"
 msgstr "هل أبلغت البلدية عن مشكلة من قبل، أم هذه أول مرة؟"
@@ -356,6 +683,12 @@ msgstr "هذه بعض البلاغات القريبة الأخرى:"
 msgid "Here is a list of draft reports you made offline. Click Continue to finish making a report online, or Delete to remove a draft report."
 msgstr "هذه قائمة بمسودات البلاغات التي أنشأتها دون اتصال. اضغط «متابعة» لإكمال البلاغ، أو «حذف» لإزالة المسودة."
 
+msgid "Hidden data in reporting form"
+msgstr "بيانات مخفية في نموذج الإبلاغ"
+
+msgid "Hide all reports and updates"
+msgstr "أخفِ كل البلاغات والتحديثات"
+
 msgid "Hide entire report"
 msgstr "إخفاء البلاغ بالكامل"
 
@@ -368,6 +701,9 @@ msgstr "إخفاء اسمي في هذا التحديث"
 msgid "Hide my name on this report"
 msgstr "إخفاء اسمي في هذا البلاغ"
 
+msgid "Hide reports made in this category"
+msgstr "أخفِ البلاغات المقدمة في هذه الفئة"
+
 msgid "Hide update completely?"
 msgstr "إخفاء التحديث بالكامل؟"
 
@@ -376,6 +712,18 @@ msgstr "كيف تبلغ عن مشكلة"
 
 msgid "If there's a user associated with the address you entered, we've sent a confirmation email."
 msgstr "إذا كان هناك مستخدم مرتبط بالعنوان الذي أدخلته، فقد أرسلنا إليه رسالة تأكيد."
+
+msgid "If this priority is passed to an external service (e.g. Exor/Confirm) enter the priority code to use with that service here."
+msgstr "إذا كانت هذه الأولوية تُمرَّر إلى خدمة خارجية، فأدخل هنا رمز الأولوية المستخدم في تلك الخدمة."
+
+msgid "If ticked, the form will be disabled and this item’s notice text will be displayed."
+msgstr "عند التحديد، يُعطَّل النموذج ويظهر نص التنبيه الخاص بهذا العنصر."
+
+msgid "If ticked, this extra data will not be edited or deleted by the Open311 population script."
+msgstr "عند التحديد، لن يعدّل برنامج Open311 هذه البيانات الإضافية أو يحذفها."
+
+msgid "If ticked, this template will be used for Open311 updates that put problems in this state."
+msgstr "عند التحديد، يُستخدم هذا القالب لتحديثات Open311 التي تنقل البلاغات إلى هذه الحالة."
 
 msgid "If you are contacting us about a specific report or update please include a link to the report in the message."
 msgstr "إذا كنت تراسلنا بخصوص بلاغ أو تحديث معيّن، يرجى إرفاق رابط البلاغ في الرسالة."
@@ -389,14 +737,32 @@ msgstr "إذا أعطيتنا بريدك الإلكتروني، سنبلغك ع�
 msgid "If you submit a problem here the problem will <strong>not</strong> be reported to the council."
 msgstr "إذا أرسلت المشكلة هنا <strong>فلن</strong> تُبلَّغ بها الجهة المختصة."
 
+msgid "If you want to use this template to prefill the update field when a report&rsquo;s <strong>external</strong> (e.g. Confirm) status code changes, enter the status code here."
+msgstr "لاستخدام هذا القالب في تعبئة حقل التحديث تلقائيًا عند تغيّر رمز الحالة <strong>الخارجي</strong> للبلاغ، أدخل رمز الحالة هنا."
+
+msgid "If you want to use this template to prefill the update field when changing a report&rsquo;s state, select the state here."
+msgstr "لاستخدام هذا القالب في تعبئة حقل التحديث تلقائيًا عند تغيير حالة البلاغ، اختر الحالة هنا."
+
+msgid "If you’ve made changes, leave a note explaining what, for other admins to see."
+msgstr "إذا أجريت تغييرات، فاترك ملاحظة توضحها ليطّلع عليها المشرفون الآخرون."
+
 msgid "Information: Filters in use. The current view is customized based on selected filters."
 msgstr "ملاحظة: هناك عوامل تصفية مفعّلة، والعرض الحالي يعتمد عليها."
 
 msgid "Inspect report"
 msgstr "مراجعة البلاغ"
 
+msgid "Internal data set by Open311"
+msgstr "بيانات داخلية يحددها Open311"
+
+msgid "Internal key"
+msgstr "المفتاح الداخلي"
+
 msgid "Invalid location. New location must be covered by the same council."
 msgstr "موقع غير صحيح. يجب أن يكون الموقع الجديد ضمن الجهة المختصة نفسها."
+
+msgid "Is a litter category for the purposes of receiving reports on National Highways roads"
+msgstr "فئة نفايات لاستقبال البلاغات على الطرق الوطنية"
 
 msgid "It is free software under the GNU Affero General Public License: <a href=\"https://github.com/abdalrahmanabukhadra/fixmystreet-irbid\">get the source code</a>."
 msgstr "وهو برنامج حر مرخّص بموجب رخصة غنو أفيرو العامة: <a href=\"https://github.com/abdalrahmanabukhadra/fixmystreet-irbid\">احصل على الشيفرة المصدرية</a>."
@@ -406,6 +772,19 @@ msgstr "يبدو أنك غير متصل بالإنترنت الآن. لا بأس
 
 msgid "It’s on its way to the council right now."
 msgstr "البلاغ في طريقه إلى الجهة المختصة الآن."
+
+msgid "Label"
+msgstr "العنوان"
+
+msgid "Last failure:"
+msgstr "آخر فشل:"
+
+msgid "Last send fail:"
+msgstr "آخر فشل في الإرسال:"
+
+#, c-format
+msgid "Leave this blank if all reports to this body should be sent using the same send method (e.g., \"%s\")."
+msgstr "اترك هذا خاليًا إذا كان سيتم إرسال جميع البلاغات إلى هذه الهيئة باستخدام نفس أسلوب الإرسال (على سبيل المثال \"%s\")."
 
 msgid "Loading reports…"
 msgstr "جارٍ تحميل البلاغات…"
@@ -423,11 +802,23 @@ msgstr "تسجيل الدخول عبر %s"
 msgid "Main Navigation"
 msgstr "القائمة الرئيسية"
 
+msgid "Make anonymous on all reports and updates"
+msgstr "أخفِ الاسم في كل البلاغات والتحديثات"
+
 msgid "Manifest Theme"
 msgstr "مظهر التطبيق"
 
+msgid "Mark as skipped"
+msgstr "علّم كمتجاوز"
+
+msgid "Mark private reports"
+msgstr "تعليم البلاغات كخاصة"
+
 msgid "Menu"
 msgstr "القائمة"
+
+msgid "Message to show when form is disabled (HTML permitted)"
+msgstr "الرسالة التي تظهر عند تعطيل النموذج (يُسمح بـ HTML)"
 
 msgid "Moderate this update"
 msgstr "تعديل هذا التحديث"
@@ -438,6 +829,9 @@ msgstr "عدّله %s في %s"
 
 msgid "Multiple Groups"
 msgstr "مجموعات متعددة"
+
+msgid "Must not contain spaces."
+msgstr "يجب ألا يحتوي على مسافات."
 
 #, c-format
 msgid "Names are limited to %d characters in length."
@@ -454,6 +848,36 @@ msgstr "أقرب شارع إلى العلامة على الخريطة (حدّد�
 msgid "Nearly done! Now check your phone&hellip;"
 msgstr "أوشكت على الانتهاء! تفقّد هاتفك الآن&hellip;"
 
+msgid "New field"
+msgstr "حقل جديد"
+
+#, c-format
+msgid "New problems for <a href=\"%s\">%s</a>"
+msgstr "مشكلات جديدة لدى <a href=\"%s\">%s</a>"
+
+#, c-format
+msgid "New problems for <a href=\"%s\">%s</a> ward in <a href=\"%s\">%s</a>"
+msgstr "مشكلات جديدة في منطقة <a href=\"%s\">%s</a> لدى <a href=\"%s\">%s</a>"
+
+#, c-format
+msgid "New problems for area id <a href=\"%s\">%s</a>"
+msgstr "مشكلات جديدة في المنطقة رقم <a href=\"%s\">%s</a>"
+
+#, c-format
+msgid "New problems for ward id %s in body id %s"
+msgstr "مشكلات جديدة في المنطقة رقم %s لدى الجهة رقم %s"
+
+#, c-format
+msgid "New problems near <a href=\"%s\">%s,%s</a>"
+msgstr "مشكلات جديدة قرب <a href=\"%s\">%s,%s</a>"
+
+msgid "New reports"
+msgstr "بلاغات جديدة"
+
+#, c-format
+msgid "New updates on report <a href=\"%s\">%s</a>"
+msgstr "تحديثات جديدة على البلاغ <a href=\"%s\">%s</a>"
+
 msgid "No Group"
 msgstr "بلا مجموعة"
 
@@ -466,8 +890,25 @@ msgstr "لن تُحفظ أي بيانات شخصية، ولن تصلك تحدي�
 msgid "No reports to show on map, here are some nearby:"
 msgstr "لا توجد بلاغات في هذا الجزء من الخريطة، وهذه بلاغات قريبة:"
 
+msgid ""
+"Normal (public) users should not be associated with any <strong>body</strong>.<br>\n"
+"                Authorised staff users can be associated with the body they represent.<br>\n"
+"                Depending on the implementation, staff users may have access to the dashboard (summary of\n"
+"                activity across their body), the ability to hide reports or set special report statuses."
+msgstr ""
+"لا يجوز إقران المستخدمين العاديين (العموميين) بأي <strong>هيئة</strong>.<br>\n"
+"                يمكن إقران المستخدمين الموظفين المعتمدين بالهيئة التي يمثلونها.<br>\n"
+"                تبعًا للتنفيذ، يمكن أن يكون لدى المستخدمين الموظفين حق الوصول إلى لوحة المعلومات (ملخص\n"
+"                الأنشطة عبر الهيئة التي يمثلونها)، أو القدرة على إخفاء البلاغات أو تعيين حالات خاصة للبلاغات."
+
 msgid "Not reported to council"
 msgstr "لم يُرسل إلى الجهة المختصة"
+
+msgid "Notice shown to user"
+msgstr "تنبيه يظهر للمستخدم"
+
+msgid "Notice text"
+msgstr "نص التنبيه"
 
 msgid "Number of problems reported in each category, in the last 7 days."
 msgstr "عدد المشكلات المبلغ عنها في كل فئة خلال آخر 7 أيام."
@@ -481,6 +922,9 @@ msgstr "حُفظ التحديث على الجهاز"
 #, c-format
 msgid "On behalf of %s"
 msgstr "نيابةً عن %s"
+
+msgid "Only staff users will be able to add reports in this category."
+msgstr "لن يتمكن من إضافة بلاغات في هذه الفئة إلا الموظفون."
 
 msgid "Open"
 msgstr "جديد"
@@ -503,17 +947,26 @@ msgstr "أو حدد مسافة نطاق مختلفة:"
 msgid "Or subscribe by RSS"
 msgstr "أو اشترك عبر RSS"
 
+msgid "Out of hours"
+msgstr "خارج ساعات الدوام"
+
 msgid "Overall average"
 msgstr "المتوسط العام"
 
 msgid "Pagination"
 msgstr "التنقل بين الصفحات"
 
+msgid "Parent categories"
+msgstr "الفئات الرئيسية"
+
 msgid "Password change cancelled."
 msgstr "أُلغي تغيير كلمة المرور."
 
 msgid "Password expired"
 msgstr "انتهت صلاحية كلمة المرور"
+
+msgid "Permissions"
+msgstr "الصلاحيات"
 
 msgid "Phone"
 msgstr "الهاتف"
@@ -524,6 +977,9 @@ msgstr "المبلّغ هاتفيًا:"
 #, c-format
 msgid "Phone numbers are limited to %s characters in length."
 msgstr "رقم الهاتف محدود بـ %s حرفًا."
+
+msgid "Phone verified:"
+msgstr "الهاتف مؤكد:"
 
 msgid "Photo added to this report in this moderation update"
 msgstr "أُضيفت صورة إلى هذا البلاغ في هذا التعديل"
@@ -539,6 +995,9 @@ msgstr "أُضيفت صور"
 
 msgid "Photos deleted"
 msgstr "حُذفت صور"
+
+msgid "Photos of recent nearby reports"
+msgstr "صور البلاغات القريبة الحديثة"
 
 msgid "Photos/Documents"
 msgstr "الصور والمستندات"
@@ -562,6 +1021,9 @@ msgstr "يرجى اختيار كلمة مرور أقل شيوعًا"
 msgid "Please enter a valid UK phone number"
 msgstr "يرجى إدخال رقم هاتف صحيح"
 
+msgid "Please enter a valid email or phone number"
+msgstr "أدخل بريدًا إلكترونيًا أو رقم هاتف صحيحًا"
+
 msgid "Please enter a valid postcode or area"
 msgstr "يرجى إدخال اسم شارع أو منطقة صحيح"
 
@@ -581,11 +1043,23 @@ msgstr "يرجى أن تتكون كلمة المرور من %d أحرف على �
 msgid "Please note that updates are not sent to the council."
 msgstr "يرجى ملاحظة أن التحديثات تُنشر على الموقع ولا تُرسل إلى الجهة المختصة."
 
+msgid "Please note your report has <strong>not yet been sent</strong>."
+msgstr "يرجى ملاحظة أن بلاغك <strong>لم يتم إرساله بعد</strong>."
+
+msgid "Please note your report has <strong>not yet been sent</strong>. Choose a category and add further information below, then submit."
+msgstr "الرجاء ملاحظة أن البلاغ <strong>لم يتم إرساله</strong>. اختر فئة وأضف مزيدًا من المعلومات بالأسفل، ثم قدّم البلاغ."
+
 msgid "Please pick your update preference"
 msgstr "يرجى اختيار طريقة استلام التحديثات"
 
 msgid "Please provide a duplicate ID or public update for this report."
 msgstr "يرجى إدخال رقم البلاغ الأصلي أو تحديث عام لهذا البلاغ."
+
+msgid "Please provide a public update for this report."
+msgstr "الرجاء تقديم تحديث عام لهذا البلاغ."
+
+msgid "Please provide some explanation as to why you're reopening this report"
+msgstr "وضّح لماذا تعيد فتح هذا البلاغ"
 
 msgid "Please say whether you've ever reported a problem to your council before"
 msgstr "يرجى الإجابة: هل أبلغت البلدية عن مشكلة من قبل؟"
@@ -606,20 +1080,51 @@ msgstr[3] "يرجى إرفاق %s صور"
 msgstr[4] "يرجى إرفاق %s صورة"
 msgstr[5] "يرجى إرفاق %s صورة"
 
+msgid "Please verify at least one of email/phone"
+msgstr "أكّد البريد الإلكتروني أو الهاتف على الأقل"
+
 msgid "Postcode or street name and area"
 msgstr "اسم الشارع والمنطقة"
 
 msgid "Posted anonymously"
 msgstr "نُشر دون اسم"
 
+msgid "Prefer this contact if multiple bodies have the same contact"
+msgstr "فضّل جهة الاتصال هذه إذا تشاركت عدة جهات جهة الاتصال نفسها"
+
 msgid "Press space again to adjust the location"
 msgstr "اضغط مفتاح المسافة مرة أخرى لضبط الموقع"
+
+msgid "Prevent new reports from using this category, <em>and</em> also remove it from map filters."
+msgstr "امنع استخدام هذه الفئة في البلاغات الجديدة، <em>و</em>أزلها أيضًا من عوامل تصفية الخريطة."
+
+msgid "Prevent new reports from using this category, but keep it available in map filters."
+msgstr "امنع استخدام هذه الفئة في البلاغات الجديدة، مع إبقائها في عوامل تصفية الخريطة."
+
+msgid "Prevent user from submitting the form until this field is filled in."
+msgstr "امنع المستخدم من إرسال النموذج حتى يملأ هذا الحقل."
 
 msgid "Private only"
 msgstr "خاص فقط"
 
 msgid "Private – this will mean the report cannot be viewed publicly"
 msgstr "خاص: لن يتمكن العامة من رؤية البلاغ"
+
+#, c-format
+msgid "Problem %s added to shortlist"
+msgstr "أُضيف البلاغ %s إلى القائمة المختصرة"
+
+#, c-format
+msgid "Problem %s created"
+msgstr "تم إنشاء البلاغ %s"
+
+#, c-format
+msgid "Problem %s created on behalf of %s"
+msgstr "تم إنشاء البلاغ %s نيابةً عن %s"
+
+#, c-format
+msgid "Problem %s removed from shortlist"
+msgstr "أُزيل البلاغ %s من القائمة المختصرة"
 
 msgid "Problems in an area"
 msgstr "المشكلات في منطقة"
@@ -628,11 +1133,32 @@ msgstr "المشكلات في منطقة"
 msgid "Problems within %.1fkm of %s"
 msgstr "المشكلات ضمن %.1f كم من %s"
 
+msgid "Processed"
+msgstr "تمت معالجته"
+
+msgid "Protect from Open311 changes"
+msgstr "احمِ من تغييرات Open311"
+
+msgid "Protect this category from being re-named"
+msgstr "احمِ اسم هذه الفئة من التغيير"
+
+msgid "Protect this category's name and group(s) from Open311 changes"
+msgstr "احمِ اسم هذه الفئة ومجموعاتها من تغييرات Open311"
+
+msgid "Providing a password is optional, but doing so will allow you to more easily report problems, leave updates and manage your reports."
+msgstr "تقديم كلمة المرور اختياري، ولكن فعل ذلك يتيح لك الإبلاغ عن المشكلات وإضافة التحديثات وإدارة البلاغات بسهولة أكبر."
+
+msgid "Question text"
+msgstr "نص السؤال"
+
 msgid "Re-centre map"
 msgstr "إعادة توسيط الخريطة"
 
 msgid "Read less"
 msgstr "عرض أقل"
+
+msgid "Reason:"
+msgstr "السبب:"
 
 msgid "Receive a text when updates are left on this problem."
 msgstr "استلم رسالة نصية عند إضافة تحديثات على هذه المشكلة."
@@ -648,6 +1174,18 @@ msgstr "استلم إشعارات التحديثات عبر"
 
 msgid "Redact"
 msgstr "تمويه"
+
+msgid "Reject report"
+msgstr "رفض البلاغ"
+
+msgid "Remove option"
+msgstr "احذف الخيار"
+
+msgid "Remove staff permissions"
+msgstr "أزل صلاحيات الموظف"
+
+msgid "Remove time period"
+msgstr "احذف الفترة الزمنية"
 
 msgid "Report"
 msgstr "إبلاغ"
@@ -666,6 +1204,9 @@ msgstr "أبلغ عن مشكلة أخرى هنا"
 
 msgid "Report details"
 msgstr "تفاصيل البلاغ"
+
+msgid "Report state:"
+msgstr "حالة البلاغ:"
 
 msgid "Report status"
 msgstr "حالة البلاغ"
@@ -686,15 +1227,34 @@ msgstr[3] "أُبلغ عنها قبل %d أيام"
 msgstr[4] "أُبلغ عنها قبل %d يومًا"
 msgstr[5] "أُبلغ عنها قبل %d يوم"
 
+msgid "Reporting message"
+msgstr "رسالة صفحة الإبلاغ"
+
+msgid "Reports"
+msgstr "البلاغات"
+
+#, c-format
+msgid "Reports are limited to %s characters in length. Please shorten your report"
+msgstr "يقتصر طول البلاغات على %s من الأحرف. الرجاء تقصير البلاغ"
+
 msgid "Reports are limited to {0} characters in length. Please shorten your report"
 msgstr "البلاغ محدود بـ {0} حرفًا. يرجى اختصاره"
+
+msgid "Reports awaiting approval"
+msgstr "البلاغات في انتظار الاعتماد"
 
 #, c-format
 msgid "Reports near %s are sent to different councils, depending on the type of problem."
 msgstr "تُرسل البلاغات قرب %s إلى جهات مختلفة حسب نوع المشكلة."
 
+msgid "Reports published"
+msgstr "تم نشر البلاغات"
+
 msgid "Reports saved offline."
 msgstr "حُفظت البلاغات على الجهاز."
+
+msgid "Reports waiting to be sent"
+msgstr "البلاغات في انتظار الإرسال"
 
 msgid "Reports with photos in them tend to get fixed more quickly"
 msgstr "البلاغات المرفقة بصور تُعالج عادةً بشكل أسرع"
@@ -704,6 +1264,15 @@ msgstr "عدّل الموقع إن لزم، ثم اضغط «متابعة»"
 
 msgid "Reposition report here"
 msgstr "انقل البلاغ إلى هنا"
+
+msgid "Require a phone number to be provided"
+msgstr "اشترط إدخال رقم هاتف"
+
+msgid "Resend report"
+msgstr "إعادة إرسال البلاغ"
+
+msgid "Resend update"
+msgstr "أعد إرسال التحديث"
 
 msgid "Reset"
 msgstr "إعادة ضبط"
@@ -723,11 +1292,20 @@ msgstr "العودة إلى العنوان الأصلي"
 msgid "Road map"
 msgstr "خريطة الشوارع"
 
+msgid "Role"
+msgstr "الدور"
+
 msgid "Role:"
 msgstr "الدور:"
 
 msgid "Roles"
 msgstr "الأدوار"
+
+msgid "Roles can be associated with the categories in which they operate."
+msgstr "يمكن ربط الأدوار بالفئات التي تعمل فيها."
+
+msgid "Rotating this photo will discard unsaved changes to the report."
+msgstr "سيؤدي تدوير هذه الصورة إلى تجاهل التغييرات غير المحفوظة في البلاغ."
 
 msgid "Save + close as duplicate"
 msgstr "حفظ وإغلاق كبلاغ مكرر"
@@ -741,11 +1319,23 @@ msgstr "احفظ على هذا الجهاز للاستخدام دون اتصال
 msgid "Saving reports offline"
 msgstr "حفظ البلاغات دون اتصال"
 
+msgid "Search Reports"
+msgstr "البحث عن بلاغات"
+
 msgid "Search for location of email alert or RSS feed"
 msgstr "ابحث عن موقع التنبيه بالبريد أو موجز RSS"
 
+msgid "Search reports"
+msgstr "البحث عن بلاغات"
+
+msgid "Searching found no reports."
+msgstr "لم يعثر البحث على أي بلاغات."
+
 msgid "See user detail for reports created as the council"
 msgstr "عرض بيانات المستخدم للبلاغات المنشأة باسم الجهة"
+
+msgid "Select if this is the default priority"
+msgstr "اختر إذا كانت هذه الأولوية الافتراضية"
 
 msgid "Select multiple divisions to view only reports within those divisions."
 msgstr "اختر عدة مناطق لعرض بلاغاتها فقط."
@@ -759,9 +1349,27 @@ msgstr "اختر عدة أحياء لعرض بلاغاتها فقط."
 msgid "Select multiple wards?"
 msgstr "اختيار عدة أحياء؟"
 
+msgid "Send Fail Count:"
+msgstr "عدد مرات فشل الإرسال:"
+
+msgid "Send fail count:"
+msgstr "عدد مرات فشل الإرسال:"
+
+msgid "Send fail reason:"
+msgstr "سبب فشل الإرسال:"
+
+msgid "Send login email"
+msgstr "أرسل رسالة تسجيل الدخول"
+
+msgid "Send state:"
+msgstr "حالة الإرسال:"
+
 #, c-format
 msgid "Sending a confirmation text failed: \"%s\""
 msgstr "فشل إرسال رسالة التأكيد النصية: \"%s\""
+
+msgid "Sent report back"
+msgstr "تمت إعادة إرسال البلاغ"
 
 msgid "Set password"
 msgstr "تعيين كلمة المرور"
@@ -771,6 +1379,9 @@ msgstr "إضافة كل الظاهر إلى القائمة المختصرة"
 
 msgid "Show name publicly?"
 msgstr "إظهار الاسم للعامة؟"
+
+msgid "Show older reports"
+msgstr "عرض البلاغات القديمة"
 
 msgid "Show reporter&rsquo;s name"
 msgstr "إظهار اسم المبلّغ"
@@ -796,6 +1407,19 @@ msgstr "تخطَّ أدوات البلاغات في أسفل الصفحة وان
 msgid "Skip to main content"
 msgstr "انتقل إلى المحتوى الرئيسي"
 
+msgid "Skipped"
+msgstr "متجاوز"
+
+msgid ""
+"Some endpoints require an <strong>API key</strong> to indicate that the reports are being\n"
+"          sent from your FixMyStreet installation."
+msgstr ""
+"تتطلب بعض نقاط النهاية <strong>مفتاح API</strong> للإشارة إلى أن البلاغات يتم\n"
+"          إرسالها إلى لنظام FixMyStreet المثبت."
+
+msgid "Some photos of recent reports"
+msgstr "بعض صور البلاغات الحديثة"
+
 msgid "Someone has moderated this report since you started."
 msgstr "عدّل شخص آخر هذا البلاغ بعد أن بدأت."
 
@@ -815,6 +1439,9 @@ msgstr "عذرًا، لا تملك صلاحية لذلك. إذا كنت صاحب
 msgid "Specify a radius in kilometres"
 msgstr "حدد نطاقًا بالكيلومتر"
 
+msgid "Staff only"
+msgstr "للموظفين فقط"
+
 msgid "Staging site"
 msgstr "موقع تجريبي"
 
@@ -823,6 +1450,12 @@ msgstr "ابدأ بلاغًا جديدًا دون اتصال"
 
 msgid "Start new report here"
 msgstr "ابدأ بلاغًا جديدًا هنا"
+
+msgid "Start time"
+msgstr "وقت البدء"
+
+msgid "State and external status code cannot be used simultaneously."
+msgstr "لا يمكن استخدام الحالة ورمز الحالة الخارجي معًا."
 
 msgid "State changed to:"
 msgstr "تغيّرت الحالة إلى:"
@@ -839,6 +1472,9 @@ msgstr "ما زالت قائمة، حسب الاستبيان"
 msgid "Subscribe by email"
 msgstr "اشترك بالبريد الإلكتروني"
 
+msgid "Subscribed:"
+msgstr "مشترك:"
+
 #, c-format
 msgid "Summaries are limited to %d characters in length. Please shorten your summary"
 msgstr "العنوان محدود بـ %d حرفًا. يرجى اختصاره"
@@ -849,6 +1485,27 @@ msgstr "العنوان محدود بـ %s حرفًا. يرجى اختصاره"
 
 msgid "Summaries are limited to {0} characters in length. Please shorten your summary"
 msgstr "العنوان محدود بـ {0} حرفًا. يرجى اختصاره"
+
+msgid "Summary hint text"
+msgstr "نص إرشادي لحقل العنوان"
+
+msgid "Summary reports"
+msgstr "ملخص البلاغات"
+
+msgid "Superuser"
+msgstr "مشرف عام"
+
+msgid "Template email response:"
+msgstr "نص الرد في البريد الإلكتروني:"
+
+msgid "Text field"
+msgstr "حقل نصي"
+
+msgid "Text for email alert:"
+msgstr "نص التنبيه بالبريد الإلكتروني:"
+
+msgid "Textarea"
+msgstr "مربع نص"
 
 msgid "Thanks, you have successfully enabled two-factor authentication on your account."
 msgstr "شكرًا، فعّلت التحقق بخطوتين على حسابك بنجاح."
@@ -862,8 +1519,110 @@ msgstr "هذا الموقع خارج منطقة التجربة. يرجى اخت�
 msgid "That password has appeared in a known third-party data breach (<a href=\"https://haveibeenpwned.com/Passwords\" target=\"_blank\">more information</a>); please choose another"
 msgstr "ظهرت كلمة المرور هذه في تسريب بيانات معروف (<a href=\"https://haveibeenpwned.com/Passwords\" target=\"_blank\">مزيد من المعلومات</a>)؛ يرجى اختيار غيرها"
 
+msgid "That report has been removed from FixMyStreet."
+msgstr "تمت إزالة هذا البلاغ من FixMyStreet."
+
+msgid "That user has been logged out."
+msgstr "تم تسجيل خروج هذا المستخدم."
+
+msgid "That user has been made anonymous on all reports and updates."
+msgstr "أُخفي اسم هذا المستخدم في كل البلاغات والتحديثات."
+
+msgid "That user’s personal details have been removed."
+msgstr "حُذفت البيانات الشخصية لهذا المستخدم."
+
+msgid "That user’s reports and updates have been hidden."
+msgstr "أُخفيت بلاغات هذا المستخدم وتحديثاته."
+
+msgid "The <strong>FixMyStreet name</strong> is a string that represents the name of the web application as it is usually displayed to the user (e.g., amongst a list of other applications, or as a label for an icon)."
+msgstr "<strong>اسم التطبيق</strong> هو الاسم الذي يظهر للمستخدم عادةً (مثلًا في قائمة التطبيقات، أو تحت الأيقونة)."
+
+msgid "The <strong>FixMyStreet short name</strong> is a string that represents the name of the web application displayed to the user if there is not enough space to display name (e.g., as a label for an icon on the phone home screen)."
+msgstr "<strong>الاسم المختصر للتطبيق</strong> يظهر للمستخدم عندما لا تتسع المساحة للاسم الكامل (مثلًا تحت الأيقونة على الشاشة الرئيسية للهاتف)."
+
+msgid "The <strong>WasteWorks name</strong> is a string that represents the name of the web application as it is usually displayed to the user (e.g., amongst a list of other applications, or as a label for an icon)."
+msgstr "<strong>اسم WasteWorks</strong> هو الاسم الذي يظهر للمستخدم عادةً (مثلًا في قائمة التطبيقات، أو تحت الأيقونة)."
+
+msgid "The <strong>WasteWorks short name</strong> is a string that represents the name of the web application displayed to the user if there is not enough space to display name (e.g., as a label for an icon on the phone home screen)."
+msgstr "<strong>الاسم المختصر لـ WasteWorks</strong> يظهر للمستخدم عندما لا تتسع المساحة للاسم الكامل."
+
+msgid "The <strong>background colour</strong> defines a placeholder background colour for the application splash screen before it has loaded.  Colours should be specified with CSS syntax, e.g. <strong><code>#ff00ff</code></strong> or <strong><code>rgb(255, 0, 255)</code></strong> or a named colour like <strong><code>fuchsia</code></strong>."
+msgstr "<strong>لون الخلفية</strong> هو لون شاشة البداية قبل أن يكتمل تحميل التطبيق. اكتب اللون بصيغة CSS، مثل <strong><code>#ff00ff</code></strong> أو <strong><code>rgb(255, 0, 255)</code></strong> أو اسم لون مثل <strong><code>fuchsia</code></strong>."
+
+msgid ""
+"The <strong>endpoint</strong> is the URL of the service that FixMyStreet will connect to \n"
+"            when sending reports to this body."
+msgstr ""
+"<strong>نقطة النهاية</strong> هي عنوان URL للخدمة التي سيتصل بها نظام FixMyStreet \n"
+"            عند إرسال البلاغات إلى هذه الهيئة."
+
+msgid "The <strong>icons</strong> are used when the application is installed to the user's home screen. Icons must be <strong>square</strong>, with <strong>512x512</strong>px and <strong>192x192</strong>px being the most common sizes."
+msgstr "تُستخدم <strong>الأيقونات</strong> عند تثبيت التطبيق على الشاشة الرئيسية للمستخدم. يجب أن تكون <strong>مربعة</strong>، وأشيع المقاسات <strong>512x512</strong> و<strong>192x192</strong> بكسل."
+
+msgid ""
+"The <strong>send method</strong> determines how problem reports will be sent to the body.\n"
+"           If you leave this blank, <strong>send method defaults to email</strong>."
+msgstr ""
+"<strong>أسلوب الإرسال</strong> يحدد طريقة إرسال البلاغات إلى الهيئة.\n"
+"           في حالة ترك هذا الحقل خاليًا، <strong>يتم تعيين أسلوب الإرسال الافتراضي على البريد الإلكتروني</strong>."
+
+msgid "The <strong>theme colour</strong> defines the default theme colour for the application. This sometimes affects how the OS displays the site (e.g., on Android's task switcher, the theme colour surrounds the site). Colours should be specified with CSS syntax, e.g. <strong><code>#ff00ff</code></strong> or <strong><code>rgb(255, 0, 255)</code></strong> or a named colour like <strong><code>fuchsia</code></strong>."
+msgstr "<strong>لون المظهر</strong> هو اللون الأساسي للتطبيق، وقد يؤثر في طريقة عرض النظام للموقع (مثلًا في قائمة التطبيقات المفتوحة على أندرويد). اكتب اللون بصيغة CSS، مثل <strong><code>#ff00ff</code></strong> أو <strong><code>rgb(255, 0, 255)</code></strong> أو اسم لون مثل <strong><code>fuchsia</code></strong>."
+
+msgid "The Open311 v2 attribute agency_responsible is used to list the administrations that received the problem report, which is not quite the way the attribute is defined in the Open311 v2 specification."
+msgstr "خاصية Open311 v2 التالية: agency_responsible، تُستخدم لعرض الإدارات التي استلمت بلاغ المشكلة، وعادةً ليست هذه هي طريقة تعريف السمة في مواصفة Open311 v2."
+
+msgid "The code used to store this field value in the database."
+msgstr "الرمز المستخدم لحفظ قيمة هذا الحقل في قاعدة البيانات."
+
+msgid "The contact has been confirmed as correct."
+msgstr "تم التأكد من صحة جهة الاتصال."
+
+msgid "The reporting message will be shown on reporting pages."
+msgstr "تظهر رسالة صفحة الإبلاغ على صفحات الإبلاغ."
+
+msgid "The role's <strong>name</strong> is used to refer to this group of permissions elsewhere in the admin."
+msgstr "<strong>اسم</strong> الدور يُستخدم للإشارة إلى مجموعة الصلاحيات هذه في باقي لوحة الإدارة."
+
+msgid "The uploaded CSV file must contain a header row, and records can have the following fields:"
+msgstr "يجب أن يحتوي ملف CSV المرفوع على صف عناوين، ويمكن أن تحتوي السجلات على الحقول التالية:"
+
+msgid "The user has been sent a login email"
+msgstr "أُرسلت إلى المستخدم رسالة تسجيل الدخول"
+
+msgid ""
+"The user's <strong>name</strong> is displayed publicly on reports that have not been marked <em>anonymous</em>.\n"
+"                Names are not necessarily unique."
+msgstr ""
+"يُعرض <strong>اسم</strong> المستخدم بصورة عامة على البلاغات التي لم يتم وضع علامة <em>مجهول</em> عليها.\n"
+"                لا تكون الأسماء فريدة بالضرورة."
+
+msgid "Theme"
+msgstr "المظهر"
+
+msgid "Theme Colour"
+msgstr "لون المظهر"
+
+msgid "Themes"
+msgstr "المظاهر"
+
+msgid "There are no reports to show."
+msgstr "لا توجد بلاغات لعرضها."
+
 msgid "There are similar problems nearby that we’re already aware of, is one of them yours?"
 msgstr "هناك مشكلات مشابهة قريبة نعرفها مسبقًا. هل إحداها مشكلتك؟ إن كانت كذلك، تابعها بدلًا من إنشاء بلاغ جديد."
+
+msgid "There is already a template with that title."
+msgstr "يوجد قالب آخر بهذا العنوان."
+
+msgid "There is already an auto-response template for this category/state."
+msgstr "يوجد قالب رد تلقائي لهذه الفئة/الحالة."
+
+msgid "There must be template text if there is alternative email text."
+msgstr "يجب إدخال نص القالب إذا أُدخل نص بديل للبريد الإلكتروني."
+
+msgid "There was a problem showing the All Reports page. Please try again later."
+msgstr "حدثت مشكلة أثناء عرض صفحة \"كل البلاغات\". الرجاء إعادة المحاولة لاحقًا."
 
 msgid "There was a problem with your login information."
 msgstr "هناك خطأ في بيانات تسجيل الدخول."
@@ -874,15 +1633,47 @@ msgstr "هناك خطأ في بيانات تسجيل الدخول. إذا نسي
 msgid "There was a problem with your login information. If you cannot remember your password, or do not have one, please select ‘Fill in your details manually’."
 msgstr "هناك خطأ في بيانات تسجيل الدخول. إذا نسيت كلمة المرور أو لم تكن لديك واحدة، يرجى اختيار «أدخل بياناتك يدويًا»."
 
+msgid "There were problems with your report. Please see below."
+msgstr "حدثت مشكلات في البلاغ. الرجاء الاطلاع على ما يلي."
+
+msgid "These categories appear in more than one group:"
+msgstr "هذه الفئات موجودة في أكثر من مجموعة:"
+
 msgid "These details will be sent to the council, but will never be shown online without your permission."
 msgstr "ستُرسل هذه البيانات إلى الجهة المختصة، ولن تُنشر على الموقع دون إذنك."
 
 msgid "These details will never be shown online without your permission."
 msgstr "لن تُنشر هذه البيانات على الموقع دون إذنك."
 
+msgid ""
+"These settings are for bodies that use Open311 (or other back-end integration) to receive problem reports.<br>\n"
+"           <strong>You don't need to set them if the Send Method is email.</strong>.\n"
+"           For more information on Open311, see \n"
+"           <a href='https://www.mysociety.org/2013/01/17/open311-explained/' class='admin-offsite-link'>this article</a>.\n"
+"           "
+msgstr ""
+"هذه الإعدادات خاصة بالهيئات التي تستخدم Open311 (أو أي نظام تكامل متطور آخر) لتلقي بلاغات المشكلات.<br>\n"
+"           <strong>لا تحتاج إلى تعيينها إذا كان أسلوب الإرسال هو البريد الإلكتروني</strong>.\n"
+"           لمزيد من المعلومات عن Open311، راجع \n"
+"           <a href='https://www.mysociety.org/2013/01/17/open311-explained/' class='admin-offsite-link'>this article</a>.\n"
+"           "
+
+msgid "These users weren't updated."
+msgstr "لم يتم تحديث هؤلاء المستخدمين."
+
 #, c-format
 msgid "These will be sent to <strong>%s</strong> but not published online."
 msgstr "ستُرسل إلى <strong>%s</strong> ولن تُنشر على الموقع."
+
+msgid ""
+"This body will only be sent reports for problems that are located in the <strong>area covered</strong>.\n"
+"          A body will not receive any reports unless it covers at least one area."
+msgstr ""
+"ستُرسل إلى هذه الهيئة بلاغات المشكلات التي تقع في <strong>منطقة التغطية</strong> فقط.\n"
+"          لن تتلقى الهيئة أي بلاغات ما لم تكن تغطي منطقة واحدة على الأقل."
+
+msgid "This cobrand is already assigned to another body: "
+msgstr "نسخة الموقع هذه مسندة إلى جهة أخرى: "
 
 msgid "This email was sent automatically, from an unmonitored email account. Please do not reply to it."
 msgstr "أُرسلت هذه الرسالة تلقائيًا من بريد لا تتم متابعته. يرجى عدم الرد عليها."
@@ -890,8 +1681,23 @@ msgstr "أُرسلت هذه الرسالة تلقائيًا من بريد لا �
 msgid "This email was sent from a staging site."
 msgstr "أُرسلت هذه الرسالة من موقع تجريبي."
 
+msgid "This is a <strong>private</strong> name for this template so you can identify it when updating reports or editing in the admin."
+msgstr "هذا اسم <strong>داخلي</strong> للقالب لتتعرف عليه عند تحديث البلاغات أو في لوحة الإدارة."
+
+msgid "This is the <strong>public</strong> text that will be shown on the site."
+msgstr "هذا هو النص <strong>العام</strong> الذي سيظهر على الموقع."
+
 msgid "This is the problem"
 msgstr "هذه هي المشكلة"
+
+msgid "This is the text that will be sent to the <strong>reporting citizen</strong> in the alert email."
+msgstr "هذا هو النص الذي سيُرسل إلى <strong>مقدّم البلاغ</strong> في رسالة التنبيه."
+
+msgid "This means the user will only see front end staff features (such as the inspector form) in their assigned categories."
+msgstr "أي أن المستخدم لن يرى أدوات الموظفين في الواجهة (مثل نموذج المعاينة) إلا في الفئات المسندة إليه."
+
+msgid "This page is a quick way to create many new staff users in one go."
+msgstr "تتيح هذه الصفحة إنشاء عدد كبير من حسابات الموظفين دفعة واحدة."
 
 msgid "This problem is still ongoing"
 msgstr "ما زالت المشكلة قائمة"
@@ -902,14 +1708,35 @@ msgstr "هذا البلاغ"
 msgid "This report is a duplicate. Please leave updates on the original report:"
 msgstr "هذا البلاغ مكرر. يرجى إضافة التحديثات على البلاغ الأصلي:"
 
+msgid "This report is awaiting moderation."
+msgstr "هذا البلاغ في انتظار اعتماد الإشراف."
+
+msgid "This report is currently marked as closed."
+msgstr "هذا البلاغ عليه علامة \"مغلق\" حاليًا."
+
+msgid "This report is currently marked as fixed."
+msgstr "هذا البلاغ عليه علامة \"تم الإصلاح\" حاليًا."
+
+msgid "This report is currently marked as open."
+msgstr "هذا البلاغ عليه علامة \"مفتوح\" حاليًا."
+
 msgid "This report is now closed to updates from the public."
 msgstr "أُغلق هذا البلاغ أمام تحديثات العامة."
+
+msgid "This site message will be shown on the homepage."
+msgstr "تظهر رسالة الموقع هذه على الصفحة الرئيسية."
 
 msgid "This site runs on the <a href=\"https://fixmystreet.org/\">FixMyStreet Platform</a> by <a href=\"https://www.mysociety.org/\">mySociety</a>."
 msgstr "يعمل هذا الموقع على <a href=\"https://fixmystreet.org/\">منصة FixMyStreet</a> من تطوير <a href=\"https://www.mysociety.org/\">mySociety</a>."
 
 msgid "This will be the only time this token is visible, so please make a note of it now."
 msgstr "لن يظهر هذا الرمز مرة أخرى، لذا يرجى تدوينه الآن."
+
+msgid "To limit this collection of fields to a single cobrand, select it here."
+msgstr "لقصر مجموعة الحقول هذه على نسخة موقع واحدة، اخترها هنا."
+
+msgid "To limit this collection of fields to a single language, select it here."
+msgstr "لقصر مجموعة الحقول هذه على لغة واحدة، اخترها هنا."
 
 #, c-format
 msgid "To provide an update, please <a href=\"%s\">sign in</a>."
@@ -937,6 +1764,12 @@ msgstr "تم تفعيل التحقق بخطوتين"
 msgid "Two-factor authentication has been deactivated"
 msgstr "تم إيقاف التحقق بخطوتين"
 
+msgid "Type"
+msgstr "النوع"
+
+msgid "Unban"
+msgstr "ألغِ الحظر"
+
 msgid "Undo last"
 msgstr "تراجع عن الأخير"
 
@@ -950,6 +1783,22 @@ msgid "Up one"
 msgstr "إلى الأعلى"
 
 #, c-format
+msgid "Update %s created for problem %d"
+msgstr "تم إنشاء التحديث %s للبلاغ %d"
+
+msgid "Update has been marked as sent."
+msgstr "عُلّم التحديث كمُرسل."
+
+msgid "Update has been marked to be skipped from sending."
+msgstr "عُلّم التحديث لتجاوز إرساله."
+
+msgid "Update message"
+msgstr "رسالة التحديث"
+
+msgid "Update will now be resent."
+msgstr "سيُعاد إرسال التحديث الآن."
+
+#, c-format
 msgid "Updated by <strong>%s</strong> (%s) at %s"
 msgstr "حدّثه <strong>%s</strong> (%s) في %s"
 
@@ -957,23 +1806,80 @@ msgstr "حدّثه <strong>%s</strong> (%s) في %s"
 msgid "Updated by <strong>%s</strong> at %s"
 msgstr "حدّثه <strong>%s</strong> في %s"
 
+msgid "Usage notes"
+msgstr "ملاحظات الاستخدام"
+
 msgid "Use my current location"
 msgstr "استخدم موقعي الحالي"
 
 msgid "Use my location"
 msgstr "استخدم موقعي"
 
+msgid "Use this for issues that you want to allow users to report, but for which there is no public interest in displaying the report, like requesting an extra rubbish bin at a specific address."
+msgstr "استخدم هذا للمسائل التي تريد السماح بالإبلاغ عنها دون نشر البلاغ للعامة، مثل طلب حاوية نفايات إضافية لعنوان معيّن."
+
+msgid "Use this if a category should be considered a litter category where a council is responsible for litter on a section of Highways England road"
+msgstr "استخدم هذا إذا كانت الفئة فئة نفايات على جزء من طريق وطني تتولى البلدية تنظيفه"
+
+msgid "Use this if there is a chance that multiple bodies covering the same area that have the same contacts and you want to just send reports to one, rather than multiple bodies"
+msgstr "استخدم هذا إذا كانت عدة جهات تغطي المنطقة نفسها بجهات الاتصال نفسها، وتريد إرسال البلاغ إلى جهة واحدة فقط"
+
+msgid "Use this if you wish only users assigned to this category to see staff-related features (such as the inspector form) in the front end."
+msgstr "استخدم هذا إذا أردت ألا يرى أدوات الموظفين في الواجهة (مثل نموذج المعاينة) إلا المستخدمون المسندون إلى هذه الفئة."
+
+msgid "Use this where you do not want problem reporters to be able to reopen their fixed or closed reports when leaving an update."
+msgstr "استخدم هذا إذا لم ترد أن يتمكن مقدمو البلاغات من إعادة فتح بلاغاتهم المصلحة أو المغلقة عند إضافة تحديث."
+
+msgid "User Import"
+msgstr "استيراد المستخدمين"
+
+msgid "User added to abuse list"
+msgstr "أُضيف المستخدم إلى قائمة الحظر"
+
+msgid "User already exists"
+msgstr "المستخدم موجود مسبقًا"
+
+msgid "User already in abuse list"
+msgstr "المستخدم موجود مسبقًا في قائمة الحظر"
+
+msgid "User in abuse table"
+msgstr "المستخدم في قائمة الحظر"
+
+msgid "User's alerts"
+msgstr "تنبيهات المستخدم"
+
+msgid "Users can be assigned one or more roles to give them all the permissions of those roles. Selecting a role or roles will disable manual permission selection."
+msgstr "يمكن إسناد دور أو أكثر إلى المستخدم ليحصل على كل صلاحياتها. عند اختيار دور يتعطل اختيار الصلاحيات يدويًا."
+
+msgid "Users with this role can perform the following actions within their assigned body or area."
+msgstr "يستطيع أصحاب هذا الدور القيام بما يلي ضمن الجهة أو المنطقة المسندة إليهم."
+
 msgid "View divisions"
 msgstr "عرض المناطق"
 
+msgid "View private reports"
+msgstr "عرض البلاغات الخاصة"
+
+msgid "View report on site"
+msgstr "عرض البلاغ على الموقع"
+
 msgid "View reports by division"
 msgstr "عرض البلاغات حسب المنطقة"
+
+msgid "View reports by ward"
+msgstr "عرض البلاغات حسب الدائرة"
+
+msgid "View the dashboard"
+msgstr "عرض لوحة المتابعة"
 
 msgid "View wards"
 msgstr "عرض الأحياء"
 
 msgid "View/Mark private reports"
 msgstr "عرض البلاغات الخاصة وتمييزها"
+
+msgid "WasteWorks Name"
+msgstr "اسم WasteWorks"
 
 msgid "WasteWorks config"
 msgstr "إعدادات WasteWorks"
@@ -998,6 +1904,9 @@ msgstr "لن نستخدم بريدك إلا لإرسال تنبيهات هذه �
 msgid "We’ve already reported these nearby problems to the council. Is one of them yours?"
 msgstr "أبلغنا الجهة المختصة بهذه المشكلات القريبة مسبقًا. هل إحداها مشكلتك؟"
 
+msgid "When sent:"
+msgstr "وقت الإرسال:"
+
 msgid "Which problems do you want alerts about?"
 msgstr "عن أي مشكلات تريد تنبيهات؟"
 
@@ -1007,12 +1916,24 @@ msgstr "هذا البلاغ مكرر لأي بلاغ؟"
 msgid "Would you like us to notify you when this problem is updated or fixed?"
 msgstr "هل تريد أن نبلغك عند تحديث هذه المشكلة أو إصلاحها؟"
 
+msgid "You are complaining that this problem report was unnecessarily moderated:"
+msgstr "أنت تشتكي من أن بلاغ هذه المشكلة تم تعديله بواسطة الإشراف دون ضرورة لذلك:"
+
 msgid "You are currently offline"
 msgstr "أنت غير متصل بالإنترنت حاليًا"
+
+msgid "You are not sure of the origin or validity of the contact."
+msgstr "لست متأكدًا من مصدر جهة الاتصال أو صحتها."
+
+msgid "You are reporting the following problem report for being abusive, containing personal information, or similar:"
+msgstr "أنت تبلغ عن بلاغ المشكلة التالي بأنه يشتمل على إساءة أو يحتوي على معلومات شخصية أو شيء من هذا القبل:"
 
 #, c-format
 msgid "You can <a href=\"%s\">make a new report in the same location</a>."
 msgstr "يمكنك <a href=\"%s\">إنشاء بلاغ جديد في الموقع نفسه</a>."
+
+msgid "You can add an abusive user's email to the abuse list, which automatically hides (and never sends) reports they create."
+msgstr "يمكنك إضافة البريد الإلكتروني الخاصة بالمستخدم المسيء إلى قائمة المسيئين، وهي تخفي تلقائيًا (ولا ترسل مطلقًا) البلاغات التي يقومون بإنشائها."
 
 msgid "You can add an optional photo"
 msgstr "يمكنك إضافة صورة (اختياري)"
@@ -1020,8 +1941,20 @@ msgstr "يمكنك إضافة صورة (اختياري)"
 msgid "You can choose to subscribe to all problems reported in an area, or reports based on their destination."
 msgstr "يمكنك الاشتراك في كل المشكلات المبلغ عنها في منطقة، أو في البلاغات حسب الجهة المرسلة إليها."
 
+msgid ""
+"You can flag any report or user by editing them, and they will be listed on this page.\n"
+"          For example, this can useful if you want to keep an eye on a user who has posted inappropriate\n"
+"          reports in the past."
+msgstr ""
+"يمكنك وضع إشارة على أي بلاغ أو مستخدم عن طريق تحرير بياناته، وستتم إضافته إلى هذه الصفحة.\n"
+"          على سبيل المثال، يمكن أن يكون ذلك مفيدًا إذا كنت تريد مراقبة مستخدم نشر بلاغات غير لائقة\n"
+"          في الماضي."
+
 msgid "You can move around with your keyboard"
 msgstr "يمكنك التنقل باستخدام لوحة المفاتيح"
+
+msgid "You cannot rename a category to an existing category"
+msgstr "لا يمكن تغيير اسم الفئة إلى اسم فئة موجودة"
 
 #, c-format
 msgid "You have <a id=\"oFN\" href=\"\"><span>%s</span> saved to submit</a>."
@@ -1029,6 +1962,32 @@ msgstr "لديك <a id=\"oFN\" href=\"\"><span>%s</span> محفوظة للإرس
 
 msgid "You have already attached files to this report.  Note that you can attach a maximum of 3 to this report (if you try to upload more, the oldest will be removed)."
 msgstr "أرفقت ملفات بهذا البلاغ مسبقًا. يمكنك إرفاق 3 ملفات كحد أقصى (إذا رفعت المزيد، سيُحذف الأقدم)."
+
+msgid "You have already attached photos to this report.  Note that you can attach a maximum of 3 to this report (if you try to upload more, the oldest will be removed)."
+msgstr "لقد أرفقت صورًا بهذا البلاغ من قبل. لاحظ أنه يمكنك إرفاق 3 صور كحد أقصى بهذا البلاغ (إذا حاولت تحميل المزيد من الصور، فسيتم حذف الصور القديمة)."
+
+#, c-format
+msgid "You haven&rsquo;t created any reports yet.  <a href=\"%s\">Report a problem now.</a>"
+msgstr "لم تقم بإنشاء أي بلاغات حتى الآن. <a href=\"%s\">أبلغ عن مشكلة الآن.</a>"
+
+msgid "You haven&rsquo;t shortlisted any reports yet."
+msgstr "لم تقم باضافة أي بلاغات الى القائمة القصيرة حتى الآن. "
+
+#, c-format
+msgid "You need to <a href=\"%s\">add some bodies</a> (such as councils or departments) before any reports can be sent."
+msgstr "أنت بحاجة إلى <a href=\"%s\">إضافة بعض الهيئات</a> (مثل المجالس أو الإدارات) قبل أن تتمكن من إرسال أي بلاغات."
+
+msgid ""
+"You need to add bodies (such as councils or departments) so that you can then add\n"
+"    the categories of problems they can handle (such as potholes or streetlights) and the\n"
+"    contacts (such as an email address) to which reports are sent."
+msgstr ""
+"أنت بحاجة إلى إضافة هيئات (مثل مجالس أو إدارات) لكي تتمكن بعد ذلك من إضافة\n"
+"    فئات المشكلات التي يمكن لهذه الهيئات معالجتها (مثل الحفر أو مصابيح الشارع)\n"
+"    وجهات الاتصال (مثل عنوان بريد إلكتروني) يمكن إرسال البلاغات إليها."
+
+msgid "Your Reports"
+msgstr "البلاغات"
 
 msgid "Your account requires two-factor authentication to be set up."
 msgstr "يتطلب حسابك تفعيل التحقق بخطوتين."
@@ -1054,6 +2013,9 @@ msgstr "انتهت صلاحية كلمة المرور، يرجى إنشاء كل
 msgid "Your password should include %d or more characters."
 msgstr "يجب أن تتكون كلمة المرور من %d أحرف أو أكثر."
 
+msgid "Your report"
+msgstr "بلاغك"
+
 #, c-format
 msgid ""
 "Your report (%d) has had an update; to view: %s\n"
@@ -1064,17 +2026,29 @@ msgstr ""
 "\n"
 "لإيقاف الرسائل: %s"
 
+msgid "Your reports"
+msgstr "البلاغات"
+
 msgid "Your token has been generated"
 msgstr "تم إنشاء الرمز"
 
 msgid "Your update has been saved offline for submission when back online."
 msgstr "حُفظ تحديثك على الجهاز وسيُرسل عند عودة الاتصال."
 
+msgid "a colon-separated list of permissions to grant that user, e.g. <code>contribute_as_body:moderate:user_edit</code>."
+msgstr "قائمة الصلاحيات الممنوحة للمستخدم مفصولة بنقطتين، مثل <code>contribute_as_body:moderate:user_edit</code>."
+
+msgid "a colon-separated list of roles to assign to that user."
+msgstr "قائمة الأدوار المسندة إلى المستخدم مفصولة بنقطتين."
+
 msgid "and a defect raised"
 msgstr "وسُجّل عطل"
 
 msgid "council"
 msgstr "الجهة المختصة"
+
+msgid "disabled"
+msgstr "معطّل"
 
 msgid "e.g. ‘10 inch pothole on Example St, near post box’"
 msgstr "مثال: «حفرة عميقة في شارع الجامعة قرب الإشارة»"
@@ -1153,6 +2127,9 @@ msgstr "يمين"
 msgid "space"
 msgstr "مسافة"
 
+msgid "the database id of the body to associate that user with, e.g. <code>2217</code> for Buckinghamshire."
+msgstr "رقم الجهة في قاعدة البيانات لربط المستخدم بها، مثل <code>1</code>."
+
 msgid "the local council"
 msgstr "البلدية"
 
@@ -1161,6 +2138,12 @@ msgstr "منطقة المشروع التجريبي"
 
 msgid "unassigned"
 msgstr "غير مكلّف"
+
+msgid "user not in abuse list"
+msgstr "المستخدم ليس في قائمة الحظر"
+
+msgid "user removed from abuse list"
+msgstr "أُزيل المستخدم من قائمة الحظر"
 
 msgid "zoom"
 msgstr "تكبير"
