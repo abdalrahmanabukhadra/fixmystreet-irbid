@@ -116,6 +116,10 @@ def main():
     for msgid in sorted(table):
         msgstr = table[msgid]
         plural, ctx, cformat = tmpl.get(msgid, (None, None, False))
+        if isinstance(msgstr, dict):
+            # A plural string that is not in core's template (a cobrand string):
+            # {'plural': English plural, 'forms': [6 Arabic forms]}
+            plural, msgstr = plural or msgstr['plural'], msgstr['forms']
         if msgid not in tmpl:
             new.append(msgid)
         lines = []

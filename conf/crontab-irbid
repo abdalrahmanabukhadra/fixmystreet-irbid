@@ -1,0 +1,20 @@
+# Scheduled jobs for the Irbid pilot. Install for the user that runs the
+# site (crontab -e), with FMS set to the checkout and LOCK_DIR to a writable
+# directory. Times are the server's time zone.
+#
+# Core's bin/send-questionnaires is not used: bin/irbid/workflow asks the
+# reporter as soon as staff mark a report fixed (see perllib/FixMyStreet/Script/Irbid.pm).
+
+FMS=/var/www/fixmystreet
+LOCK_DIR=/var/lock
+MAILTO=root
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# Send new reports and updates to the bodies by email
+*/5 * * * * "$FMS/commonlib/bin/run-with-lockfile.sh" -n "$LOCK_DIR/send-reports.lock" "$FMS/bin/send-reports" || echo "stalled?"
+# Email alerts to subscribers (report updates, "I see it too", areas)
+2 * * * * "$FMS/commonlib/bin/run-with-lockfile.sh" -n "$LOCK_DIR/send-alerts.lock" "$FMS/bin/send-alerts" || echo "stalled?"
+# Overdue and escalation emails to staff, questionnaire on fix, closing reports left fixed
+17 * * * * "$FMS/commonlib/bin/run-with-lockfile.sh" -n "$LOCK_DIR/irbid-workflow.lock" "$FMS/bin/irbid/workflow" --commit || echo "stalled?"
+# Remove expired login sessions
+0 0 * * * "$FMS/bin/expire-sessions"

@@ -1,7 +1,8 @@
 # Irbid cobrand: files added to FixMyStreet
 
 Everything Irbid-specific lives in its own files, so upstream updates from
-mySociety merge cleanly. No core file is modified.
+mySociety merge cleanly. The few core files changed are listed at the end,
+each a small hook or fix to propose upstream.
 
 | File | Purpose |
 |---|---|
@@ -27,6 +28,15 @@ mySociety merge cleanly. No core file is modified.
 | `templates/email/irbid/submit.{txt,html}` | Arabic report email sent to the bodies |
 | `templates/email/irbid/alert-problem-{area,council}.*`, `signature.txt` | English emails that would otherwise name the fake "Everywhere" area or "The FixMyStreet team" |
 | `locale/ar.UTF-8/LC_MESSAGES/Irbid.po` | Generated Irbid translations, kept in git so translators can review them |
+| **Workflow (milestone 4)** | |
+| `perllib/FixMyStreet/App/Controller/Admin/PhotoReview.pm`, `templates/web/irbid/admin/photoreview/index.html` | Admin page "Photos to review": staff approve photos before the public sees them (faces and plates are covered with core moderation's Redact tool) |
+| `perllib/FixMyStreet/App/Controller/SeeItToo.pm`, `templates/web/irbid/report/_support.html` | "I see it too" (`POST /seeit/<id>`), counted once per signed-in person; also the staff note that a report's photos are not public yet |
+| `templates/web/irbid/admin/bodies/_type_field.html` | Time limit (hours) on the category admin page (core's optional include) |
+| `templates/web/irbid/report/new/extra_name.html` | "Phone call / In person" when staff report for someone else (saved as the report's `service`) |
+| `perllib/FixMyStreet/Script/Irbid.pm`, `bin/irbid/workflow` | Hourly job: overdue emails to coordinators, escalation to supervisors, questionnaire on fix, auto-close |
+| `templates/email/irbid/irbid-deadlines.*`, `ar/irbid-deadlines.*` | Overdue and escalation emails to staff |
+| `templates/email/irbid/questionnaire.*` | The "is it fixed?" email, saying the municipality has marked it fixed |
+| `conf/crontab-irbid` | Scheduled jobs for a server |
 
 ## Core templates overridden
 
@@ -38,7 +48,9 @@ pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
 - `templates/web/base/site-name.html`, `templates/email/default/site-name.txt`
 - `templates/web/base/front/footer-marketing.html`
 - `templates/web/base/about/faq-en-gb.html`, `about/privacy.html` (new per-language pages)
-- Email: `submit`, `signature.txt`, `alert-problem-area`, `alert-problem-council`, and the
+- `templates/web/base/report/_support.html` (core's staff-only "supporters" count, off by default; Irbid's lets signed-in residents add themselves, using the same `interest_count`)
+- `templates/web/base/report/new/extra_name.html` (UK title field in core; Irbid's has the phone/in-person choice instead)
+- Email: `submit`, `signature.txt`, `alert-problem-area`, `alert-problem-council`, `questionnaire`, and the
   Arabic copies in `templates/email/irbid/ar/` of the resident emails
 
 ## Core issues found (candidates for upstream fixes)
@@ -51,9 +63,9 @@ pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
 
 ## Core changes (kept minimal; to propose upstream)
 
-These edit core files. Each is a small, behaviour-neutral fix that any
-non-English cobrand needs, so they should go upstream rather than stay in
-this fork.
+These edit core files. Each is a small, behaviour-neutral fix or hook
+(other cobrands are unaffected), so they should go upstream rather than
+stay in this fork.
 
 | File | Change | Why |
 |---|---|---|
@@ -66,4 +78,6 @@ this fork.
 | `templates/web/base/js/translation_strings.html` | Added `map_controls` and `hidden_file_upload` | Lets the JS below use translated text. |
 | `web/js/map-OpenLayers.js` | Map buttons use `translation_strings.map_controls`, falling back to English | The buttons were labelled in English only. |
 | `web/cobrands/fixmystreet/fixmystreet.js` | Photo upload `aria-label` uses `translation_strings.hidden_file_upload`, falling back to English | Hard-coded English. |
-
+| `perllib/FixMyStreet/App/Controller/Report/Update.pm` | New cobrand hook `update_check_for_errors` (like the existing `report_check_for_errors`) | Irbid requires an "after" photo to mark a report fixed and a reason to reject it, when staff change the state with an update. |
+| `perllib/FixMyStreet/App/Controller/Report.pm` | New cobrand hook `report_inspect_check_for_errors` | The same rules on the staff inspect form. |
+| `perllib/FixMyStreet/Roles/DB/PhotoSet.pm` | New cobrand hook `photo_cacheable` | Photos are cached to `web/photo/`, which the web server serves as plain files: without this, a photo staff had viewed became public before approval. |

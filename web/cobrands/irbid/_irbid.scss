@@ -76,3 +76,13 @@ h1, h2, h3 {
     border-bottom: 1px solid #ccc;
     img { margin-#{$right}: 0.5em; }
 }
+
+// Admin tables (e.g. a category's history) scroll sideways on phones
+// instead of widening the page.
+@media (max-width: 47.9em) {
+    body.admin table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}

@@ -236,7 +236,19 @@ Re-running it is safe: it updates what is already there.
 | Rebuild CSS on every save | `bin/make_css --watch irbid` |
 | Rebuild Arabic translations after editing `locale/irbid/*.py` | `bin/irbid/make-po` |
 | Send queued reports by email | `bin/send-reports` |
+| Workflow job, dry run: which reports are overdue, who gets asked "is it fixed?", what would close | `bin/irbid/workflow --verbose` |
+| Workflow job, for real (hourly from cron; `--nomail` prints the emails instead) | `bin/irbid/workflow --commit` |
 | Run the cobrand's tests | `script/test t/cobrand/irbid.t` |
+
+---
+
+## Scheduled jobs
+
+`conf/crontab-irbid` lists the jobs a server needs: sending reports and
+alerts, and the hourly workflow job (overdue and escalation emails to staff,
+the "is it fixed?" questionnaire as soon as a report is marked fixed, and
+closing reports left fixed for 14 days). In development, run them by hand
+when you want to see their emails.
 
 ---
 

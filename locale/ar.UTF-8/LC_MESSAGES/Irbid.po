@@ -51,6 +51,16 @@ msgstr[4] "%d شهرًا"
 msgstr[5] "%d شهر"
 
 #, c-format
+msgid "%d more person has seen this problem"
+msgid_plural "%d more people have seen this problem"
+msgstr[0] "لم يؤكد أحد آخر رؤية المشكلة (%d)"
+msgstr[1] "أكّد شخص آخر واحد رؤية المشكلة (%d)"
+msgstr[2] "أكّد شخصان آخران رؤية المشكلة (%d)"
+msgstr[3] "أكّد %d أشخاص آخرين رؤية المشكلة"
+msgstr[4] "أكّد %d شخصًا آخر رؤية المشكلة"
+msgstr[5] "أكّد %d شخص آخر رؤية المشكلة"
+
+#, c-format
 msgid "%d users already existed"
 msgstr "%d مستخدمين كانوا موجودين مسبقًا"
 
@@ -299,6 +309,9 @@ msgstr "عنوان بريد إلكتروني أو معرّف خدمة (Open311 �
 msgid "An email address."
 msgstr "عنوان بريد إلكتروني."
 
+msgid "Approve photos"
+msgstr "الموافقة على الصور"
+
 msgid "Are you sure you wish to delete this draft report?"
 msgstr "هل أنت متأكد من حذف مسودة البلاغ هذه؟"
 
@@ -347,6 +360,9 @@ msgstr "حظر المستخدم"
 
 msgid "Behaviour"
 msgstr "السلوك"
+
+msgid "Calendar hours from when the report is received. Reports still open after this time are emailed to the coordinator as overdue, and escalated to supervisors later. Leave empty for no time limit."
+msgstr "ساعات متواصلة (تشمل العطل) تبدأ من وقت استلام البلاغ. البلاغات التي تبقى مفتوحة بعد انتهاء المهلة تُرسل إلى المنسق بالبريد على أنها متأخرة، ثم تُصعَّد إلى المشرفين لاحقًا. اتركه فارغًا إن لم تكن هناك مهلة."
 
 #, c-format
 msgid "Can’t use the map to start a report? <a href=\"%s\" rel=\"nofollow\">Skip this step</a>"
@@ -710,6 +726,12 @@ msgstr "إخفاء التحديث بالكامل؟"
 msgid "How to report a problem"
 msgstr "كيف تبلغ عن مشكلة"
 
+msgid "I see it too"
+msgstr "أرى المشكلة أيضًا"
+
+msgid "If reporting for someone else, how did they contact you?"
+msgstr "إن كنت تقدّم البلاغ نيابة عن شخص آخر، كيف تواصل معك؟"
+
 msgid "If there's a user associated with the address you entered, we've sent a confirmation email."
 msgstr "إذا كان هناك مستخدم مرتبط بالعنوان الذي أدخلته، فقد أرسلنا إليه رسالة تأكيد."
 
@@ -745,6 +767,9 @@ msgstr "لاستخدام هذا القالب في تعبئة حقل التحدي
 
 msgid "If you’ve made changes, leave a note explaining what, for other admins to see."
 msgstr "إذا أجريت تغييرات، فاترك ملاحظة توضحها ليطّلع عليها المشرفون الآخرون."
+
+msgid "In person"
+msgstr "حضوريًا"
 
 msgid "Information: Filters in use. The current view is customized based on selected filters."
 msgstr "ملاحظة: هناك عوامل تصفية مفعّلة، والعرض الحالي يعتمد عليها."
@@ -904,6 +929,9 @@ msgstr ""
 msgid "Not reported to council"
 msgstr "لم يُرسل إلى الجهة المختصة"
 
+msgid "Nothing to review."
+msgstr "لا يوجد ما يحتاج إلى مراجعة."
+
 msgid "Notice shown to user"
 msgstr "تنبيه يظهر للمستخدم"
 
@@ -934,6 +962,9 @@ msgstr "افتح القائمة الرئيسية"
 
 msgid "Open menu to navigate this page content"
 msgstr "افتح قائمة التنقل في محتوى هذه الصفحة"
+
+msgid "Open report to redact or remove"
+msgstr "فتح البلاغ للتمويه أو الحذف"
 
 msgid "Or <a href=\"/\">search for a different location</a>"
 msgstr "أو <a href=\"/\">ابحث عن موقع آخر</a>"
@@ -974,6 +1005,9 @@ msgstr "الهاتف"
 msgid "Phone Reporter:"
 msgstr "المبلّغ هاتفيًا:"
 
+msgid "Phone call"
+msgstr "مكالمة هاتفية"
+
 #, c-format
 msgid "Phone numbers are limited to %s characters in length."
 msgstr "رقم الهاتف محدود بـ %s حرفًا."
@@ -984,8 +1018,17 @@ msgstr "الهاتف مؤكد:"
 msgid "Photo added to this report in this moderation update"
 msgstr "أُضيفت صورة إلى هذا البلاغ في هذا التعديل"
 
+msgid "Photo approved and now public."
+msgstr "تمت الموافقة على الصورة وأصبحت ظاهرة للعامة."
+
 msgid "Photo deleted from this report in this moderation update"
 msgstr "حُذفت صورة من هذا البلاغ في هذا التعديل"
+
+msgid "Photo on an update"
+msgstr "صورة مرفقة بتحديث"
+
+msgid "Photo on the report"
+msgstr "صورة مرفقة بالبلاغ"
 
 msgid "Photo upload failed."
 msgstr "فشل رفع الصورة."
@@ -999,6 +1042,9 @@ msgstr "حُذفت صور"
 msgid "Photos of recent nearby reports"
 msgstr "صور البلاغات القريبة الحديثة"
 
+msgid "Photos to review"
+msgstr "صور بانتظار المراجعة"
+
 msgid "Photos/Documents"
 msgstr "الصور والمستندات"
 
@@ -1011,6 +1057,9 @@ msgstr "اختر المنطقة"
 #, c-format
 msgid "Please <a href=\"#%s\">check their changes</a> and resolve any differences."
 msgstr "يرجى <a href=\"#%s\">مراجعة تعديلاتهم</a> وحل أي اختلافات."
+
+msgid "Please add an “after” photo showing the fix before marking the report fixed."
+msgstr "أضف صورة «بعد الإصلاح» تُظهر المعالجة قبل تحويل البلاغ إلى «تم الإصلاح»."
 
 msgid "Please check your phone number is correct"
 msgstr "يرجى التأكد من صحة رقم هاتفك"
@@ -1029,6 +1078,9 @@ msgstr "يرجى إدخال اسم شارع أو منطقة صحيح"
 
 msgid "Please enter your full name."
 msgstr "يرجى إدخال اسمك الكامل."
+
+msgid "Please explain to the reporter why the report is being rejected."
+msgstr "وضّح لمقدّم البلاغ سبب رفض البلاغ."
 
 msgid "Please generate a two-factor code and enter it below:"
 msgstr "يرجى إنشاء رمز التحقق وإدخاله أدناه:"
@@ -1205,6 +1257,10 @@ msgstr "أبلغ عن مشكلة أخرى هنا"
 msgid "Report details"
 msgstr "تفاصيل البلاغ"
 
+#, c-format
+msgid "Report number %s"
+msgstr "البلاغ رقم %s"
+
 msgid "Report state:"
 msgstr "حالة البلاغ:"
 
@@ -1288,6 +1344,9 @@ msgstr "العودة إلى النص الأصلي"
 
 msgid "Revert to original title"
 msgstr "العودة إلى العنوان الأصلي"
+
+msgid "Review photos"
+msgstr "مراجعة الصور"
 
 msgid "Road map"
 msgstr "خريطة الشوارع"
@@ -1584,6 +1643,9 @@ msgstr "تظهر رسالة صفحة الإبلاغ على صفحات الإبل
 msgid "The role's <strong>name</strong> is used to refer to this group of permissions elsewhere in the admin."
 msgstr "<strong>اسم</strong> الدور يُستخدم للإشارة إلى مجموعة الصلاحيات هذه في باقي لوحة الإدارة."
 
+msgid "The time limit must be a whole number of hours."
+msgstr "يجب أن تكون المهلة عددًا صحيحًا من الساعات."
+
 msgid "The uploaded CSV file must contain a header row, and records can have the following fields:"
 msgstr "يجب أن يحتوي ملف CSV المرفوع على صف عناوين، ويمكن أن تحتوي السجلات على الحقول التالية:"
 
@@ -1645,6 +1707,9 @@ msgstr "ستُرسل هذه البيانات إلى الجهة المختصة، 
 msgid "These details will never be shown online without your permission."
 msgstr "لن تُنشر هذه البيانات على الموقع دون إذنك."
 
+msgid "These photos are not shown to the public until you approve them. Before approving, check there are no faces, number plates or other personal details. To black them out, or to remove a photo, open the report and use “Moderate”, then “Redact”."
+msgstr "لا تظهر هذه الصور للعامة حتى توافق عليها. قبل الموافقة، تأكد من عدم ظهور وجوه أو لوحات سيارات أو أي معلومات شخصية. لتغطيتها باللون الأسود أو لحذف صورة، افتح البلاغ واستخدم «إشراف» ثم «تمويه»."
+
 msgid ""
 "These settings are for bodies that use Open311 (or other back-end integration) to receive problem reports.<br>\n"
 "           <strong>You don't need to set them if the Send Method is email.</strong>.\n"
@@ -1705,6 +1770,10 @@ msgstr "ما زالت المشكلة قائمة"
 msgid "This report"
 msgstr "هذا البلاغ"
 
+#, c-format
+msgid "This report has been closed automatically: it was marked fixed %d days ago and the reporter did not say the problem had come back."
+msgstr "أُغلق هذا البلاغ تلقائيًا: مضى على إصلاحه %d يومًا ولم يُفد مقدّم البلاغ بعودة المشكلة."
+
 msgid "This report is a duplicate. Please leave updates on the original report:"
 msgstr "هذا البلاغ مكرر. يرجى إضافة التحديثات على البلاغ الأصلي:"
 
@@ -1723,14 +1792,23 @@ msgstr "هذا البلاغ عليه علامة \"مفتوح\" حاليًا."
 msgid "This report is now closed to updates from the public."
 msgstr "أُغلق هذا البلاغ أمام تحديثات العامة."
 
+msgid "This report’s photos are not public yet."
+msgstr "صور هذا البلاغ غير ظاهرة للعامة بعد."
+
 msgid "This site message will be shown on the homepage."
 msgstr "تظهر رسالة الموقع هذه على الصفحة الرئيسية."
 
 msgid "This site runs on the <a href=\"https://fixmystreet.org/\">FixMyStreet Platform</a> by <a href=\"https://www.mysociety.org/\">mySociety</a>."
 msgstr "يعمل هذا الموقع على <a href=\"https://fixmystreet.org/\">منصة FixMyStreet</a> من تطوير <a href=\"https://www.mysociety.org/\">mySociety</a>."
 
+msgid "This tells the municipality more people are affected, and subscribes you to updates."
+msgstr "يُعلم هذا البلدية بأن المشكلة تؤثر في أشخاص آخرين، ويشتركك في تحديثات البلاغ."
+
 msgid "This will be the only time this token is visible, so please make a note of it now."
 msgstr "لن يظهر هذا الرمز مرة أخرى، لذا يرجى تدوينه الآن."
+
+msgid "Time limit to fix (hours)"
+msgstr "مهلة الإصلاح (بالساعات)"
 
 msgid "To limit this collection of fields to a single cobrand, select it here."
 msgstr "لقصر مجموعة الحقول هذه على نسخة موقع واحدة، اخترها هنا."
@@ -1966,6 +2044,9 @@ msgstr "أرفقت ملفات بهذا البلاغ مسبقًا. يمكنك إ�
 msgid "You have already attached photos to this report.  Note that you can attach a maximum of 3 to this report (if you try to upload more, the oldest will be removed)."
 msgstr "لقد أرفقت صورًا بهذا البلاغ من قبل. لاحظ أنه يمكنك إرفاق 3 صور كحد أقصى بهذا البلاغ (إذا حاولت تحميل المزيد من الصور، فسيتم حذف الصور القديمة)."
 
+msgid "You have said you see this problem too. We’ll email you when it’s updated."
+msgstr "أكّدت أنك ترى هذه المشكلة أيضًا. سنراسلك بالبريد عند تحديث البلاغ."
+
 #, c-format
 msgid "You haven&rsquo;t created any reports yet.  <a href=\"%s\">Report a problem now.</a>"
 msgstr "لم تقم بإنشاء أي بلاغات حتى الآن. <a href=\"%s\">أبلغ عن مشكلة الآن.</a>"
@@ -1985,6 +2066,9 @@ msgstr ""
 "أنت بحاجة إلى إضافة هيئات (مثل مجالس أو إدارات) لكي تتمكن بعد ذلك من إضافة\n"
 "    فئات المشكلات التي يمكن لهذه الهيئات معالجتها (مثل الحفر أو مصابيح الشارع)\n"
 "    وجهات الاتصال (مثل عنوان بريد إلكتروني) يمكن إرسال البلاغات إليها."
+
+msgid "You reported this problem."
+msgstr "أنت من أبلغ عن هذه المشكلة."
 
 msgid "Your Reports"
 msgstr "البلاغات"
@@ -2034,6 +2118,9 @@ msgstr "تم إنشاء الرمز"
 
 msgid "Your update has been saved offline for submission when back online."
 msgstr "حُفظ تحديثك على الجهاز وسيُرسل عند عودة الاتصال."
+
+msgid "You’ll be asked to sign in first, so each person is counted once."
+msgstr "سيُطلب منك تسجيل الدخول أولًا، حتى يُحتسب كل شخص مرة واحدة."
 
 msgid "a colon-separated list of permissions to grant that user, e.g. <code>contribute_as_body:moderate:user_edit</code>."
 msgstr "قائمة الصلاحيات الممنوحة للمستخدم مفصولة بنقطتين، مثل <code>contribute_as_body:moderate:user_edit</code>."

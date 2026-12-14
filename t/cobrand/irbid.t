@@ -1,3 +1,4 @@
+use utf8;
 use FixMyStreet::TestMech;
 use FixMyStreet::Cobrand::Irbid;
 use FixMyStreet::Gaze;
@@ -101,13 +102,13 @@ FixMyStreet::override_config {
         $mech->log_in_ok($staff->email);
         $mech->get_ok("/report/$id");
         $mech->submit_form_ok({ form_id => 'form_update_form', with_fields => { state => 'fixed - council', update => 'Done' } });
-        $mech->content_contains('“after” photo');
+        $mech->content_contains('صورة «بعد الإصلاح»', 'asked for an after photo (in Arabic)');
         $report->discard_changes;
         is $report->state, 'confirmed', 'not marked fixed';
 
         $mech->get_ok("/report/$id");
         $mech->submit_form_ok({ form_id => 'form_update_form', with_fields => { state => 'not responsible', update => '' } });
-        $mech->content_contains('why the report is being rejected');
+        $mech->content_contains('سبب رفض البلاغ', 'asked for a reason (in Arabic)');
         $report->discard_changes;
         is $report->state, 'confirmed', 'not rejected';
 

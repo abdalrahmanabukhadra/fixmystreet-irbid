@@ -16,8 +16,8 @@
       [% END %]
     </p>
     <p>
-      <a href="[% problem.url %][% '#update_' _ object.id IF type == 'update' %]">[% loc('Report') %] [% problem.id %]: [% problem.title | html %]</a><br>
-      <small>[% type == 'update' ? loc('Update') : loc('Report') %], [% prettify_dt(object.confirmed || object.created) %]</small>
+      <a href="[% problem.url %][% '#update_' _ object.id IF type == 'update' %]">[% tprintf(loc('Report number %s'), problem.id) %]: [% problem.title | html %]</a><br>
+      <small>[% type == 'update' ? loc('Photo on an update') : loc('Photo on the report') %], [% prettify_dt(object.confirmed || object.created) %]</small>
     </p>
     <form method="post" action="[% c.uri_for_action('admin/photoreview/index') %]">
       <input type="hidden" name="token" value="[% csrf_token %]">
@@ -32,12 +32,12 @@
 [% FOR p IN pending_problems %]
   [% PROCESS item object = p, problem = p, type = 'problem' %]
 [% END %]
-[% UNLESS pending_problems.size %]<p>[% loc('None') %]</p>[% END %]
+[% UNLESS pending_problems.size %]<p>[% loc('Nothing to review.') %]</p>[% END %]
 
 <h2>[% loc('Updates') %] ([% pending_updates.size %])</h2>
 [% FOR u IN pending_updates %]
   [% PROCESS item object = u, problem = u.problem, type = 'update' %]
 [% END %]
-[% UNLESS pending_updates.size %]<p>[% loc('None') %]</p>[% END %]
+[% UNLESS pending_updates.size %]<p>[% loc('Nothing to review.') %]</p>[% END %]
 
 [% INCLUDE 'admin/footer.html' %]
