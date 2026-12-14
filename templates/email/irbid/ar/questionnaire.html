@@ -12,7 +12,11 @@ INCLUDE '_email_top.html';
   [% start_padded_box | safe %]
   <h1 style="[% h1_style %]">هل أُصلحت المشكلة؟</h1>
   <p style="[% p_style %]">قبل [% created %]، أبلغت عن مشكلة على [% site_name %].</p>
+  [% IF fixed_by_staff %]
+  <p style="[% p_style %]">أفادت البلدية بأن المشكلة أُصلحت. هل هذا صحيح؟ إن لم تُصلح، سيُعاد فتح البلاغ.</p>
+  [% ELSE %]
   <p style="[% p_style %]">أخبرنا هل أُصلحت المشكلة حتى الآن:</p>
+  [% END %]
   <p style="margin: 20px auto; text-align: center">
     <a style="[% fixed_button_style %]" href="[% url %]?been_fixed=Yes">أُصلحت</a>
     <a style="[% notfixed_button_style %]" href="[% url %]?been_fixed=No">لم تُصلح</a>

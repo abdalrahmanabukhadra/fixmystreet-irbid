@@ -1,0 +1,21 @@
+Subject: [% IF escalation %]Escalation: reports well past their time limit[% ELSE %]Reports past their time limit[% END %]
+
+Hello,
+
+[% IF escalation ~%]
+These reports are still open long after their category's time limit, so they are being sent to supervisors.
+[%~ ELSE ~%]
+These reports are still open after their category's time limit.
+[%~ END %]
+
+[% FOR item IN items ~%]
+* Report [% item.report.id %]: [% item.report.title %]  
+  Category: [% item.report.category_display %]  
+  State: [% item.state %]  
+  Time limit (hours): [% item.hours %] | Late by (hours): [% item.late %]  
+  [% base %][% item.report.url %]
+
+[% END ~%]
+This email is only sent once for each report.
+
+[% signature %]

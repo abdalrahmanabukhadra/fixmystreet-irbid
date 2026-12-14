@@ -139,6 +139,10 @@ once it has been open this many times its category's time limit.
 =item * irbid_autoclose_days (14): fixed reports that the reporter has not
 reopened are closed after this many days.
 
+=item * irbid_overdue_role (Coordinator) and irbid_escalation_role
+(Supervisor): the municipality staff roles that get the overdue and
+escalation emails.
+
 =back
 
 The time limit itself is per category, in calendar hours, edited on the
@@ -146,7 +150,12 @@ category's admin page (stored as the contact's C<irbid_sla_hours>).
 
 =cut
 
-my %DEFAULTS = ( irbid_escalation_factor => 1.5, irbid_autoclose_days => 14 );
+my %DEFAULTS = (
+    irbid_escalation_factor => 1.5,
+    irbid_autoclose_days => 14,
+    irbid_overdue_role => 'Coordinator',
+    irbid_escalation_role => 'Supervisor',
+);
 sub workflow_setting {
     my ($self, $name) = @_;
     my $v = $self->feature($name);

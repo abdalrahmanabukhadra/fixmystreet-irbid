@@ -3,6 +3,8 @@ use FixMyStreet::Cobrand::Irbid;
 use FixMyStreet::Gaze;
 use mySociety::Locale;
 use Test::MockModule;
+use Test::MockObject;
+use FixMyStreet::Script::Irbid;
 
 my $mech = FixMyStreet::TestMech->new;
 my $cobrand = FixMyStreet::Cobrand::Irbid->new;
@@ -55,6 +57,179 @@ FixMyStreet::override_config {
     subtest 'admin is open to municipality staff only' => sub {
         ok $cobrand->admin_allow_user($staff), 'municipality staff';
         ok !$cobrand->admin_allow_user($outsider), 'staff of another body';
+    };
+
+    my $resident = $mech->create_user_ok('resident@example.org', name => 'Resident');
+    my ($report) = $mech->create_problems_for_body(1, $body->id, 'Pothole', {
+        cobrand => 'irbid', category => 'Potholes and road damage', user => $resident,
+        latitude => 32.556, longitude => 35.85, areas => ',161,', lang => 'ar',
+    });
+    my $id = $report->id;
+    $staff->user_body_permissions->create({ body => $body, permission_type => $_ })
+        foreach qw(moderate report_inspect report_edit);
+
+    subtest 'photos are held until staff approve them' => sub {
+        ok !$cobrand->photo_approved($report), 'new photo is not approved';
+        $mech->log_out_ok;
+        $mech->get_ok("/report/$id");
+        $mech->content_lacks("/photo/$id.0", 'public does not see it');
+        # (web/photo is a disk cache served as static files; clear any left by a dev server)
+        unlink glob(FixMyStreet->path_to('web', 'photo', "$id.*"));
+        $mech->get("/photo/$id.0.jpeg");
+        is $mech->res->code, 404, 'and cannot fetch it';
+
+        $mech->log_in_ok($outsider->email);
+        $mech->get('/admin/photoreview');
+        isnt $mech->res->code, 200, 'other bodies cannot review photos';
+
+        $mech->log_in_ok($staff->email);
+        $mech->get_ok("/report/$id");
+        $mech->content_contains("/photo/$id.0", 'staff see it');
+        ok !$cobrand->photo_cacheable($report), 'not saved to web/photo, where the public could fetch it';
+        $mech->get_ok('/admin/photoreview');
+        $mech->content_contains("/report/$id");
+        $mech->submit_form_ok({ with_fields => { approve => "problem:$id" } });
+        $report->discard_changes;
+        ok $cobrand->photo_approved($report), 'approved';
+        ok $cobrand->photo_cacheable($report), 'can be cached now';
+        $mech->log_out_ok;
+        $mech->get_ok("/report/$id");
+        $mech->content_contains("/photo/$id.0", 'now public');
+    };
+
+    subtest 'fixed needs an after photo, rejected needs a reason' => sub {
+        $mech->log_in_ok($staff->email);
+        $mech->get_ok("/report/$id");
+        $mech->submit_form_ok({ form_id => 'form_update_form', with_fields => { state => 'fixed - council', update => 'Done' } });
+        $mech->content_contains('“after” photo');
+        $report->discard_changes;
+        is $report->state, 'confirmed', 'not marked fixed';
+
+        $mech->get_ok("/report/$id");
+        $mech->submit_form_ok({ form_id => 'form_update_form', with_fields => { state => 'not responsible', update => '' } });
+        $mech->content_contains('why the report is being rejected');
+        $report->discard_changes;
+        is $report->state, 'confirmed', 'not rejected';
+
+        $mech->get_ok("/report/$id");
+        $mech->submit_form_ok({ form_id => 'form_update_form', with_fields => { state => 'investigating', update => 'Looking' } });
+        $report->discard_changes;
+        is $report->state, 'investigating', 'other changes are fine';
+    };
+
+    subtest 'I see it too' => sub {
+        $mech->log_out_ok;
+        $mech->get_ok("/report/$id");
+        $mech->content_contains("/seeit/$id");
+        $mech->post("/seeit/$id");
+        like $mech->uri->path, qr{^/auth}, 'asked to sign in';
+
+        my $other_resident = $mech->create_user_ok('neighbour@example.org', name => 'Neighbour');
+        $mech->log_in_ok($other_resident->email);
+        foreach (1, 2) {
+            $mech->get_ok("/report/$id");
+            $mech->submit_form_ok({ form_id => 'irbid-seen-form' }) if $_ == 1;
+        }
+        $mech->post("/seeit/$id", { token => 'wrong' });
+        $report->discard_changes;
+        is $report->interest_count, 1, 'counted once';
+        is_deeply $cobrand->seen_by($report), [ $other_resident->id ];
+        ok $other_resident->alerts->search({ alert_type => 'new_updates', parameter => $id })->count, 'subscribed';
+
+        $mech->log_in_ok($resident->email);
+        $mech->get_ok("/report/$id");
+        $mech->content_lacks('irbid-seen-form', 'reporter is not asked');
+    };
+
+    subtest 'time limit must be whole hours' => sub {
+        my $contact = FixMyStreet::DB->resultset('Contact')->find({ body_id => $body->id, category => 'Potholes and road damage' });
+        foreach ([ '48', 0 ], [ '', 0 ], [ 'abc', 1 ], [ '1.5', 1 ], [ '-3', 1 ]) {
+            my ($value, $bad) = @$_;
+            $contact->set_extra_metadata(irbid_sla_hours => $value);
+            my $errors = {};
+            $cobrand->contact_extra_fields_validation($contact, $errors);
+            is !!$errors->{irbid_sla_hours}, !!$bad, "'$value'";
+        }
+    };
+
+    subtest 'reports made by phone or in person' => sub {
+        my $c = Test::MockObject->new;
+        my %param;
+        $c->mock(get_param => sub { $param{$_[1]} });
+        local $cobrand->{c} = $c;
+        my $r = FixMyStreet::DB->resultset('Problem')->new({});
+        $cobrand->report_new_munge_before_insert($r);
+        ok !$r->service, 'not changed for normal reports';
+        $r->set_extra_metadata(contributed_as => 'another_user');
+        $cobrand->report_new_munge_before_insert($r);
+        is $r->service, 'phone', 'phone by default';
+        $param{irbid_channel} = 'in_person';
+        $cobrand->report_new_munge_before_insert($r);
+        is $r->service, 'in person';
+    };
+
+    subtest 'workflow job' => sub {
+        my $waste = $mech->create_contact_ok(body_id => $body->id, category => 'Waste piles', email => 'waste@example.org');
+        $waste->set_extra_metadata(irbid_sla_hours => 48);
+        $waste->update;
+        my %role = map {
+            $_ => FixMyStreet::DB->resultset('Role')->create({ body => $body, name => $_, permissions => [] })
+        } qw(Coordinator Supervisor);
+        $staff->add_to_roles($role{Coordinator});
+        my $supervisor = $mech->create_user_ok('supervisor@example.org', name => 'Supervisor', from_body => $body);
+        $supervisor->add_to_roles($role{Supervisor});
+        my $updates = $mech->create_user_ok('updates@example.org', name => 'GIM', from_body => $body);
+        $body->update({ comment_user_id => $updates->id });
+
+        my $now = DateTime->now(time_zone => FixMyStreet->local_time_zone);
+        my %p;
+        foreach ([ young => 10 ], [ late => 50 ], [ very_late => 80 ]) {
+            my ($name, $hours) = @$_;
+            ($p{$name}) = $mech->create_problems_for_body(1, $body->id, $name, {
+                cobrand => 'irbid', category => 'Waste piles', user => $resident,
+                dt => $now->clone->subtract(hours => $hours), lang => 'ar',
+            });
+        }
+        $mech->clear_emails_ok;
+        FixMyStreet::Script::Irbid->new(commit => 1)->run;
+        my @emails = $mech->get_email;
+        is @emails, 2, 'one email to coordinators, one to supervisors';
+        my ($to_coord) = grep { $_->header('To') =~ /coordinator\@/ } @emails;
+        my ($to_super) = grep { $_->header('To') =~ /supervisor\@/ } @emails;
+        my $text = $mech->get_text_body_from_email($to_coord);
+        like $text, qr{/report/@{[ $p{late}->id ]}\b}, 'late report to coordinator';
+        like $text, qr{/report/@{[ $p{very_late}->id ]}\b}, 'very late report to coordinator';
+        unlike $text, qr{/report/@{[ $p{young}->id ]}\b}, 'young report not included';
+        $text = $mech->get_text_body_from_email($to_super);
+        like $text, qr{/report/@{[ $p{very_late}->id ]}\b}, 'very late report escalated';
+        unlike $text, qr{/report/@{[ $p{late}->id ]}\b}, 'late report not escalated yet';
+
+        $mech->clear_emails_ok;
+        FixMyStreet::Script::Irbid->new(commit => 1)->run;
+        $mech->email_count_is(0, 'nothing sent twice');
+
+        # Staff mark a report fixed: the reporter is asked straight away.
+        my $fixed = $p{young};
+        $mech->create_comment_for_problem($fixed, $staff, 'Coordinator', 'Fixed', 'f', 'confirmed', 'fixed - council');
+        $fixed->update({ state => 'fixed - council', lastupdate => \'current_timestamp' });
+        FixMyStreet::Script::Irbid->new(commit => 1)->run;
+        my $email = $mech->get_email;
+        like $email->header('To'), qr/\Q@{[ $resident->email ]}\E/, 'questionnaire to the reporter';
+        like $mech->get_text_body_from_email($email), qr{/Q/}, 'with the questionnaire link';
+        $mech->clear_emails_ok;
+        FixMyStreet::Script::Irbid->new(commit => 1)->run;
+        $mech->email_count_is(0, 'asked only once');
+
+        # Two weeks later it is closed.
+        FixMyStreet::Script::Irbid->new(commit => 1, now => $now->clone->add(days => 13))->run;
+        $fixed->discard_changes;
+        is $fixed->state, 'fixed - council', 'not closed after 13 days';
+        FixMyStreet::Script::Irbid->new(commit => 1, now => $now->clone->add(days => 15))->run;
+        $fixed->discard_changes;
+        is $fixed->state, 'closed', 'closed after 15 days';
+        my $closing = $fixed->comments->search({}, { order_by => { -desc => 'id' } })->first;
+        is $closing->user_id, $updates->id, 'by the municipality';
+        is $closing->problem_state, 'closed';
     };
 };
 

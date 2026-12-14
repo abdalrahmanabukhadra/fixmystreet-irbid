@@ -1,0 +1,26 @@
+[%
+
+email_columns = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% only_column_style %]">
+  <h1 style="[% h1_style %]">[% IF escalation %]Escalation: reports well past their time limit[% ELSE %]Reports past their time limit[% END %]</h1>
+  <p style="[% p_style %]">[% IF escalation %]These reports are still open long after their category's time limit, so they are being sent to supervisors.[% ELSE %]These reports are still open after their category's time limit.[% END %]</p>
+  [% FOR item IN items %]
+  <h2 style="[% h2_style %]">Report [% item.report.id %]: [% item.report.title | html %]</h2>
+  <p style="[% p_style %]">
+    Category: [% item.report.category_display | html %]<br>
+    State: [% item.state | html %]<br>
+    Time limit (hours): [% item.hours %] | Late by (hours): [% item.late %]<br>
+    <a href="[% base %][% item.report.url %]">View report</a>
+  </p>
+  [% END %]
+  <p style="[% p_style %]">This email is only sent once for each report.</p>
+</th>
+
+[% INCLUDE '_email_bottom.html' %]

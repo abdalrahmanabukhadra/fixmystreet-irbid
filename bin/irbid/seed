@@ -36,6 +36,7 @@ my ($opt, $usage) = describe_options(
     [ 'commit', 'Actually write to the database' ],
     [ 'no-reports', 'Do not create sample reports' ],
     [ 'password=s', 'Password for the demo staff users', { default => 'irbid-demo-2026' } ],
+    [ 'updates-email=s', 'Address of the account the municipality\'s automatic updates are posted as (it cannot log in)', { default => 'updates@gim.irbid.example' } ],
     [ 'help', 'Print usage and exit', { shortcircuit => 1 } ],
 );
 print($usage->text), exit if $opt->help;
@@ -199,6 +200,15 @@ foreach my $u (@USERS) {
     say "Staff: $u->{email} ($u->{role})";
 }
 say '  Demo staff password: ', $opt->password, ' (change it after the first login)';
+
+# Automatic updates (e.g. closing reports left fixed, bin/irbid/workflow)
+# are posted as this account, shown with the municipality's name.
+my $updates_user = $schema->resultset('User')->find_or_new({ email => $opt->updates_email });
+$updates_user->name($BODIES{gim}{ar});
+$updates_user->from_body($body{gim}->id);
+$updates_user->in_storage ? $updates_user->update : $updates_user->insert;
+$body{gim}->update({ comment_user_id => $updates_user->id });
+say 'Automatic updates posted as: ', $opt->updates_email;
 
 # ---------------------------------------------------------------- sample reports
 

@@ -15,7 +15,7 @@
   [% IF c.user_exists AND c.cobrand.has_seen(problem, c.user.obj) %]
     <p class="irbid-seen__done">[% IF c.user.id == problem.user_id %][% loc('You reported this problem.') %][% ELSE %][% loc('You have said you see this problem too. We’ll email you when it’s updated.') %][% END %]</p>
   [% ELSE %]
-    <form method="post" action="/seeit/[% problem.id %]">
+    <form method="post" action="/seeit/[% problem.id %]" id="irbid-seen-form">
       <input type="hidden" name="token" value="[% csrf_token %]">
       <button type="submit" class="btn btn--block irbid-seen__button">[% loc('I see it too') %]</button>
     </form>

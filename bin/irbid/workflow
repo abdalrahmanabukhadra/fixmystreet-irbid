@@ -1,0 +1,39 @@
+#!/usr/bin/env perl
+#
+# The Irbid pilot's hourly workflow job: overdue and escalation emails to
+# municipality staff, the "has it been fixed?" questionnaire as soon as a
+# report is marked fixed, and closing reports left fixed. See
+# perllib/FixMyStreet/Script/Irbid.pm.
+#
+#   bin/irbid/workflow --verbose     # dry run: say what would happen
+#   bin/irbid/workflow --commit      # do it (run hourly from cron)
+
+use strict;
+use warnings;
+
+BEGIN {
+    use File::Basename qw(dirname);
+    use File::Spec;
+    my $d = dirname(File::Spec->rel2abs($0));
+    require "$d/../../setenv.pl";
+}
+
+use Getopt::Long::Descriptive;
+use FixMyStreet::Script::Irbid;
+
+binmode STDOUT, ':utf8';
+
+my ($opt, $usage) = describe_options(
+    '%c %o',
+    [ 'commit', 'Send emails and save changes (otherwise a dry run)' ],
+    [ 'verbose|v', 'Say what is done' ],
+    [ 'nomail', 'Print emails instead of sending them' ],
+    [ 'help|h', 'Print usage and exit', { shortcircuit => 1 } ],
+);
+print($usage->text), exit if $opt->help;
+
+FixMyStreet::Script::Irbid->new(
+    commit => $opt->commit,
+    verbose => $opt->verbose,
+    nomail => $opt->nomail,
+)->run;
