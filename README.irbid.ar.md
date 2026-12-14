@@ -60,7 +60,7 @@ git clone https://github.com/abdalrahmanabukhadra/fixmystreet-irbid.git
 cd fixmystreet-irbid
 git checkout irbid
 git config submodule.commonlib.url https://github.com/mysociety/commonlib.git
-git submodule update --init commonlib
+git -c core.autocrlf=false submodule update --init commonlib
 cp docker/irbid/preview.env docker/irbid/.env
 docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml up -d --build
 ```

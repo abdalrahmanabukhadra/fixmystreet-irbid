@@ -61,8 +61,16 @@ function Start-IrbidPreview {
     }
     if ($LASTEXITCODE -ne 0) { Stop-With 'Could not get the irbid version of the code.' }
     git config submodule.commonlib.url https://github.com/mysociety/commonlib.git
-    git submodule update --init commonlib
+    git -c core.autocrlf=false submodule update --init commonlib
     if ($LASTEXITCODE -ne 0) { Stop-With 'Could not download the commonlib part of the code.' }
+    # Git for Windows gives files Windows line endings by default, and then
+    # commonlib's scripts cannot run inside the (Linux) container. This repo
+    # turns that off in .gitattributes, but commonlib does not: turn it off
+    # there and write its files out again (also repairs an earlier download).
+    git -C commonlib config core.autocrlf false
+    git -C commonlib rm -r -q --cached .
+    git -C commonlib reset -q --hard
+    if ($LASTEXITCODE -ne 0) { Stop-With 'Could not fix the line endings in commonlib.' }
 
     if (-not (Test-Path 'docker/irbid/.env')) {
         Copy-Item 'docker/irbid/preview.env' 'docker/irbid/.env'
