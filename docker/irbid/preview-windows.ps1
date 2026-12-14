@@ -33,8 +33,10 @@ function Start-IrbidPreview {
     docker info *> $null
     if ($LASTEXITCODE -ne 0) {
         Say 'Starting Docker Desktop (this can take a minute or two)...'
-        $exe = Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe'
-        if (Test-Path $exe) { Start-Process $exe }
+        if ($env:ProgramFiles) {
+            $exe = Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe'
+            if (Test-Path $exe) { Start-Process $exe }
+        }
         for ($i = 0; $i -lt 60; $i++) {
             Start-Sleep -Seconds 5
             docker info *> $null
