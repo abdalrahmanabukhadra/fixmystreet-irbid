@@ -49,9 +49,24 @@
 
 ## تجربة الموقع على جهازك
 
-تحتاج إلى [Docker Desktop](https://www.docker.com/products/docker-desktop/) (ويندوز أو
-ماك) أو Docker على لينكس، وإلى git. يجب ألا يستخدم أي برنامج آخر المنفذين 80 و443.
-نفّذ الأوامر الآتية في الطرفية (PowerShell على ويندوز):
+**على ويندوز، الطريقة السهلة:** ثبّت
+[Docker Desktop](https://www.docker.com/products/docker-desktop/) و
+[Git](https://git-scm.com/download/win)، ثم افتح PowerShell (ليس بصلاحية المسؤول)
+والصق هذا السطر:
+
+<div dir="ltr">
+
+```powershell
+irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/preview-windows.ps1 | iex
+```
+
+</div>
+
+يُنزّل السطر الشيفرة ويبني الموقع ويشغّله، ويضيف الموظفين التجريبيين والبلاغات
+النموذجية، ثم يفتح الموقع وصندوق البريد في المتصفح.
+
+**يدويًا (أي نظام):** تحتاج إلى Docker وgit، ويجب ألا يستخدم أي برنامج آخر المنفذين
+80 و443. نفّذ الأوامر الآتية في الطرفية:
 
 <div dir="ltr">
 
@@ -84,6 +99,23 @@ docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml r
 * صفحات الموظفين: ادخل بـ `supervisor@irbid.example` أو `coordinator@irbid.example`
   وكلمة المرور `irbid-demo-2026`، ثم افتح https://irbid.localhost/admin
 * كل رسائل البريد التي يرسلها الموقع تظهر على **http://localhost:8025**.
+
+### الاستخدام اليومي على جهازك
+
+* **التشغيل:** افتح Docker Desktop، ويعمل الموقع تلقائيًا بعد دقيقة.
+* **الإيقاف:** أغلق Docker Desktop (أيقونته قرب الساعة ← Quit). تبقى البلاغات
+  والحسابات والصور محفوظة.
+* **الحصول على آخر نسخة:** الصق السطر نفسه مرة أخرى. تبقى بياناتك، ولا تُضاف
+  البلاغات النموذجية مرتين.
+* **النسخ الاحتياطي:** تُحفظ نسخة من قاعدة البيانات والصور كل ليلة الساعة ٢:١٥ في
+  المجلد `docker/irbid/backups` داخل مجلد الشيفرة، إذا كان الجهاز وDocker Desktop
+  يعملان في ذلك الوقت.
+* **الهواتف:** العنوان `irbid.localhost` يعمل على هذا الجهاز فقط، ولا تفتحه الهواتف
+  حتى لو كانت على شبكة Wi-Fi نفسها. لرؤية شكل الموقع على الهاتف اضغط F12 في
+  المتصفح وشغّل عرض الهاتف (أيقونة الهاتف والجهاز اللوحي). يحتاج المواطنون إلى أن
+  يكون الموقع على خادم (docs/irbid/DEPLOY.md).
+* هذه نسخة تجريبية: رسائل الموقع تذهب إلى صندوق البريد على http://localhost:8025
+  لا إلى أشخاص حقيقيين.
 
 ## الوثائق
 

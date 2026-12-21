@@ -214,6 +214,41 @@ $updates_user->in_storage ? $updates_user->update : $updates_user->insert;
 $body{gim}->update({ comment_user_id => $updates_user->id });
 say 'Automatic updates posted as: ', $opt->updates_email;
 
+# ---------------------------------------------------------------- response templates
+
+# Ready-made public replies for the municipality's staff (Admin > Templates).
+# Those with a state are suggested when staff choose that state. Created only
+# if missing, so changes made in the admin are kept.
+my @TEMPLATES = (
+    [ 'قيد المراجعة', 'investigating',
+      'شكرًا لبلاغك. وصل البلاغ إلى بلدية إربد الكبرى ويراجعه الفريق المختص الآن، وسنبلغك بأي تقدم.' ],
+    [ 'تم تكليف فريق العمل', 'in progress',
+      'تم تكليف الفريق المختص بمعالجة المشكلة، وسنبلغك عند الانتهاء منها.' ],
+    [ 'تم الإصلاح', 'fixed - council',
+      'تم إصلاح المشكلة، والصورة المرفقة تُظهر الموقع بعد الإصلاح. شكرًا لمساهمتك في تحسين حيّك.' ],
+    [ 'تحويل إلى جهة أخرى', undef,
+      'هذه المشكلة من اختصاص جهة أخرى، وقد حوّلنا البلاغ إليها وسنتابع معها ونبلغك بأي تقدم.' ],
+    [ 'مرفوض: بلاغ مكرر', 'duplicate',
+      'سبق الإبلاغ عن هذه المشكلة نفسها، وسنتابع العمل عليها في البلاغ الأصلي. يمكنك متابعته على الموقع والضغط على «أرى المشكلة أيضًا».' ],
+    [ 'مرفوض: معلومات غير كافية', 'insufficient information',
+      'لم نتمكن من تحديد مكان المشكلة أو طبيعتها من المعلومات المرسلة. نرجو إرسال بلاغ جديد مع تحديد الموقع بدقة على الخريطة وإرفاق صورة إن أمكن.' ],
+    [ 'مرفوض: ليس من اختصاص الجهة', 'not responsible',
+      'هذه المشكلة ليست من اختصاص بلدية إربد الكبرى ولا الجهات المرتبطة بالموقع. ننصح بالتواصل مع الجهة المختصة مباشرة.' ],
+    [ 'مرفوض: لا يمكن معالجته', 'unable to fix',
+      'درس الفريق المختص المشكلة ولا يمكن معالجتها حاليًا للسبب الآتي: ' ],
+);
+my $new_templates = 0;
+foreach (@TEMPLATES) {
+    my ($title, $state, $text) = @$_;
+    my $t = $schema->resultset('ResponseTemplate')->find_or_new({ body_id => $body{gim}->id, title => $title });
+    next if $t->in_storage;
+    $t->text($text);
+    $t->state($state);
+    $t->insert;
+    $new_templates++;
+}
+say "Response templates: $new_templates added (", scalar @TEMPLATES, ' in all)';
+
 # ---------------------------------------------------------------- sample reports
 
 if ($opt->no_reports || $opt->production) {

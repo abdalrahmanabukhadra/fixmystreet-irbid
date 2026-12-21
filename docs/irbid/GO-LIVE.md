@@ -15,12 +15,18 @@ says who usually does it and how to check it. The deployment steps are in
   `perllib/FixMyStreet/Cobrand/Irbid.pm`.
   *Check:* a pin just inside the boundary is accepted and one just outside
   gets "That location is outside the pilot area".
-- [ ] **The site's name.** Replace `[APP_NAME]` in
-  `templates/web/irbid/site-name.html` (it appears in the header, page
-  titles and emails). If the Arabic and English names differ, the file can
-  test `lang_code == 'ar'`.
-- [ ] **How long data is kept.** Replace `[RETENTION_PERIOD]` in
-  `templates/web/irbid/about/privacy-ar.html` and `privacy-en-gb.html`.
+- [ ] **The site's name.** The working name is «بلّغ إربد» / "Balligh
+  Irbid". To confirm or change it, edit `templates/web/irbid/site-name.html`
+  (header and page titles), `templates/email/irbid/site-name.txt` and
+  `templates/email/irbid/ar/site-name.txt` (emails), and `CONTACT_NAME` in
+  `docker/irbid/general.yml.template` (the sender name on emails).
+- [ ] **How long data is kept.** The working rule is two years: names and
+  contact details are removed from closed or fixed reports two years after
+  their last activity, and accounts unused for two years are anonymised
+  after a warning email a month before (`bin/irbid/retention`, run nightly).
+  To change it, edit the privacy pages
+  (`templates/web/irbid/about/privacy-ar.html`, `privacy-en-gb.html`) and
+  the `--months` given to `bin/irbid/retention` in `docker/irbid/crontab`.
 - [ ] **Legal review.** The municipality's legal adviser reads the privacy
   page, the FAQ and the terms on the report form, in both languages,
   against Jordan's Personal Data Protection Law (No. 24 of 2023).
@@ -28,8 +34,10 @@ says who usually does it and how to check it. The deployment steps are in
   names of the three categories and their time limits in hours (Admin →
   Bodies → Greater Irbid Municipality → each category). The seed sets 168
   hours (7 days) for potholes, 72 for drains and 48 for waste.
-- [ ] **Response templates.** Review the ready-made replies staff use
-  (Admin → Templates) and add any the departments need.
+- [ ] **Response templates.** The seed adds eight Arabic ready-made replies
+  (under review, team assigned, fixed, passed to another body, and four
+  reasons for rejecting). Review their wording (Admin → Templates) and add
+  any the departments need.
 
 After changing files, commit, push and rebuild (DEPLOY.md, "Updating").
 

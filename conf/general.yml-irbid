@@ -43,7 +43,7 @@ CONTENT_SECURITY_POLICY: ''
 # Email domain used for emails, and contact name/email for admin use.
 EMAIL_DOMAIN: 'irbid.example'
 CONTACT_EMAIL: 'team@irbid.example'
-CONTACT_NAME: '[APP_NAME]'
+CONTACT_NAME: 'بلّغ إربد'
 # Address used for emails you don't expect a reply to (e.g. confirmation
 # emails); can be same as CONTACT_EMAIL above, of course, if you don't have a
 # special address.

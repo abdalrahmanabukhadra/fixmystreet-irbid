@@ -12,7 +12,7 @@ each a small hook or fix to propose upstream.
 | `bin/irbid/seed` | Creates bodies, categories, states, demo staff and sample reports |
 | `templates/web/irbid/header.html` | Sets `dir="rtl"` for Arabic, `dir="ltr"` for English |
 | `templates/web/irbid/header/css.html` | Loads the RTL stylesheet for Arabic |
-| `templates/web/irbid/site-name.html`, `templates/email/irbid/site-name.txt` | Site name (`[APP_NAME]` placeholder) |
+| `templates/web/irbid/site-name.html`, `templates/email/irbid/site-name.txt`, `ar/site-name.txt` | Site name: «بلّغ إربد» in Arabic, "Balligh Irbid" in English (working name) |
 | `templates/web/irbid/front/footer-marketing.html` | Language switcher, mySociety credit and AGPL source link |
 | `web/cobrands/irbid/*.scss` | Styles; `base-rtl.scss` / `layout-rtl.scss` build the mirrored version |
 | `web/cobrands/irbid/fonts/` | IBM Plex Sans Arabic (SIL Open Font License), served locally |
@@ -21,7 +21,7 @@ each a small hook or fix to propose upstream.
 | `templates/web/irbid/admin/_index_intro.html` | Admin welcome text for municipality staff |
 | `locale/irbid/ar_*.py` | Arabic translations (source tables, one Python dict each) |
 | `bin/irbid/make-po` | Changes core's Arabic term تقرير to بلاغ (report) in strings the tables don't override, then builds `locale/ar.UTF-8/LC_MESSAGES/Irbid.po` from those tables, merges it over the core Arabic file into `autoIrbid.po`/`.mo` (the cobrand's gettext domain) |
-| `templates/web/irbid/about/faq-{ar,en-gb}.html`, `privacy-{ar,en-gb}.html` | Help and privacy pages (privacy is a draft for legal review; `[RETENTION_PERIOD]` to fill in) |
+| `templates/web/irbid/about/faq-{ar,en-gb}.html`, `privacy-{ar,en-gb}.html` | Help and privacy pages (privacy is a draft for legal review; data kept two years) |
 | `templates/email/irbid/ar/` | Arabic versions of every email residents receive (text and HTML) |
 | `templates/email/irbid/_email_rtl.html`, `ar/_email_setting_overrides.html` | Right-to-left layout for Arabic HTML emails, through core's settings hook |
 | `templates/email/irbid/_email_color_overrides.html` | Brand colours in emails |
@@ -51,6 +51,13 @@ each a small hook or fix to propose upstream.
 | `docker/irbid/preview.env`, `compose.preview.yml` | Preview on your own computer: local-only settings and Mailpit to catch emails (README.irbid.md) |
 | `bin/irbid/seed --production` | Bodies, categories and states only, without demo staff or sample reports |
 | `docs/irbid/DEPLOY.md`, `GO-LIVE.md`, `staff-guide-ar.md` | Server guide, go-live checklist, Arabic guide for staff |
+| `docker/irbid/preview-windows.ps1` | One-line start on Windows: downloads, builds and starts the preview, adds demo data, opens the browser |
+| **Finishing touches** | |
+| `bin/irbid/retention` | Nightly: anonymises closed/fixed reports and unused accounts after two years (core's `FixMyStreet::Script::Inactive`, run with the Irbid cobrand so the warning email is in Arabic under the site's name) |
+| `templates/web/irbid/footer_extra_js.html`, `web/cobrands/irbid/js.js` | Gives staff multi-choice drop-downs an Arabic placeholder instead of the plugin's built-in "-- Select --" |
+| `templates/web/irbid/admin/templates/view.html` | Response templates list shows the state's name instead of its code |
+| `locale/irbid/en_irbid.py` | The few English wordings Irbid changes ("Report number" instead of "FixMyStreet ref"); `make-po` builds it into `locale/en_GB.UTF-8/LC_MESSAGES/autoIrbid.mo` |
+| `bin/irbid/seed` (response templates) | Eight Arabic ready-made replies for staff, linked to states |
 | `README.irbid.md`, `README.irbid.ar.md` | Overview in English and Arabic (`README.md` has a one-line pointer to them) |
 
 ## Core templates overridden
@@ -64,6 +71,7 @@ pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
 - `templates/web/base/front/footer-marketing.html`
 - `templates/web/base/about/faq-en-gb.html`, `about/privacy.html` (new per-language pages)
 - `templates/web/base/report/_support.html` (core's staff-only "supporters" count, off by default; Irbid's lets signed-in residents add themselves, using the same `interest_count`)
+- `templates/web/base/admin/templates/view.html` (state name instead of code)
 - `templates/web/base/report/new/extra_name.html` (UK title field in core; Irbid's has the phone/in-person choice instead)
 - Email: `submit`, `signature.txt`, `alert-problem-area`, `alert-problem-council`, `questionnaire`, and the
   Arabic copies in `templates/email/irbid/ar/` of the resident emails
@@ -75,6 +83,9 @@ pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
 | `web/cobrands/sass/_base.scss`, `.skiplink` | Hidden with a literal `left: -9999em`, which in a right-to-left page adds ~160,000px of horizontal scroll. Should use `#{$left}` like the rest of the file. | `web/cobrands/irbid/_irbid.scss` |
 | `web/cobrands/sass/_base.scss`, `.dev-site-notice` | The "staging site" ribbon uses a literal `left: -5em`, so in a right-to-left page it sticks out past the edge and the page scrolls sideways on phones. | `web/cobrands/irbid/_irbid.scss` |
 | `web/cobrands/sass/_base.scss`, `.problem-back` | `width: calc(100% + 2em)` plus padding without `box-sizing: border-box` overflows narrow screens by 32px. | `web/cobrands/irbid/_irbid.scss` |
+| `locale/ar.UTF-8/LC_MESSAGES/FixMyStreet.po` | "--Choose a template--" is translated as the garbled `-اختر قالب---`. | `locale/irbid/ar_admin.py` |
+| `web/cobrands/fixmystreet/fixmystreet.js`, `make_multi` | Drop-downs without a `data-none` attribute (dashboard, user roles) fall back to the plugin's English "-- Select --". | `web/cobrands/irbid/js.js` |
+| `bin/send-cron`/`CronFns` | Cron emails are rendered in the site's default language only and the cobrand is guessed from `BASE_URL`, so the inactive-account warning came out in English with the FixMyStreet name. | `bin/irbid/retention`; `path_to_email_templates` in `Irbid.pm` |
 | `templates/web/base/header.html` | The commented RTL example (a second `SET html_att = html_att _ ...`) makes the template engine escape the quotes of the `lang` attribute. | `templates/web/irbid/header.html` |
 
 ## Core changes (kept minimal; to propose upstream)

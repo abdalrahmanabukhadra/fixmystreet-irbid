@@ -162,6 +162,9 @@ msgstr "-- يرجى الاختيار --"
 msgid "-- Select --"
 msgstr "-- اختر --"
 
+msgid "--Choose a template--"
+msgstr "-- اختر ردًا جاهزًا --"
+
 #, c-format
 msgid "<big>%s</big> completed in past month"
 msgid_plural "<big>%s</big> completed in past month"

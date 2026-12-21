@@ -199,4 +199,6 @@ T = {
     'user not in abuse list': 'المستخدم ليس في قائمة الحظر',
     'user removed from abuse list': 'أُزيل المستخدم من قائمة الحظر',
     '%d address': ['%d عنوان', '%d عنوان', '%d عنوانان', '%d عناوين', '%d عنوانًا', '%d عنوان'],
+    # Upstream's Arabic for this one is garbled ('-اختر قالب---').
+    '--Choose a template--': '-- اختر ردًا جاهزًا --',
 }

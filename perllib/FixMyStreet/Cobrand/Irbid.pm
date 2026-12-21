@@ -79,6 +79,15 @@ sub body {
     )->first;
 }
 
+# Some core jobs (e.g. the inactive-account warning) send email without
+# saying which language: use the language currently set, so the Arabic
+# templates in templates/email/irbid/ar/ are found.
+sub path_to_email_templates {
+    my ($self, $lang_code) = @_;
+    $lang_code ||= FixMyStreet::DB->schema->lang;
+    return $self->SUPER::path_to_email_templates($lang_code);
+}
+
 =head2 permission_body_override
 
 Municipality staff keep their permissions on a report after passing it to
@@ -93,6 +102,9 @@ sub permission_body_override {
     my %pilot = map { $_ => 1 } FixMyStreet::DB->resultset('Body')
         ->search({ cobrand => 'irbid' })->get_column('id')->all;
     return unless grep { $pilot{$_} } @$body_ids;
+    # Unchanged if it already includes the municipality: core's admin pages
+    # treat more than one body here as "several bodies".
+    return if grep { $_ == $gim->id } @$body_ids;
     return [ @$body_ids, $gim->id ];
 }
 

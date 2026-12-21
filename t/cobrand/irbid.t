@@ -179,7 +179,31 @@ FixMyStreet::override_config {
         $mech->log_in_ok($staff->email);
         $mech->get_ok('/report/' . $p->id);
         $mech->content_contains('report_inspect_form', 'the staff form is shown');
+        my $perm = $staff->user_body_permissions->create({ body => $body, permission_type => 'template_edit' });
+        $mech->get_ok('/admin/templates', 'the admin templates page still works');
+        is $mech->uri->path, '/admin/templates/' . $body->id, '... and goes to the municipality';
+        $perm->delete;
         $mech->log_out_ok;
+        $p->delete;
+    };
+
+    subtest 'data retention: two years' => sub {
+        use_ok 'FixMyStreet::Script::Inactive';
+        my $old = DateTime->now->subtract(months => 25);
+        my ($p) = $mech->create_problems_for_body(1, $body->id, 'Old', {
+            category => 'Potholes and road damage', cobrand => 'irbid', state => 'fixed - council',
+            name => 'Sara', lastupdate => $old, dt => $old });
+        my $u = $mech->create_user_ok('old-resident@example.org', name => 'Old');
+        $u->update({ last_active => DateTime->now->subtract(months => 23, days => 5) });
+        $mech->clear_emails_ok;
+        FixMyStreet::Script::Inactive->new(anonymize => '24m', cobrand => 'irbid')->reports;
+        $p->discard_changes;
+        is $p->name, '', 'name removed from a report fixed over two years ago';
+        ok $p->anonymous, 'shown without a name';
+        FixMyStreet::Script::Inactive->new(anonymize => 24, email => 23, base_cobrand => do {
+            my $cb = FixMyStreet::Cobrand::Irbid->new; $cb->set_lang_and_domain('ar', 1); $cb })->users;
+        my $email = $mech->get_email;
+        like $email->header('Subject'), qr/\x{0628}\x{0644}\x{0651}\x{063A}/, 'warning email names the site in Arabic';
         $p->delete;
     };
 

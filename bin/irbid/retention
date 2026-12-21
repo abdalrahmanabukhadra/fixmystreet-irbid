@@ -1,0 +1,46 @@
+#!/usr/bin/env perl
+#
+# Data retention for the Irbid pilot, as the privacy page says: remove names
+# and contact details from reports closed or fixed for two years, and
+# anonymise accounts unused for two years after a warning email a month
+# before. Uses core's FixMyStreet::Script::Inactive, with the warning email
+# sent as this site (core would pick the cobrand from BASE_URL).
+#
+#   bin/irbid/retention --verbose     # dry run: say what would happen
+#   bin/irbid/retention --commit      # do it (run daily from cron)
+
+use strict;
+use warnings;
+
+BEGIN {
+    use File::Basename qw(dirname);
+    use File::Spec;
+    my $d = dirname(File::Spec->rel2abs($0));
+    require "$d/../../setenv.pl";
+}
+
+use Getopt::Long::Descriptive;
+use FixMyStreet::Cobrand;
+use FixMyStreet::Script::Inactive;
+
+my ($opt, $usage) = describe_options(
+    '%c %o',
+    [ 'commit', 'Anonymise and send emails (otherwise a dry run)' ],
+    [ 'verbose|v', 'Say what is done' ],
+    [ 'months=i', 'Keep personal data this many months (default 24)', { default => 24 } ],
+    [ 'help|h', 'Show this help', { shortcircuit => 1 } ],
+);
+print($usage->text), exit if $opt->help;
+
+my $months = $opt->months;
+my $cobrand = FixMyStreet::Cobrand->get_class_for_moniker('irbid')->new;
+$cobrand->set_lang_and_domain('ar', 1);
+FixMyStreet::DB->schema->cobrand($cobrand);
+
+my %common = (
+    verbose => $opt->verbose || !$opt->commit,
+    'dry-run' => !$opt->commit,
+    base_cobrand => $cobrand,
+);
+FixMyStreet::Script::Inactive->new(%common, anonymize => "${months}m", cobrand => 'irbid')->reports;
+FixMyStreet::Script::Inactive->new(%common, anonymize => $months, email => $months - 1)->users;

@@ -18,3 +18,5 @@ PATH=/usr/local/bin:/usr/bin:/bin
 17 * * * * "$FMS/commonlib/bin/run-with-lockfile.sh" -n "$LOCK_DIR/irbid-workflow.lock" "$FMS/bin/irbid/workflow" --commit || echo "stalled?"
 # Remove expired login sessions
 0 0 * * * "$FMS/bin/expire-sessions"
+# Data retention: see the privacy page (two years)
+10 4 * * * "$FMS/bin/irbid/retention" --commit

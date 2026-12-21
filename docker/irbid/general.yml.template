@@ -25,7 +25,7 @@ CONTENT_SECURITY_POLICY: ''
 
 EMAIL_DOMAIN: ${EMAIL_DOMAIN}
 CONTACT_EMAIL: ${CONTACT_EMAIL}
-CONTACT_NAME: '[APP_NAME]'
+CONTACT_NAME: 'بلّغ إربد'
 DO_NOT_REPLY_EMAIL: ${DO_NOT_REPLY_EMAIL}
 
 # 1 while testing: shows a "test site" banner, and sends each report's

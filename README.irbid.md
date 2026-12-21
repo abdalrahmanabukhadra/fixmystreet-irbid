@@ -74,9 +74,20 @@ in [docs/irbid/FILES.md](docs/irbid/FILES.md).
 
 ## See it on your own computer
 
-You need [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-(Windows or Mac) or Docker on Linux, and git. Nothing else on the computer
-should be using ports 80 and 443. In a terminal (PowerShell on Windows):
+**On Windows, the easy way:** install
+[Docker Desktop](https://www.docker.com/products/docker-desktop/) and
+[Git](https://git-scm.com/download/win), open PowerShell (not as
+Administrator) and paste this one line:
+
+```powershell
+irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/preview-windows.ps1 | iex
+```
+
+It downloads the code, builds and starts the site, adds the demo staff and
+sample reports, and opens the site and the email inbox in your browser.
+
+**By hand (any system):** you need Docker and git. Nothing else on the
+computer should be using ports 80 and 443. In a terminal:
 
 ```bash
 git clone https://github.com/abdalrahmanabukhadra/fixmystreet-irbid.git
@@ -105,6 +116,23 @@ docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml r
 
 Stop it with `docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml down`
 (add `-v` to delete the data too).
+
+### Using it day to day on your own computer
+
+* **Start:** open Docker Desktop. The site starts by itself a minute later.
+* **Stop:** quit Docker Desktop (its icon by the clock → Quit). Reports,
+  accounts and photos are kept.
+* **Get the latest version:** paste the same one line again. Your data is
+  kept; the sample reports are not added twice.
+* **Backups:** a copy of the database and photos is made every night at
+  02:15 into `docker/irbid/backups` in the code folder, if the computer and
+  Docker Desktop are on at that time.
+* **Phones:** `irbid.localhost` only works on the computer itself; phones on
+  the same Wi-Fi cannot open it. To see the phone layout, press F12 in the
+  browser and turn on the phone view (the phone-and-tablet icon). Residents'
+  phones need the site on a server (docs/irbid/DEPLOY.md).
+* This is a preview: the site emails go to the inbox at http://localhost:8025,
+  not to real people.
 
 ## Quick start (development)
 

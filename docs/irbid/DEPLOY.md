@@ -131,6 +131,30 @@ The pilot area is `data/irbid/pilot_area.geojson`. To change it, replace that
 file (a GeoJSON polygon, longitude/latitude), commit it, and rebuild
 (section 9).
 
+### Switching a body to Open311 later
+
+Reports go by email now. When a body has an Open311 (GeoReport v2) service,
+switch it over in the admin pages; no code change or rebuild is needed:
+
+1. **Admin → Bodies → the body**: set **Send Method** to `Open311`, and fill
+   in **Endpoint** (the service's base address, ending in `/`), **Open311
+   Jurisdiction** (if the service uses one) and **Open311 API Key**. Save.
+2. **Each category of that body**: replace the email address in
+   **Destination** with the `service_code` the body's system uses for that
+   category.
+3. To have the body's own status changes come back to the site, fill in
+   **User ID to attribute fetched comments to** (a staff account of that
+   body), and tick **Use Open311 update-sending extension** if the body's
+   system also accepts updates from the site. The scheduler already runs `bin/fetch-comments` and
+   `bin/send-comments` every 15 minutes.
+4. Send one test report and check it on **Admin → Reports**: the report shows
+   the body's own reference once it has been accepted. If sending fails, the
+   error is shown there and the report is tried again later.
+
+To send only some categories by Open311, leave the body on email, tick **Send
+method or endpoints can be devolved to contacts**, and give those categories a
+service code in **Destination** and their own send method.
+
 ## 7. Backups
 
 Every night at 02:15 the `cron` container writes, to `BACKUP_DIR` on the
