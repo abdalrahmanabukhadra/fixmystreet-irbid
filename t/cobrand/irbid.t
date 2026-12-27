@@ -5,6 +5,7 @@ use FixMyStreet::Gaze;
 use mySociety::Locale;
 use Test::MockModule;
 use Test::MockObject;
+use URI;
 use FixMyStreet::Script::Irbid;
 use FixMyStreet::Irbid::Performance;
 
@@ -152,6 +153,21 @@ FixMyStreet::override_config {
             $cobrand->contact_extra_fields_validation($contact, $errors);
             is !!$errors->{irbid_sla_hours}, !!$bad, "'$value'";
         }
+    };
+
+    subtest 'language switch links, including by IP address' => sub {
+        my $c = Test::MockObject->new;
+        my $uri;
+        $c->mock(req => sub { Test::MockObject->new->mock(uri => sub { URI->new($uri) }) });
+        local $cobrand->{c} = $c;
+        $uri = 'https://irbid.example/report/1';
+        is $cobrand->language_switch_url('en'), 'https://en.irbid.example/report/1';
+        $uri = 'https://en.irbid.example/around?x=1';
+        is $cobrand->language_switch_url('ar'), 'https://ar.irbid.example/around?x=1';
+        $uri = 'http://192.168.1.5:8080/';
+        is $cobrand->language_switch_url('en'), 'http://en.192.168.1.5.nip.io:8080/', 'a phone on the Wi-Fi';
+        $uri = 'http://en.192.168.1.5.nip.io:8080/';
+        is $cobrand->language_switch_url('ar'), 'http://ar.192.168.1.5.nip.io:8080/';
     };
 
     subtest 'reports made by phone or in person' => sub {

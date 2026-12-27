@@ -127,10 +127,14 @@ Stop it with `docker compose -f docker/irbid/compose.yml -f docker/irbid/compose
 * **Backups:** a copy of the database and photos is made every night at
   02:15 into `docker/irbid/backups` in the code folder, if the computer and
   Docker Desktop are on at that time.
-* **Phones:** `irbid.localhost` only works on the computer itself; phones on
-  the same Wi-Fi cannot open it. To see the phone layout, press F12 in the
-  browser and turn on the phone view (the phone-and-tablet icon). Residents'
-  phones need the site on a server (docs/irbid/DEPLOY.md).
+* **Phones on the same Wi-Fi:** at the end, the one-line start shows an
+  address like `http://192.168.1.5.nip.io:8080`. Type it into the phone's
+  browser (the phone must be on the same Wi-Fi as the computer, and the
+  computer must stay on). If it does not open, set that Wi-Fi to "Private" in
+  Windows, and allow Docker if Windows asks. On this address the phone's
+  "use my location" is not offered (that needs a real certificate): search
+  for a street or tap the map instead. Phones elsewhere, and residents, need
+  the site on a server (docs/irbid/DEPLOY.md).
 * This is a preview: the site emails go to the inbox at http://localhost:8025,
   not to real people.
 

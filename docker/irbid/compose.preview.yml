@@ -1,7 +1,16 @@
-# Add-on for previewing on your own computer: catches the site's emails.
+# Add-on for previewing on your own computer: catches the site's emails, and
+# opens the site to phones on the same Wi-Fi.
 #   docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml up -d --build
 # Site: https://irbid.localhost   Emails: http://localhost:8025
+# Phones: http://<computer's IP>.nip.io:8080
 services:
+  caddy:
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Caddyfile.preview:/etc/caddy/Caddyfile:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile.main:ro
+
   mailpit:
     image: axllent/mailpit:latest
     restart: unless-stopped

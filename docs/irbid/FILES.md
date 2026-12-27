@@ -48,6 +48,7 @@ each a small hook or fix to propose upstream.
 | `docker/irbid/entrypoint.sh` | Starts the web server (after upgrading the database) or the scheduled jobs |
 | `docker/irbid/crontab` | Scheduled jobs in the `cron` container |
 | `docker/irbid/backup.sh`, `restore.sh` | Nightly database and photo backups; restore |
+| `docker/irbid/Caddyfile.preview` | Preview only: also serves plain HTTP on port 8080 so phones on the same Wi-Fi can open `http://<IP>.nip.io:8080` |
 | `docker/irbid/preview.env`, `compose.preview.yml` | Preview on your own computer: local-only settings and Mailpit to catch emails (README.irbid.md) |
 | `bin/irbid/seed --production` | Bodies, categories and states only, without demo staff or sample reports |
 | `docs/irbid/DEPLOY.md`, `GO-LIVE.md`, `staff-guide-ar.md` | Server guide, go-live checklist, Arabic guide for staff |

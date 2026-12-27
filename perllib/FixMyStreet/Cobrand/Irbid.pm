@@ -151,6 +151,9 @@ sub language_switch_url {
     my ($self, $code) = @_;
     my $uri = $self->{c}->req->uri->clone;
     (my $host = $uri->host) =~ s/^(?:ar|en)\.//;
+    # A bare IP address (a phone on the same Wi-Fi as a preview) has no
+    # subdomains; nip.io names point back to that same address.
+    $host .= '.nip.io' if $host =~ /^\d+\.\d+\.\d+\.\d+$/;
     $uri->host("$code.$host");
     return $uri->as_string;
 }

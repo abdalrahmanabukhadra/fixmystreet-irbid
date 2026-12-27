@@ -86,7 +86,18 @@ function Start-IrbidPreview {
     docker compose @Files run --rm app bin/irbid/seed --commit
     if ($LASTEXITCODE -ne 0) { Stop-With 'Could not add the demo data.' }
 
-    # 6. Open it
+    # 6. The address for phones on the same Wi-Fi (nip.io names point back to the IP)
+    $PhoneUrl = $null
+    try {
+        $ip = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
+            Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and
+                           $_.InterfaceAlias -notmatch 'vEthernet|WSL|Docker|Loopback|VirtualBox|VMware|Bluetooth' } |
+            Sort-Object { if ($_.InterfaceAlias -match 'Wi-?Fi|Wireless|WLAN') { 0 } else { 1 } } |
+            Select-Object -First 1 -ExpandProperty IPAddress
+        if ($ip) { $PhoneUrl = "http://$ip.nip.io:8080" }
+    } catch { }
+
+    # 7. Open it
     Start-Process 'https://irbid.localhost'
     Start-Process 'http://localhost:8025'
     Write-Host ''
@@ -104,6 +115,14 @@ function Start-IrbidPreview {
     Write-Host ''
     Write-Host ' Emails the site sends:  http://localhost:8025'
     Write-Host ''
+    if ($PhoneUrl) {
+        Write-Host ' ON YOUR PHONE (connected to the same Wi-Fi as this computer):' -ForegroundColor Yellow
+        Write-Host "   $PhoneUrl" -ForegroundColor Yellow
+        Write-Host '   If it does not open: in Windows, set this Wi-Fi to "Private"'
+        Write-Host '   (Settings > Network > Wi-Fi > this network), and if Windows'
+        Write-Host '   asks whether to allow Docker, click "Allow".'
+        Write-Host ''
+    }
     Write-Host ' To stop it: Docker Desktop > Containers > irbid > Stop'
     Write-Host '=====================================================' -ForegroundColor Green
 }

@@ -1,0 +1,28 @@
+# Preview only (compose.preview.yml): the normal site, plus plain HTTP on
+# port 8080 so phones on the same Wi-Fi can open it at
+# http://<computer's IP>.nip.io:8080 (nip.io names point to that IP).
+# No certificate, so the phone's "use my location" is not offered: search or
+# tap the map instead.
+import /etc/caddy/Caddyfile.main
+
+http://:8080 {
+	encode zstd gzip
+	request_body {
+		max_size 20MB
+	}
+	@file {
+		file {
+			root /srv/web
+		}
+		not path */
+	}
+	handle @file {
+		root * /srv/web
+		file_server
+	}
+	handle {
+		reverse_proxy app:3000 {
+			header_up X-Forwarded-Proto http
+		}
+	}
+}
