@@ -94,7 +94,7 @@ function Start-IrbidPreview {
                            $_.InterfaceAlias -notmatch 'vEthernet|WSL|Docker|Loopback|VirtualBox|VMware|Bluetooth' } |
             Sort-Object { if ($_.InterfaceAlias -match 'Wi-?Fi|Wireless|WLAN') { 0 } else { 1 } } |
             Select-Object -First 1 -ExpandProperty IPAddress
-        if ($ip) { $PhoneUrl = "http://$ip.nip.io:8080" }
+        if ($ip) { $PhoneUrl = "http://${ip}:8080" }
     } catch { }
 
     # 7. Open it
@@ -118,9 +118,9 @@ function Start-IrbidPreview {
     if ($PhoneUrl) {
         Write-Host ' ON YOUR PHONE (connected to the same Wi-Fi as this computer):' -ForegroundColor Yellow
         Write-Host "   $PhoneUrl" -ForegroundColor Yellow
-        Write-Host '   If it does not open: in Windows, set this Wi-Fi to "Private"'
-        Write-Host '   (Settings > Network > Wi-Fi > this network), and if Windows'
-        Write-Host '   asks whether to allow Docker, click "Allow".'
+        Write-Host '   The first time, also paste this line to let phones in'
+        Write-Host '   (Windows asks for permission once: click Yes):'
+        Write-Host '   irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/phone-windows.ps1 | iex'
         Write-Host ''
     }
     Write-Host ' To stop it: Docker Desktop > Containers > irbid > Stop'

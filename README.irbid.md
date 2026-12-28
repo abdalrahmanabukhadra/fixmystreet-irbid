@@ -128,10 +128,11 @@ Stop it with `docker compose -f docker/irbid/compose.yml -f docker/irbid/compose
   02:15 into `docker/irbid/backups` in the code folder, if the computer and
   Docker Desktop are on at that time.
 * **Phones on the same Wi-Fi:** at the end, the one-line start shows an
-  address like `http://192.168.1.5.nip.io:8080`. Type it into the phone's
-  browser (the phone must be on the same Wi-Fi as the computer, and the
-  computer must stay on). If it does not open, set that Wi-Fi to "Private" in
-  Windows, and allow Docker if Windows asks. On this address the phone's
+  address like `http://192.168.1.5:8080`. The first time, also paste
+  `irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/phone-windows.ps1 | iex`:
+  it opens the Windows firewall for phones (click Yes when Windows asks) and
+  shows the address again. Type it into the phone's browser; the phone must
+  be on the same Wi-Fi (not a guest Wi-Fi) and the computer must stay on. On this address the phone's
   "use my location" is not offered (that needs a real certificate): search
   for a street or tap the map instead. Phones elsewhere, and residents, need
   the site on a server (docs/irbid/DEPLOY.md).
