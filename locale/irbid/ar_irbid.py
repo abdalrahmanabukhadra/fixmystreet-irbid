@@ -18,6 +18,8 @@ T = {
     'We will tell you when the problem is fixed, and you can see all your reports in one place.': 'نُعلمك عند إصلاح المشكلة، وتجد كل بلاغاتك في مكان واحد.',
     'Please add a photo of the problem.': 'يرجى إضافة صورة للمشكلة.',
     'Please pick an answer.': 'يرجى اختيار إجابة.',
+    # home page step 3: residents tap answers and add a photo, they don't type
+    'Enter details of the problem': 'اختر نوع المشكلة وأضف صورة',
     'Only you can see your photo for now. It will be shown to everyone once the municipality has checked it.': 'صورتك تظهر لك وحدك الآن، وستظهر للجميع بعد أن تراجعها البلدية.',
     'This report has a photo waiting for the municipality to check it. It will be shown here once approved.': 'لهذا البلاغ صورة تنتظر مراجعة البلدية، وستظهر هنا بعد الموافقة عليها.',
     'Tap the answers that fit. No need to type anything.': 'اختر الإجابات المناسبة بلمسة، دون أي كتابة.',
@@ -83,7 +85,6 @@ T = {
     'How to report a problem': 'كيف تبلغ عن مشكلة',
     'Enter a nearby UK postcode, or street name and area': 'أدخل اسم شارع أو معلم أو منطقة قريبة',
     'Locate the problem on a map of the area': 'حدد موقع المشكلة على الخريطة',
-    'Enter details of the problem': 'أدخل تفاصيل المشكلة',
     'We send it to the council on your behalf': 'نرسله إلى الجهة المختصة نيابةً عنك',
     'Fixed': 'تم الإصلاح',
     'Open': 'جديد',

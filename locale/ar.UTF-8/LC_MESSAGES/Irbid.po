@@ -659,7 +659,7 @@ msgid "Enter a nearby street name, landmark or area"
 msgstr "أدخل اسم شارع أو معلم أو منطقة قريبة"
 
 msgid "Enter details of the problem"
-msgstr "أدخل تفاصيل المشكلة"
+msgstr "اختر نوع المشكلة وأضف صورة"
 
 msgid "Enter the road name, postcode or the area closest to the problem"
 msgstr "أدخل اسم الشارع أو المنطقة الأقرب إلى المشكلة"
@@ -1592,6 +1592,9 @@ msgstr "البحث عن بلاغات"
 
 msgid "Searching found no reports."
 msgstr "لم يعثر البحث على أي بلاغات."
+
+msgid "See the problems reported in the city on the map"
+msgstr "شاهد مشكلات المدينة على الخريطة"
 
 msgid "See user detail for reports created as the council"
 msgstr "عرض بيانات المستخدم للبلاغات المنشأة باسم الجهة"

@@ -278,3 +278,22 @@ h1, h2, h3 {
   outline: 3px solid $coral;
   outline-offset: 2px;
 }
+
+.irbid-see-map {
+  max-width: 40em;
+  margin: 1.25em auto 0;
+  padding: 0 1em;
+}
+.irbid-see-map__button {
+  font-size: 1.1em;
+  font-weight: bold;
+  border: 2px solid $brand;
+  color: $brand;
+}
+
+// Drop-downs: in right-to-left pages the arrow sat on top of the text.
+// Core places the arrow at calc(100% - 7px) and mirrors only the padding.
+[dir="rtl"] select,
+[dir="rtl"] .multi-select-button {
+  background-position: 7px 50%;
+}

@@ -12,6 +12,7 @@
 #   [zero, one, two, few (3-10), many (11-99), other (100+)]
 
 T = {
+    'See the problems reported in the city on the map': 'شاهد مشكلات المدينة على الخريطة',
     # phone menu button (templates/web/base/js/translation_strings.html)
     'Close': 'إغلاق',
     'Close main navigation': 'إغلاق القائمة الرئيسية',
