@@ -89,6 +89,7 @@ in [docs/irbid/FILES.md](docs/irbid/FILES.md).
 | [docs/irbid/GO-LIVE.md](docs/irbid/GO-LIVE.md) | The checklist before the site is announced |
 | [docs/irbid/staff-guide-ar.md](docs/irbid/staff-guide-ar.md) | Municipality staff (Arabic) |
 | [docs/irbid/FILES.md](docs/irbid/FILES.md) | What was added and changed, file by file |
+| [docs/irbid/REBUILD.md](docs/irbid/REBUILD.md) | Rebuilding the system from scratch with other software |
 
 ## See it on your own computer
 
