@@ -27,7 +27,9 @@ upstream can still be merged. It is free software under the
   drains), tap two or three answers, add a photo, press Send. The title and
   description are made from the answers. Signing in is optional, for people
   who want updates and a list of their reports. Reports without an account
-  go on the map at once; their photos wait for staff approval.
+  go on the map at once; their photos wait for staff approval. The person
+  who sent a report sees its photo straight away on their own phone; others
+  see a note that a photo is waiting, and the photo once approved.
 * Pins outside Irbid Qasabah District are refused with an explanation.
 * Three types of problem: potholes and road damage, rainwater drains, and
   waste piles or missed collection.

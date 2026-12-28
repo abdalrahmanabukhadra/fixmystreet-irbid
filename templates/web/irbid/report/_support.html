@@ -1,9 +1,17 @@
-[%# "I see it too" (FixMyStreet::App::Controller::SeeItToo), and a note for
-    staff when this report's photos are waiting for review. -%]
-[% IF problem.photo AND NOT c.cobrand.photo_approved(problem) AND c.cobrand.user_can_review_photos(problem) %]
+[%# "I see it too" (FixMyStreet::App::Controller::SeeItToo), and a note when
+    this report's photos are waiting for review: for staff, a link to review
+    them; for the person who sent it, that only they see it for now; for
+    everyone else, that it will appear once approved. -%]
+[% IF problem.photo AND NOT c.cobrand.photo_approved(problem) %]
   <p class="irbid-photo-pending">
+  [% IF c.cobrand.user_can_review_photos(problem) %]
     [% loc('This report’s photos are not public yet.') %]
     <a href="/admin/photoreview">[% loc('Review photos') %]</a>
+  [% ELSIF c.cobrand.is_own_report(problem) %]
+    [% loc('Only you can see your photo for now. It will be shown to everyone once the municipality has checked it.') %]
+  [% ELSE %]
+    [% loc('This report has a photo waiting for the municipality to check it. It will be shown here once approved.') %]
+  [% END %]
   </p>
 [% END %]
 [% IF problem.is_open AND NOT problem.non_public %]

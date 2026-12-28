@@ -138,6 +138,21 @@ FixMyStreet::override_config {
         is $report->bodies_str, $body->id, 'sent to the municipality';
         ok !$report->bodies_missing, 'not marked as missing the other bodies';
         ok !$cobrand->photo_approved($report), 'its photo still waits for staff';
+
+        my $rid = $report->id;
+        unlink glob(FixMyStreet->path_to('web', 'photo', "$rid.*"));
+        $mech->get_ok("/report/$rid");
+        $mech->content_contains("/photo/$rid.0", 'the person who sent it sees the photo');
+        $mech->content_contains('صورتك تظهر لك وحدك الآن');
+        $mech->get_ok("/photo/$rid.0.jpeg");
+        ok !-e FixMyStreet->path_to('web', 'photo', "$rid.0.jpeg"), 'not cached where anyone could fetch it';
+
+        my $someone = FixMyStreet::TestMech->new;
+        $someone->get_ok("/report/$rid");
+        $someone->content_lacks("/photo/$rid.0", 'someone else does not');
+        $someone->content_contains('لهذا البلاغ صورة تنتظر مراجعة البلدية', 'but is told it is coming');
+        $someone->get("/photo/$rid.0.jpeg");
+        is $someone->res->code, 404, 'and cannot fetch it';
         $report->delete;
     };
 

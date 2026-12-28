@@ -1086,6 +1086,9 @@ msgstr "نيابةً عن %s"
 msgid "Only staff users will be able to add reports in this category."
 msgstr "لن يتمكن من إضافة بلاغات في هذه الفئة إلا الموظفون."
 
+msgid "Only you can see your photo for now. It will be shown to everyone once the municipality has checked it."
+msgstr "صورتك تظهر لك وحدك الآن، وستظهر للجميع بعد أن تراجعها البلدية."
+
 msgid "Open"
 msgstr "جديد"
 
@@ -2002,6 +2005,9 @@ msgstr "ما زالت المشكلة قائمة"
 
 msgid "This report"
 msgstr "هذا البلاغ"
+
+msgid "This report has a photo waiting for the municipality to check it. It will be shown here once approved."
+msgstr "لهذا البلاغ صورة تنتظر مراجعة البلدية، وستظهر هنا بعد الموافقة عليها."
 
 #, c-format
 msgid "This report has been closed automatically: it was marked fixed %d days ago and the reporter did not say the problem had come back."

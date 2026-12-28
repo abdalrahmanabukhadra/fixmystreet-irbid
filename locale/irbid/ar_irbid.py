@@ -18,6 +18,8 @@ T = {
     'We will tell you when the problem is fixed, and you can see all your reports in one place.': 'نُعلمك عند إصلاح المشكلة، وتجد كل بلاغاتك في مكان واحد.',
     'Please add a photo of the problem.': 'يرجى إضافة صورة للمشكلة.',
     'Please pick an answer.': 'يرجى اختيار إجابة.',
+    'Only you can see your photo for now. It will be shown to everyone once the municipality has checked it.': 'صورتك تظهر لك وحدك الآن، وستظهر للجميع بعد أن تراجعها البلدية.',
+    'This report has a photo waiting for the municipality to check it. It will be shown here once approved.': 'لهذا البلاغ صورة تنتظر مراجعة البلدية، وستظهر هنا بعد الموافقة عليها.',
     'Tap the answers that fit. No need to type anything.': 'اختر الإجابات المناسبة بلمسة، دون أي كتابة.',
     # questions for each category (bin/irbid/seed)
     'How big is it?': 'ما حجمها؟',

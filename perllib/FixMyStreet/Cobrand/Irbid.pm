@@ -284,7 +284,30 @@ sub allow_photo_display {
     my ($self, $obj, $num) = @_;
     return 0 unless $obj;
     return 1 if $self->photo_approved($obj) || $self->user_can_review_photos;
+    return 1 if $self->is_own_report($obj);
     return 0;
+}
+
+# The person who made a report sees its photo before it is approved: by their
+# account if signed in, or, without an account, on the phone or browser they
+# sent it from (the report is remembered in their session; see
+# report_new_munge_after_insert). Nobody else does, and the photo is not
+# cached to disk (photo_cacheable).
+sub is_own_report {
+    my ($self, $problem) = @_;
+    my $c = $self->{c} or return 0;
+    return 0 unless blessed $problem && $problem->isa('FixMyStreet::DB::Result::Problem');
+    return 1 if $c->user_exists && !$problem->get_extra_metadata('contributed_as')
+        && $problem->user_id == $c->user->id;
+    return 0 unless $c->can('session') && $c->sessionid;
+    return scalar grep { $_ == $problem->id } @{ $c->session->{irbid_my_reports} || [] };
+}
+
+sub report_new_munge_after_insert {
+    my ($self, $report) = @_;
+    my $c = $self->{c} or return;
+    my @mine = ($report->id, @{ $c->session->{irbid_my_reports} || [] });
+    $c->session->{irbid_my_reports} = [ grep { defined } @mine[0..19] ];
 }
 
 =head2 Status rules
