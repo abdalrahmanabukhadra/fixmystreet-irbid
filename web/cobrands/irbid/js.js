@@ -103,7 +103,11 @@ window.jQuery && jQuery(function($) {
 // (POST /seeit/<id>, no account needed) and opens it, so no duplicate is sent.
 window.jQuery && jQuery(function($){
     if (!$('#problem_form').length || !window.fixmystreet) { return; }
-    $(fixmystreet).on('maps:render_duplicates', function(){
+    // Core fires maps:render_duplicates only on wide screens, so watch the
+    // list instead (core adds its button in the same step as the list).
+    var list = document.querySelector('#js-duplicate-reports ul');
+    if (!list || !window.MutationObserver) { return; }
+    new MutationObserver(function(){
         var label = $('.js-irbid-support-label').data('label');
         var token = $('#problem_form input[name="token"]').val();
         if (!label) { return; }
@@ -112,6 +116,7 @@ window.jQuery && jQuery(function($){
             var id = parseInt($li.data('reportId'), 10);
             if (!id) { return; }
             var $actions = $li.find('.item-list__item--expandable__actions');
+            if ($actions.find('.irbid-support-button').length) { return; }
             $actions.find('.btn--primary').remove();
             var $button = $('<button type="button" class="btn btn--small btn--primary irbid-support-button"></button>').text(label);
             $button.on('click', function(e){
@@ -122,7 +127,7 @@ window.jQuery && jQuery(function($){
             });
             $actions.append($button);
         });
-    });
+    }).observe(list, { childList: true, subtree: true });
 });
 
 // "Official report" export on the map of all reports: send the area shown on
