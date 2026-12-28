@@ -35,7 +35,17 @@ upstream can still be merged. It is free software under the
   waste piles or missed collection.
 * Email updates when the report changes; an "is it fixed?" email after it is
   marked fixed, with the option to reopen it.
-* "I see it too" on other people's reports (once per person, signed in).
+* No duplicates: after picking the type, open reports of the same type
+  within 50 metres of the pin are shown, with «أؤيد البلاغ – المشكلة قائمة»
+  ("I support this report, the problem is still there"). It adds one to that
+  report's supporters instead of opening a new one. It works without an
+  account (once per browser), and also on every report's page.
+* Official report: on the map of all reports, «تصدير التقرير (PDF)» or
+  «(Excel)» gathers the unresolved reports in the area shown on the map
+  (and the chosen categories) into a dated A4 report with a reference number,
+  a summary by category, the list, approved photos and a space to sign on
+  receipt, to hand to the municipality, a local council or the education
+  directorate. Anyone can make one; it holds no names or contact details.
 * Sign in with email; adding a phone number is optional.
 
 **For municipality staff**

@@ -247,8 +247,20 @@ FixMyStreet::override_config {
         $mech->log_out_ok;
         $mech->get_ok("/report/$id");
         $mech->content_contains("/seeit/$id");
-        $mech->post("/seeit/$id");
-        like $mech->uri->path, qr{^/auth}, 'asked to sign in';
+        $mech->content_contains('أؤيد البلاغ – المشكلة قائمة');
+        foreach (1, 2) {
+            $mech->get_ok("/report/$id");
+            $mech->submit_form_ok({ form_id => 'irbid-seen-form' }) if $_ == 1;
+        }
+        like $mech->uri->path, qr{^/report/$id}, 'no sign-in needed';
+        $mech->content_contains('تم احتساب تأييدك');
+        $mech->content_lacks('irbid-seen-form', 'cannot support twice from the same browser');
+        $report->discard_changes;
+        is $report->interest_count, 1, 'anonymous support counted';
+        is $report->get_extra_metadata('irbid_anon_support'), 1;
+        $mech->post("/seeit/$id", { token => 'wrong' });
+        $report->discard_changes;
+        is $report->interest_count, 1, 'a bad token is refused';
 
         my $other_resident = $mech->create_user_ok('neighbour@example.org', name => 'Neighbour');
         $mech->log_in_ok($other_resident->email);
@@ -258,7 +270,7 @@ FixMyStreet::override_config {
         }
         $mech->post("/seeit/$id", { token => 'wrong' });
         $report->discard_changes;
-        is $report->interest_count, 1, 'counted once';
+        is $report->interest_count, 2, 'signed-in support counted once, on top of the anonymous one';
         is_deeply $cobrand->seen_by($report), [ $other_resident->id ];
         ok $other_resident->alerts->search({ alert_type => 'new_updates', parameter => $id })->count, 'subscribed';
 
@@ -481,6 +493,65 @@ FixMyStreet::override_config {
         my $csv = $mech->content;
         like $csv, qr/^\x{FEFF}/, 'starts with a byte order mark';
         ok( (grep { /,48,/ } split /\n/, $csv), 'has the time limit column');
+    };
+
+    subtest 'duplicates within 50 metres are offered for support' => sub {
+        is $cobrand->nearby_distances->{suggestions}, 50;
+        my ($p) = $mech->create_problems_for_body(1, $body->id, 'Near', {
+            category => 'Pothole', cobrand => 'irbid', latitude => 32.5560, longitude => 35.8500 });
+        my $json = sub {
+            my ($lat, $lon) = @_;
+            $mech->get_ok("/around/nearby?latitude=$lat&longitude=$lon&filter_category=Pothole&mode=suggestions");
+            return $mech->content;
+        };
+        like $json->(32.5562, 35.8502), qr/"pins":\[\[.*\b@{[ $p->id ]}\b/, 'about 30 metres away: offered';
+        unlike $json->(32.5575, 35.8512), qr/\b@{[ $p->id ]}\b/, 'about 200 metres away: not offered';
+        $mech->get_ok('/report/new?latitude=32.5562&longitude=35.8502');
+        $mech->content_contains('على بُعد 50 متراً');
+        $p->delete;
+    };
+
+    subtest 'official report of unresolved problems' => sub {
+        $mech->log_out_ok;
+        my ($open) = $mech->create_problems_for_body(1, $body->id, 'Still open', {
+            category => 'Pothole', cobrand => 'irbid', latitude => 32.5560, longitude => 35.8500,
+            detail => 'ما حجمها؟ كبيرة', name => 'Secret Name' });
+        my ($far) = $mech->create_problems_for_body(1, $body->id, 'Far away', {
+            category => 'Pothole', cobrand => 'irbid', latitude => 32.6000, longitude => 35.9000 });
+        my ($fixed) = $mech->create_problems_for_body(1, $body->id, 'Fixed one', {
+            category => 'Pothole', cobrand => 'irbid', latitude => 32.5561, longitude => 35.8501, state => 'fixed - council' });
+        my ($hidden) = $mech->create_problems_for_body(1, $body->id, 'Private one', {
+            category => 'Pothole', cobrand => 'irbid', latitude => 32.5561, longitude => 35.8501, non_public => 1 });
+
+        $mech->get_ok('/reports');
+        $mech->content_contains('/official-report');
+        $mech->content_contains('تصدير التقرير (PDF)');
+
+        my $bbox = 'bbox=35.84,32.55,35.86,32.56';
+        $mech->get_ok("/official-report?$bbox");
+        $mech->content_contains('تقرير بالمشكلات غير المحلولة');
+        $mech->content_contains('المنطقة الظاهرة على الخريطة');
+        $mech->content_contains('ما حجمها؟ كبيرة');
+        $mech->content_contains('>' . $open->id . '<', 'open report listed');
+        $mech->content_lacks('>' . $far->id . '<', 'outside the area');
+        $mech->content_lacks('>' . $fixed->id . '<', 'fixed reports left out');
+        $mech->content_lacks('>' . $hidden->id . '<', 'private reports left out');
+        $mech->content_lacks('Secret Name', 'no reporter names');
+        $mech->content_contains('اسم المستلم', 'space to sign on receipt');
+
+        $mech->get_ok("/official-report?$bbox&filter_category=Drain");
+        $mech->content_lacks('>' . $open->id . '<', 'category filter');
+
+        $mech->get_ok("/official-report?$bbox&format=csv");
+        like $mech->res->header('Content-Disposition'), qr/attachment; filename="irbid-unresolved-/;
+        my $csv = $mech->content;
+        like $csv, qr/^\x{FEFF}"رقم البلاغ"/, 'Arabic headings, readable by Excel';
+        like $csv, qr/^@{[ $open->id ]},/m;
+        unlike $csv, qr/Secret Name/;
+
+        $mech->get_ok('/official-report?bbox=1,2,3');
+        $mech->content_contains('كامل المنطقة', 'a bad area means the whole site');
+        $_->delete for $open, $far, $fixed, $hidden;
     };
 };
 

@@ -53,12 +53,12 @@ msgstr[5] "%d شهر"
 #, c-format
 msgid "%d more person has seen this problem"
 msgid_plural "%d more people have seen this problem"
-msgstr[0] "لم يؤكد أحد آخر رؤية المشكلة (%d)"
-msgstr[1] "أكّد شخص آخر واحد رؤية المشكلة (%d)"
-msgstr[2] "أكّد شخصان آخران رؤية المشكلة (%d)"
-msgstr[3] "أكّد %d أشخاص آخرين رؤية المشكلة"
-msgstr[4] "أكّد %d شخصًا آخر رؤية المشكلة"
-msgstr[5] "أكّد %d شخص آخر رؤية المشكلة"
+msgstr[0] "لم يؤيد أحد آخر البلاغ (%d)"
+msgstr[1] "أيّد شخص آخر واحد البلاغ (%d)"
+msgstr[2] "أيّد شخصان آخران البلاغ (%d)"
+msgstr[3] "أيّد %d أشخاص آخرين البلاغ"
+msgstr[4] "أيّد %d شخصًا آخر البلاغ"
+msgstr[5] "أيّد %d شخص آخر البلاغ"
 
 #, c-format
 msgid "%d users already existed"
@@ -288,6 +288,9 @@ msgstr "اضافة البلاغ للقائمة القصيرة خاصتك سيح�
 msgid "Aerial map"
 msgstr "صورة جوية"
 
+msgid "All"
+msgstr "الكل"
+
 msgid "All Reports"
 msgstr "كل البلاغات"
 
@@ -323,6 +326,9 @@ msgstr "الموافقة على الصور"
 
 msgid "Are you sure you wish to delete this draft report?"
 msgstr "هل أنت متأكد من حذف مسودة البلاغ هذه؟"
+
+msgid "Area"
+msgstr "المنطقة"
 
 #, c-format
 msgid "As this is a staging site and %s is false, reports made on this site will be sent to the problem reporter, not the contact given for the report’s category."
@@ -515,6 +521,9 @@ msgstr "الفترة الزمنية"
 msgid "Datetime picker"
 msgstr "اختيار التاريخ والوقت"
 
+msgid "Days without a fix"
+msgstr "أيام دون حل"
+
 msgid "Deactivate two-factor authentication"
 msgstr "إيقاف التحقق بخطوتين"
 
@@ -533,6 +542,9 @@ msgstr "الوجهة"
 #, c-format
 msgid "Detailed information is limited to %d characters."
 msgstr "المعلومات التفصيلية محدودة بـ %d حرفًا."
+
+msgid "Details"
+msgstr "التفاصيل"
 
 msgid "Details hint text"
 msgstr "نص إرشادي لحقل التفاصيل"
@@ -572,6 +584,9 @@ msgstr "تم"
 
 msgid "Down one"
 msgstr "إلى الأسفل"
+
+msgid "Download for Excel"
+msgstr "تنزيل ملف Excel"
 
 msgid "Download reports (CSV)"
 msgstr "تنزيل البلاغات (CSV)"
@@ -669,6 +684,12 @@ msgstr "لن يتم تعديل المستخدمين الموجودين."
 
 msgid "Export as CSV"
 msgstr "تصدير بصيغة CSV"
+
+msgid "Export report (Excel)"
+msgstr "تصدير التقرير (Excel)"
+
+msgid "Export report (PDF)"
+msgstr "تصدير التقرير (PDF)"
 
 msgid "External status code"
 msgstr "رمز الحالة الخارجي"
@@ -822,6 +843,9 @@ msgstr "كيف تبلغ عن مشكلة"
 msgid "I see it too"
 msgstr "أرى المشكلة أيضًا"
 
+msgid "I support this report – the problem is still there"
+msgstr "أؤيد البلاغ – المشكلة قائمة"
+
 msgid "If reporting for someone else, how did they contact you?"
 msgstr "إن كنت تقدّم البلاغ نيابة عن شخص آخر، كيف تواصل معك؟"
 
@@ -927,6 +951,9 @@ msgstr "الشهر الماضي"
 msgid "Last send fail:"
 msgstr "آخر فشل في الإرسال:"
 
+msgid "Latitude"
+msgstr "خط العرض"
+
 #, c-format
 msgid "Leave this blank if all reports to this body should be sent using the same send method (e.g., \"%s\")."
 msgstr "اترك هذا خاليًا إذا كان سيتم إرسال جميع البلاغات إلى هذه الهيئة باستخدام نفس أسلوب الإرسال (على سبيل المثال \"%s\")."
@@ -937,12 +964,18 @@ msgstr "جارٍ تحميل البلاغات…"
 msgid "Locate the problem on a map of the area"
 msgstr "حدد موقع المشكلة على الخريطة"
 
+msgid "Location"
+msgstr "الموقع"
+
 msgid "Log in with email/text"
 msgstr "تسجيل الدخول بالبريد الإلكتروني أو رسالة نصية"
 
 #, c-format
 msgid "Login with %s"
 msgstr "تسجيل الدخول عبر %s"
+
+msgid "Longitude"
+msgstr "خط الطول"
 
 msgid "Main Navigation"
 msgstr "القائمة الرئيسية"
@@ -977,6 +1010,9 @@ msgstr "تعديل هذا التحديث"
 #, c-format
 msgid "Moderated by %s at %s"
 msgstr "عدّله %s في %s"
+
+msgid "Move and zoom the map to the area you want, then export its unresolved reports to hand to the municipality, the local council or the education directorate."
+msgstr "حرّك الخريطة وكبّرها على المنطقة التي تريدها، ثم صدّر بلاغاتها غير المحلولة لتسليمها للبلدية أو المجلس المحلي أو مديرية التربية."
 
 msgid "Multiple Groups"
 msgstr "مجموعات متعددة"
@@ -1076,11 +1112,17 @@ msgstr "نص التنبيه"
 msgid "Number of problems reported in each category, in the last 7 days."
 msgstr "عدد المشكلات المبلغ عنها في كل فئة خلال آخر 7 أيام."
 
+msgid "Official report of unresolved problems"
+msgstr "تقرير رسمي بالمشكلات غير المحلولة"
+
 msgid "Offline data cleared"
 msgstr "تم مسح البيانات المحفوظة على الجهاز"
 
 msgid "Offline update data saved"
 msgstr "حُفظ التحديث على الجهاز"
+
+msgid "Oldest (days without a fix)"
+msgstr "الأقدم (أيام دون حل)"
 
 #, c-format
 msgid "On behalf of %s"
@@ -1088,6 +1130,10 @@ msgstr "نيابةً عن %s"
 
 msgid "Only staff users will be able to add reports in this category."
 msgstr "لن يتمكن من إضافة بلاغات في هذه الفئة إلا الموظفون."
+
+#, c-format
+msgid "Only the oldest %d reports are listed. Zoom in on the map to make a report for a smaller area."
+msgstr "يعرض التقرير أقدم %d بلاغ فقط. كبّر الخريطة لإصدار تقرير لمنطقة أصغر."
 
 msgid "Only you can see your photo for now. It will be shown to everyone once the municipality has checked it."
 msgstr "صورتك تظهر لك وحدك الآن، وستظهر للجميع بعد أن تراجعها البلدية."
@@ -1170,6 +1216,9 @@ msgstr "رقم الهاتف محدود بـ %s حرفًا."
 
 msgid "Phone verified:"
 msgstr "الهاتف مؤكد:"
+
+msgid "Photo"
+msgstr "الصورة"
 
 msgid "Photo added to this report in this moderation update"
 msgstr "أُضيفت صورة إلى هذا البلاغ في هذا التعديل"
@@ -1362,6 +1411,9 @@ msgstr "المشكلات ضمن %.1f كم من %s"
 msgid "Processed"
 msgstr "تمت معالجته"
 
+msgid "Produced on"
+msgstr "تاريخ الإصدار"
+
 #, c-format
 msgid "Produced on %s."
 msgstr "أُعدّ في %s."
@@ -1405,8 +1457,14 @@ msgstr "استلم إشعارات التحديثات عبر"
 msgid "Received"
 msgstr "وصلت"
 
+msgid "Received by"
+msgstr "اسم المستلم"
+
 msgid "Redact"
 msgstr "تمويه"
+
+msgid "Reference"
+msgstr "رقم التقرير"
 
 msgid "Reject report"
 msgstr "رفض البلاغ"
@@ -1450,9 +1508,15 @@ msgstr "أبلغ عن مشكلة أخرى هنا"
 msgid "Report details"
 msgstr "تفاصيل البلاغ"
 
+msgid "Report number"
+msgstr "رقم البلاغ"
+
 #, c-format
 msgid "Report number %s"
 msgstr "البلاغ رقم %s"
+
+msgid "Report of unresolved problems"
+msgstr "تقرير بالمشكلات غير المحلولة"
 
 msgid "Report state:"
 msgstr "حالة البلاغ:"
@@ -1475,6 +1539,9 @@ msgstr[2] "أُبلغ عنها قبل %d يوم"
 msgstr[3] "أُبلغ عنها قبل %d أيام"
 msgstr[4] "أُبلغ عنها قبل %d يومًا"
 msgstr[5] "أُبلغ عنها قبل %d يوم"
+
+msgid "Reported on"
+msgstr "تاريخ البلاغ"
 
 msgid "Reporting message"
 msgstr "رسالة صفحة الإبلاغ"
@@ -1666,6 +1733,9 @@ msgstr "سجّل الدخول بالبريد الإلكتروني أو برسا�
 msgid "Sign in to follow your reports"
 msgstr "سجّل الدخول لمتابعة بلاغاتك"
 
+msgid "Signature"
+msgstr "التوقيع"
+
 msgid "Site message"
 msgstr "رسالة الموقع"
 
@@ -1775,6 +1845,9 @@ msgstr "العنوان محدود بـ %s حرفًا. يرجى اختصاره"
 msgid "Summaries are limited to {0} characters in length. Please shorten your summary"
 msgstr "العنوان محدود بـ {0} حرفًا. يرجى اختصاره"
 
+msgid "Summary by category"
+msgstr "ملخص حسب الفئة"
+
 msgid "Summary hint text"
 msgstr "نص إرشادي لحقل العنوان"
 
@@ -1783,6 +1856,12 @@ msgstr "ملخص البلاغات"
 
 msgid "Superuser"
 msgstr "مشرف عام"
+
+msgid "Supporters"
+msgstr "المؤيدون"
+
+msgid "Taken from the site’s records at the time shown above. Each report can be checked online by its number or link. Names and contact details of the people who reported are not included."
+msgstr "مأخوذ من سجلات الموقع في الوقت المبيّن أعلاه. يمكن التحقق من كل بلاغ عبر الإنترنت برقمه أو رابطه. لا يتضمن التقرير أسماء مقدّمي البلاغات أو بيانات التواصل معهم."
 
 msgid "Tap the answers that fit. No need to type anything."
 msgstr "اختر الإجابات المناسبة بلمسة، دون أي كتابة."
@@ -1798,6 +1877,9 @@ msgstr "نص التنبيه بالبريد الإلكتروني:"
 
 msgid "Textarea"
 msgstr "مربع نص"
+
+msgid "Thank you. Your support has been counted, so there is no need to send this problem again."
+msgstr "شكراً لك. تم احتساب تأييدك، فلا حاجة لإرسال هذه المشكلة مرة أخرى."
 
 msgid "Thanks for uploading your photo. We now need to locate your problem, so please enter a nearby street name or postcode in the box below."
 msgstr "شكرًا، وصلت الصورة. لم نجد موقعها، فاكتب اسم شارع أو معلم قريب في المربع أدناه، أو اضغط «استخدم موقعي»."
@@ -1867,6 +1949,9 @@ msgstr "<strong>لون المظهر</strong> هو اللون الأساسي لل
 msgid "The Open311 v2 attribute agency_responsible is used to list the administrations that received the problem report, which is not quite the way the attribute is defined in the Open311 v2 specification."
 msgstr "خاصية Open311 v2 التالية: agency_responsible، تُستخدم لعرض الإدارات التي استلمت بلاغ المشكلة، وعادةً ليست هذه هي طريقة تعريف السمة في مواصفة Open311 v2."
 
+msgid "The area shown on the map"
+msgstr "المنطقة الظاهرة على الخريطة"
+
 msgid "The code used to store this field value in the database."
 msgstr "الرمز المستخدم لحفظ قيمة هذا الحقل في قاعدة البيانات."
 
@@ -1875,6 +1960,9 @@ msgstr "تم التأكد من صحة جهة الاتصال."
 
 msgid "The reporting message will be shown on reporting pages."
 msgstr "تظهر رسالة صفحة الإبلاغ على صفحات الإبلاغ."
+
+msgid "The reports"
+msgstr "البلاغات"
 
 msgid "The role's <strong>name</strong> is used to refer to this group of permissions elsewhere in the admin."
 msgstr "<strong>اسم</strong> الدور يُستخدم للإشارة إلى مجموعة الصلاحيات هذه في باقي لوحة الإدارة."
@@ -1895,6 +1983,9 @@ msgstr ""
 "يُعرض <strong>اسم</strong> المستخدم بصورة عامة على البلاغات التي لم يتم وضع علامة <em>مجهول</em> عليها.\n"
 "                لا تكون الأسماء فريدة بالضرورة."
 
+msgid "The whole area the site covers"
+msgstr "كامل المنطقة التي يغطيها الموقع"
+
 msgid "Theme"
 msgstr "المظهر"
 
@@ -1906,6 +1997,9 @@ msgstr "المظاهر"
 
 msgid "There are no reports to show."
 msgstr "لا توجد بلاغات لعرضها."
+
+msgid "There are no unresolved reports in this area."
+msgstr "لا توجد بلاغات غير محلولة في هذه المنطقة."
 
 msgid "There are similar problems nearby that we’re already aware of, is one of them yours?"
 msgstr "هناك مشكلات مشابهة قريبة نعرفها مسبقًا. هل إحداها مشكلتك؟ إن كانت كذلك، تابعها بدلًا من إنشاء بلاغ جديد."
@@ -1948,6 +2042,9 @@ msgstr "لن تُنشر هذه البيانات على الموقع دون إذ�
 
 msgid "These photos are not shown to the public until you approve them. Before approving, check there are no faces, number plates or other personal details. To black them out, or to remove a photo, open the report and use “Moderate”, then “Redact”."
 msgstr "لا تظهر هذه الصور للعامة حتى توافق عليها. قبل الموافقة، تأكد من عدم ظهور وجوه أو لوحات سيارات أو أي معلومات شخصية. لتغطيتها باللون الأسود أو لحذف صورة، افتح البلاغ واستخدم «إشراف» ثم «تمويه»."
+
+msgid "These problems of the same type have already been reported within 50 metres of your pin. If yours is one of them, tap “I support this report” instead of sending it again."
+msgstr "هذه مشكلات من النوع نفسه سبق الإبلاغ عنها على بُعد 50 متراً من موقعك. إذا كانت مشكلتك واحدة منها، اضغط «أؤيد البلاغ» بدلاً من إرسالها مرة أخرى."
 
 msgid ""
 "These settings are for bodies that use Open311 (or other back-end integration) to receive problem reports.<br>\n"
@@ -2049,6 +2146,9 @@ msgstr "يعمل هذا الموقع على <a href=\"https://fixmystreet.org/\"
 msgid "This tells the municipality more people are affected, and subscribes you to updates."
 msgstr "يُعلم هذا البلدية بأن المشكلة تؤثر في أشخاص آخرين، ويشتركك في تحديثات البلاغ."
 
+msgid "This tells the municipality more people are affected. Sign in if you also want updates by email."
+msgstr "هذا يُعلم البلدية بأن عدداً أكبر من الناس متأثرون. سجّل الدخول إذا أردت أيضاً تلقي التحديثات بالبريد الإلكتروني."
+
 msgid "This will be the only time this token is visible, so please make a note of it now."
 msgstr "لن يظهر هذا الرمز مرة أخرى، لذا يرجى تدوينه الآن."
 
@@ -2116,6 +2216,9 @@ msgstr "تراجع عن الأخير"
 
 msgid "Unknown update ID"
 msgstr "رقم تحديث غير معروف"
+
+msgid "Unresolved reports"
+msgstr "البلاغات غير المحلولة"
 
 msgid "Unshortlisted"
 msgstr "أُزيل من القائمة المختصرة"
@@ -2515,6 +2618,10 @@ msgstr "يمين"
 
 msgid "space"
 msgstr "مسافة"
+
+#, c-format
+msgid "supported by %d more people"
+msgstr "عدد المؤيدين: %d"
 
 msgid "the database id of the body to associate that user with, e.g. <code>2217</code> for Buckinghamshire."
 msgstr "رقم الجهة في قاعدة البيانات لربط المستخدم بها، مثل <code>1</code>."

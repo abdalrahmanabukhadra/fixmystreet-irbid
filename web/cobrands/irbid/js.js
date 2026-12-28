@@ -96,3 +96,48 @@ window.jQuery && jQuery(function($) {
         $needed[0].scrollIntoView({ block: 'center' });
     });
 });
+
+// Possible duplicates while reporting (core's duplicate suggestions, within
+// 50 metres): core's "this is the problem" button only offers email updates.
+// Replace it with one that adds the resident's support to that report
+// (POST /seeit/<id>, no account needed) and opens it, so no duplicate is sent.
+window.jQuery && jQuery(function($){
+    if (!$('#problem_form').length || !window.fixmystreet) { return; }
+    $(fixmystreet).on('maps:render_duplicates', function(){
+        var label = $('.js-irbid-support-label').data('label');
+        var token = $('#problem_form input[name="token"]').val();
+        if (!label) { return; }
+        $('#js-duplicate-reports .item-list__item').each(function(){
+            var $li = $(this);
+            var id = parseInt($li.data('reportId'), 10);
+            if (!id) { return; }
+            var $actions = $li.find('.item-list__item--expandable__actions');
+            $actions.find('.btn--primary').remove();
+            var $button = $('<button type="button" class="btn btn--small btn--primary irbid-support-button"></button>').text(label);
+            $button.on('click', function(e){
+                e.preventDefault();
+                var $form = $('<form method="post"></form>').attr('action', '/seeit/' + id);
+                $('<input type="hidden" name="token">').val(token).appendTo($form);
+                $form.appendTo('body').trigger('submit');
+            });
+            $actions.append($button);
+        });
+    });
+});
+
+// "Official report" export on the map of all reports: send the area shown on
+// the map and the chosen categories along with the link.
+window.jQuery && jQuery(function($){
+    $(document).on('click', '.js-irbid-export', function(){
+        var params = {};
+        if ($(this).data('format')) { params.format = $(this).data('format'); }
+        var map = window.fixmystreet && fixmystreet.map;
+        if (map && window.OpenLayers) {
+            var b = map.getExtent().transform(map.getProjectionObject(), new OpenLayers.Projection('EPSG:4326'));
+            params.bbox = [b.left, b.bottom, b.right, b.top].map(function(n){ return n.toFixed(6); }).join(',');
+        }
+        var cats = $('#filter_categories').val();
+        if (cats && cats.length) { params.filter_category = cats.join(','); }
+        this.href = '/official-report?' + $.param(params);
+    });
+});

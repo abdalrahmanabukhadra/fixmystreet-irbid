@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="[% lang_code %]" dir="[% lang_code == 'ar' ? 'rtl' : 'ltr' %]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>[% loc('Report of unresolved problems') %] – [% INCLUDE 'site-name.html' | trim %]</title>
+<style>
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("/cobrands/irbid/fonts/IBMPlexSansArabic-Arabic-400.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; src: url("/cobrands/irbid/fonts/IBMPlexSansArabic-Arabic-700.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("/cobrands/irbid/fonts/IBMPlexSansArabic-Latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; src: url("/cobrands/irbid/fonts/IBMPlexSansArabic-Latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; color: #1a1a1a; margin: 0 auto; max-width: 190mm; padding: 1em; font-size: 10.5pt; line-height: 1.45; }
+header { border-bottom: 3px solid #00463c; padding-bottom: .5em; margin-bottom: 1em; }
+header h1 { font-size: 17pt; margin: 0; color: #00463c; }
+header p { margin: .2em 0 0; color: #444; }
+h2 { font-size: 12pt; color: #00463c; margin: 1.2em 0 .4em; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; break-inside: auto; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid #c8d0ce; padding: .25em .4em; text-align: start; vertical-align: top; }
+thead th { background: #e6efed; font-size: 9pt; }
+tfoot th, tfoot td { font-weight: 700; background: #f4f7f6; }
+td { font-variant-numeric: tabular-nums; }
+.irbid-perf__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; }
+.irbid-perf__tile { border: 1px solid #c8d0ce; border-radius: 4px; padding: .5em .7em; font-size: 9.5pt; }
+.irbid-perf__num { display: block; font-size: 18pt; font-weight: 700; color: #00463c; }
+.irbid-perf__tile--warn .irbid-perf__num, .irbid-perf__warn { color: #b3261e; font-weight: 700; }
+.irbid-perf__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.irbid-perf__notes { font-size: 9pt; color: #444; padding-inline-start: 1.2em; }
+a { color: inherit; text-decoration: none; }
+footer { margin-top: 1.5em; font-size: 8.5pt; color: #666; border-top: 1px solid #c8d0ce; padding-top: .4em; }
+.no-print { margin-bottom: 1em; }
+.no-print button { font: inherit; padding: .4em 1.2em; background: #00463c; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+@media print { .no-print { display: none; } body { padding: 0; } }
+@media (max-width: 40em) { .irbid-perf__tiles { grid-template-columns: 1fr 1fr; } .irbid-perf__cols { grid-template-columns: 1fr; } .irbid-perf__scroll { overflow-x: auto; } }
+
+.irbid-off__meta { display: grid; grid-template-columns: auto 1fr; gap: .15em 1em; margin: 0 0 1em; font-size: 9.5pt; }
+.irbid-off__meta dt { font-weight: 700; color: #00463c; }
+.irbid-off__meta dd { margin: 0; }
+.irbid-off__list td.num { white-space: nowrap; }
+.irbid-off__list img { width: 22mm; height: auto; border-radius: 2px; }
+.irbid-off__detail { white-space: pre-line; font-size: 9pt; color: #333; }
+.irbid-off__sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5em; margin-top: 2em; font-size: 10pt; }
+.irbid-off__sign div { border-top: 1px solid #1a1a1a; padding-top: .3em; }
+.irbid-off__warn { color: #b3261e; font-weight: 700; }
+.no-print a.btn { display: inline-block; margin-inline-start: .5em; padding: .4em 1.2em; border: 2px solid #00463c; border-radius: 4px; color: #00463c; }
+</style>
+</head>
+<body>
+<p class="no-print">
+  <button type="button" onclick="window.print()">[% loc('Print or save as PDF') %]</button>
+  <a class="btn" href="[% c.req.uri_with({ format => 'csv' }) | html %]">[% loc('Download for Excel') %]</a>
+</p>
+<header>
+  <h1>[% loc('Report of unresolved problems') %]</h1>
+  <p>[% INCLUDE 'site-name.html' | trim %] · [% c.cobrand.body.name | html %]</p>
+</header>
+<dl class="irbid-off__meta">
+  <dt>[% loc('Reference') %]</dt><dd>[% reference %]</dd>
+  <dt>[% loc('Produced on') %]</dt><dd><bdi dir="ltr">[% generated.strftime('%Y-%m-%d %H:%M') %]</bdi></dd>
+  <dt>[% loc('Area') %]</dt><dd>[% IF bbox %][% loc('The area shown on the map') %] <bdi dir="ltr">([% tprintf('%.4f, %.4f – %.4f, %.4f', bbox.1, bbox.0, bbox.3, bbox.2) %])</bdi>[% ELSE %][% loc('The whole area the site covers') %][% END %]</dd>
+  <dt>[% loc('Category') %]</dt><dd>[% IF categories.size %][% FOR cat IN by_category %][% cat.name | html %][% ', ' UNLESS loop.last %][% END %][% UNLESS by_category.size %][% categories.join(', ') | html %][% END %][% ELSE %][% loc('All') %][% END %]</dd>
+  <dt>[% loc('Unresolved reports') %]</dt><dd><strong>[% rows.size %]</strong>[% IF supporters %] · [% tprintf(loc('supported by %d more people'), supporters) %][% END %]</dd>
+</dl>
+[% IF cut %]<p class="irbid-off__warn">[% tprintf(loc('Only the oldest %d reports are listed. Zoom in on the map to make a report for a smaller area.'), limit) %]</p>[% END %]
+
+[% IF rows.size %]
+<h2>[% loc('Summary by category') %]</h2>
+<table>
+  <thead><tr><th>[% loc('Category') %]</th><th>[% loc('Unresolved reports') %]</th><th>[% loc('Oldest (days without a fix)') %]</th></tr></thead>
+  <tbody>
+  [% FOR cat IN by_category %]<tr><td>[% cat.name | html %]</td><td>[% cat.count %]</td><td>[% cat.oldest %]</td></tr>[% END %]
+  </tbody>
+</table>
+
+<h2>[% loc('The reports') %]</h2>
+<table class="irbid-off__list">
+  <thead><tr>
+    <th>[% loc('Report number') %]</th><th>[% loc('Category') %]</th><th>[% loc('Details') %]</th>
+    <th>[% loc('Reported on') %]</th><th>[% loc('Days without a fix') %]</th><th>[% loc('Status') %]</th>
+    <th>[% loc('Supporters') %]</th><th>[% loc('Location') %]</th><th>[% loc('Photo') %]</th>
+  </tr></thead>
+  <tbody>
+  [% FOR r IN rows %]
+  <tr>
+    <td class="num"><a href="[% r.url | html %]">[% r.id %]</a></td>
+    <td>[% r.category | html %]</td>
+    <td class="irbid-off__detail">[% r.detail | html %]</td>
+    <td class="num">[% r.confirmed ? r.confirmed.strftime('%Y-%m-%d') : '' %]</td>
+    <td class="num">[% r.days_open %]</td>
+    <td>[% r.state | html %]</td>
+    <td class="num">[% r.supporters %]</td>
+    <td class="num" dir="ltr">[% r.latitude %], [% r.longitude %]</td>
+    <td>[% IF r.photo %]<img src="[% r.photo | html %]" alt="">[% END %]</td>
+  </tr>
+  [% END %]
+  </tbody>
+</table>
+[% ELSE %]
+<p>[% loc('There are no unresolved reports in this area.') %]</p>
+[% END %]
+
+<div class="irbid-off__sign">
+  <div>[% loc('Received by') %]</div>
+  <div>[% loc('Signature') %]</div>
+  <div>[% loc('Date') %]</div>
+</div>
+<footer>[% loc('Taken from the site’s records at the time shown above. Each report can be checked online by its number or link. Names and contact details of the people who reported are not included.') %]</footer>
+</body>
+</html>

@@ -297,3 +297,18 @@ h1, h2, h3 {
 [dir="rtl"] .multi-select-button {
   background-position: 7px 50%;
 }
+
+.irbid-export {
+  margin: 1em;
+  padding: 1em;
+  border: 2px solid $brand;
+  border-radius: 4px;
+}
+.irbid-export__title { margin-top: 0; font-size: 1.15em; }
+.irbid-export__hint { font-size: 0.9em; }
+.irbid-export__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  .btn { flex: 1 1 10em; text-align: center; }
+}

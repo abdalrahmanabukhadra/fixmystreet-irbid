@@ -478,6 +478,45 @@ C<irbid_seen_by> extra field.
 
 sub see_it_too { 1 }
 
+=item official_report
+
+Turns on /official-report (FixMyStreet::App::Controller::OfficialReport): a
+printable list, or an Excel file, of the unresolved reports in the area shown
+on the map, for handing to the municipality. The button is on the map of all
+reports (templates/web/irbid/reports/cobrand_stats.html).
+
+=cut
+
+sub official_report { 1 }
+
+=item nearby_distances
+
+While reporting, after the type is picked, residents are shown open reports
+of the same type within 50 metres of their pin, with a button to support one
+of them instead of sending a duplicate (core's duplicate suggestions;
+the button is changed in web/cobrands/irbid/js.js).
+
+=cut
+
+sub nearby_distances { {
+    inspector => 1000,
+    suggestions => 50,
+} }
+
+=item visitor_supported
+
+True if the person looking (signed in or not) has already supported or
+seen this report. See FixMyStreet::App::Controller::SeeItToo.
+
+=cut
+
+sub visitor_supported {
+    my ($self, $problem) = @_;
+    my $c = $self->{c} or return 0;
+    require FixMyStreet::App::Controller::SeeItToo;
+    return FixMyStreet::App::Controller::SeeItToo->has_supported($c, $problem);
+}
+
 sub seen_by {
     my ($self, $problem) = @_;
     return $problem->get_extra_metadata('irbid_seen_by') || [];

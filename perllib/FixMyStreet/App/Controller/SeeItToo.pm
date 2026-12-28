@@ -17,6 +17,28 @@ updates. Only for cobrands whose C<see_it_too> hook is true (Irbid).
 The people are kept in the report's C<irbid_seen_by> extra field and their
 number in C<interest_count>.
 
+Residents who have not signed in can support a report too (the button
+"I support this report / the problem is still there" offered instead of
+sending a duplicate). They are counted once per browser session, in the
+report's C<irbid_anon_support> extra field, and added to C<interest_count>.
+This is weaker than the signed-in count (clearing cookies allows another
+vote), which staff should bear in mind.
+
+=head2 has_supported
+
+True if the current visitor has already supported or seen this report.
+
+=cut
+
+sub has_supported {
+    my ( $class, $c, $problem ) = @_;
+    return $c->cobrand->has_seen($problem, $c->user->obj) if $c->user_exists;
+    return 0 unless $c->sessionid;
+    return scalar grep { $_ == $problem->id } @{ $c->session->{irbid_supported} || [] };
+}
+
+=pod
+
 =cut
 
 sub index : Path('/seeit') : Args(1) {
@@ -31,19 +53,27 @@ sub index : Path('/seeit') : Args(1) {
         non_public => 0,
     })->first or $c->detach('/page_error_404_not_found', []);
 
-    unless ( $c->user_exists ) {
-        $c->res->redirect( $c->uri_for( '/auth', { r => 'report/' . $problem->id } ) );
-        $c->detach;
-    }
-
     $c->detach('/page_error_400_bad_request', []) unless $c->req->method eq 'POST';
     $c->forward('/auth/check_csrf_token');
+
+    unless ( $c->user_exists ) {
+        unless ( $self->has_supported($c, $problem) ) {
+            my $anon = ( $problem->get_extra_metadata('irbid_anon_support') || 0 ) + 1;
+            $problem->set_extra_metadata( irbid_anon_support => $anon );
+            $problem->interest_count( ( $problem->interest_count || 0 ) + 1 );
+            $problem->update;
+            my @mine = ( $problem->id, @{ $c->session->{irbid_supported} || [] } );
+            $c->session->{irbid_supported} = [ grep { defined } @mine[0..49] ];
+        }
+        $c->res->redirect( $c->uri_for( $problem->url ) . '#seen' );
+        $c->detach;
+    }
 
     my $user = $c->user->obj;
     unless ( $c->cobrand->has_seen($problem, $user) ) {
         my $seen = [ @{ $c->cobrand->seen_by($problem) }, $user->id ];
         $problem->set_extra_metadata( irbid_seen_by => $seen );
-        $problem->interest_count( scalar @$seen );
+        $problem->interest_count( scalar(@$seen) + ( $problem->get_extra_metadata('irbid_anon_support') || 0 ) );
         $problem->update;
         $user->create_alert( $problem->id, {
             cobrand => $c->cobrand->moniker,

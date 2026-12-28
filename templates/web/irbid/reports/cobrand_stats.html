@@ -1,0 +1,12 @@
+[%# Irbid: export the unresolved reports in the area shown on the map
+    (FixMyStreet::App::Controller::OfficialReport). The script in
+    web/cobrands/irbid/js.js adds the map's area and the chosen categories
+    to the links; without it they cover the whole site. %]
+<div class="irbid-export">
+  <h2 class="irbid-export__title">[% loc('Official report of unresolved problems') %]</h2>
+  <p class="irbid-export__hint">[% loc('Move and zoom the map to the area you want, then export its unresolved reports to hand to the municipality, the local council or the education directorate.') %]</p>
+  <div class="irbid-export__buttons">
+    <a class="btn btn--primary js-irbid-export" href="/official-report" target="_blank" rel="noopener">[% loc('Export report (PDF)') %]</a>
+    <a class="btn js-irbid-export" href="/official-report?format=csv" data-format="csv">[% loc('Export report (Excel)') %]</a>
+  </div>
+</div>
