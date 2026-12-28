@@ -60,7 +60,7 @@ sub disambiguate_location {
         lang => $lang eq 'en-gb' ? 'en' : 'ar',
         town => 'Irbid',
         # Greater Irbid bounding box: north, west, south, east
-        bounds => [ 32.62, 35.76, 32.47, 35.95 ],
+        bounds => [ 32.67, 35.70, 32.48, 35.96 ],  # Irbid Qasabah District
         centre => '32.5560,35.8500',
         span => '0.15,0.19',
     };
@@ -126,7 +126,7 @@ sub all_reports_single_body { { name => 'Greater Irbid Municipality' } }
 # pilot area on the alerts page.
 sub council_rss_alert_options {
     my ( $self, $all_areas, $c ) = @_;
-    my $name = _('the pilot area');
+    my $name = _('Irbid Qasabah District');
     my @options = map { {
         type     => 'council',
         id       => sprintf( 'area:%s', $_->{id} ),
@@ -455,7 +455,7 @@ sub area_check {
     my ($lat, $lon) = ($c->stash->{latitude}, $c->stash->{longitude});
     return (1, '') unless defined $lat && defined $lon;
     return (1, '') if $self->point_in_pilot_area($lat, $lon);
-    return (0, _('That location is outside the pilot area. Please choose a spot inside the marked neighbourhood.'));
+    return (0, _('That location is outside the area this site covers (Irbid Qasabah District). Please choose a spot inside it.'));
 }
 
 my $pilot_polygons;

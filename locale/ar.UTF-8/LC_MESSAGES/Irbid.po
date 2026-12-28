@@ -840,6 +840,9 @@ msgstr "المفتاح الداخلي"
 msgid "Invalid location. New location must be covered by the same council."
 msgstr "موقع غير صحيح. يجب أن يكون الموقع الجديد ضمن الجهة المختصة نفسها."
 
+msgid "Irbid Qasabah District"
+msgstr "لواء قصبة إربد"
+
 msgid "Is a litter category for the purposes of receiving reports on National Highways roads"
 msgstr "فئة نفايات لاستقبال البلاغات على الطرق الوطنية"
 
@@ -1703,8 +1706,8 @@ msgstr "شكرًا، فعّلت التحقق بخطوتين على حسابك ب
 msgid "That location does not appear to be covered by a council; perhaps it is offshore or outside the country. Please try again."
 msgstr "لا يبدو أن هذا الموقع ضمن منطقة تغطيها الخدمة. يرجى المحاولة مرة أخرى."
 
-msgid "That location is outside the pilot area. Please choose a spot inside the marked neighbourhood."
-msgstr "هذا الموقع خارج منطقة التجربة. يرجى اختيار مكان داخل حدود الحي المحدد."
+msgid "That location is outside the area this site covers (Irbid Qasabah District). Please choose a spot inside it."
+msgstr "هذا الموقع خارج المنطقة التي يغطيها الموقع (لواء قصبة إربد). يرجى اختيار مكان داخلها."
 
 msgid "That password has appeared in a known third-party data breach (<a href=\"https://haveibeenpwned.com/Passwords\" target=\"_blank\">more information</a>); please choose another"
 msgstr "ظهرت كلمة المرور هذه في تسريب بيانات معروف (<a href=\"https://haveibeenpwned.com/Passwords\" target=\"_blank\">مزيد من المعلومات</a>)؛ يرجى اختيار غيرها"
@@ -2392,9 +2395,6 @@ msgstr "رقم الجهة في قاعدة البيانات لربط المستخ
 
 msgid "the local council"
 msgstr "البلدية"
-
-msgid "the pilot area"
-msgstr "منطقة المشروع التجريبي"
 
 msgid "unassigned"
 msgstr "غير مكلّف"

@@ -7,7 +7,7 @@
 T = {
     # ---- strings added by the Irbid cobrand
     'Enter a nearby street name, landmark or area': 'أدخل اسم شارع أو معلم أو منطقة قريبة',
-    'That location is outside the pilot area. Please choose a spot inside the marked neighbourhood.': 'هذا الموقع خارج منطقة التجربة. يرجى اختيار مكان داخل حدود الحي المحدد.',
+    'That location is outside the area this site covers (Irbid Qasabah District). Please choose a spot inside it.': 'هذا الموقع خارج المنطقة التي يغطيها الموقع (لواء قصبة إربد). يرجى اختيار مكان داخلها.',
     'This site runs on the <a href="https://fixmystreet.org/">FixMyStreet Platform</a> by <a href="https://www.mysociety.org/">mySociety</a>.': 'يعمل هذا الموقع على <a href="https://fixmystreet.org/">منصة FixMyStreet</a> من تطوير <a href="https://www.mysociety.org/">mySociety</a>.',
     'It is free software under the GNU Affero General Public License: <a href="https://github.com/abdalrahmanabukhadra/fixmystreet-irbid">get the source code</a>.': 'وهو برنامج حر مرخّص بموجب رخصة غنو أفيرو العامة: <a href="https://github.com/abdalrahmanabukhadra/fixmystreet-irbid">احصل على الشيفرة المصدرية</a>.',
 
@@ -60,7 +60,7 @@ T = {
     'Pagination': 'التنقل بين الصفحات',
     'Add a postcode or address. Alternatively, there is a geolocate button at the end of this form': 'أدخل عنوانًا أو اسم شارع، أو استخدم زر تحديد الموقع في نهاية النموذج',
     'hidden file upload': 'رفع ملف (مخفي)',
-    'the pilot area': 'منطقة المشروع التجريبي',
+    'Irbid Qasabah District': 'لواء قصبة إربد',
     'Open menu to navigate this page content': 'افتح قائمة التنقل في محتوى هذه الصفحة',
     'Frequently asked questions': 'الأسئلة الشائعة',
     'View private reports': 'عرض البلاغات الخاصة',

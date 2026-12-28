@@ -16,7 +16,10 @@ my $cobrand = FixMyStreet::Cobrand::Irbid->new;
 
 subtest 'pilot area' => sub {
     ok $cobrand->point_in_pilot_area(32.556, 35.850), 'downtown Irbid is inside';
+    ok $cobrand->point_in_pilot_area(32.600, 35.880), 'north of the city, inside the district';
+    ok $cobrand->point_in_pilot_area(32.560, 35.780), 'west of the city, inside the district';
     ok !$cobrand->point_in_pilot_area(32.620, 35.700), 'far west is outside';
+    ok !$cobrand->point_in_pilot_area(32.560, 36.010), 'Ramtha is outside';
     ok !$cobrand->point_in_pilot_area(31.950, 35.930), 'Amman is outside';
 };
 

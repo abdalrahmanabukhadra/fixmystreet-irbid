@@ -7,7 +7,7 @@ each a small hook or fix to propose upstream.
 | File | Purpose |
 |---|---|
 | `perllib/FixMyStreet/Cobrand/Irbid.pm` | Cobrand module: languages (Arabic default), Nominatim limits for Irbid, pilot-area check, language switcher, duplicate suggestions |
-| `data/irbid/pilot_area.geojson` | Pilot polygon (placeholder around downtown Irbid until the real boundary is supplied) |
+| `data/irbid/pilot_area.geojson` | Area the site covers: Irbid Qasabah District from OpenStreetMap (© OpenStreetMap contributors, ODbL), to be confirmed or replaced by the municipality's official boundary |
 | `conf/general.yml-irbid` | Development configuration to copy to `conf/general.yml` |
 | `bin/irbid/seed` | Creates bodies, categories, states, demo staff and sample reports |
 | `templates/web/irbid/header.html` | Sets `dir="rtl"` for Arabic, `dir="ltr"` for English |

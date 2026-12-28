@@ -7,14 +7,15 @@ says who usually does it and how to check it. The deployment steps are in
 
 ## Decisions and content
 
-- [ ] **The real pilot area.** Replace `data/irbid/pilot_area.geojson`
-  with the neighbourhood boundary agreed with the municipality (a GeoJSON
-  `Polygon` or `MultiPolygon`, coordinates as longitude, latitude). The
-  current file is a placeholder rectangle around downtown Irbid. If the new
-  area is centred elsewhere, also update `centre` in
-  `perllib/FixMyStreet/Cobrand/Irbid.pm`.
+- [ ] **The area the site covers.** `data/irbid/pilot_area.geojson` is now
+  Irbid Qasabah District (لواء قصبة إربد, 241.7 km²) from OpenStreetMap. It
+  is not the official boundary of Greater Irbid Municipality: ask the
+  municipality to confirm it, or to supply the official boundary (a GeoJSON
+  `Polygon` or `MultiPolygon`, coordinates as longitude, latitude) to put in
+  its place. If the new area is centred elsewhere, also update `centre` and
+  `bounds` in `perllib/FixMyStreet/Cobrand/Irbid.pm`.
   *Check:* a pin just inside the boundary is accepted and one just outside
-  gets "That location is outside the pilot area".
+  gets "That location is outside the area this site covers".
 - [ ] **The site's name.** The working name is «بلّغ إربد» / "Balligh
   Irbid". To confirm or change it, edit `templates/web/irbid/site-name.html`
   (header and page titles), `templates/email/irbid/site-name.txt` and
