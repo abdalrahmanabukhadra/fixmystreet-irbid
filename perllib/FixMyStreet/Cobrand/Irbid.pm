@@ -10,8 +10,10 @@ FixMyStreet::Cobrand::Irbid - street reports pilot for Greater Irbid Municipalit
 Arabic-first (right-to-left), English second. Runs without a MapIt server:
 every body covers the built-in "Everywhere" area (MAPIT_URL '' and
 MAPIT_TYPES ['ZZZ']) and this cobrand's L</area_check> limits reports to
-the pilot polygon in C<data/irbid/pilot_area.geojson> (or the file named by
-the C<irbid_pilot_area> entry in COBRAND_FEATURES).
+the pilot polygon in C<web/cobrands/irbid/pilot_area.geojson> (also drawn on
+the maps by C<web/cobrands/irbid/js.js>; the file named by the
+C<irbid_pilot_area> entry in COBRAND_FEATURES, if set, is used for the check
+only).
 
 =cut
 
@@ -463,7 +465,7 @@ sub pilot_polygons {
     my $self = shift;
     return $pilot_polygons if $pilot_polygons;
     my $file = $self->feature('irbid_pilot_area')
-        || FixMyStreet->path_to('data/irbid/pilot_area.geojson')->stringify;
+        || FixMyStreet->path_to('web/cobrands/irbid/pilot_area.geojson')->stringify;
     my $geo = decode_json(path($file)->slurp_raw);
     my @features = $geo->{type} eq 'FeatureCollection' ? @{$geo->{features}} : ($geo);
     my @polys;

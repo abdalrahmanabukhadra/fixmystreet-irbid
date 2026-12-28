@@ -7,7 +7,7 @@ each a small hook or fix to propose upstream.
 | File | Purpose |
 |---|---|
 | `perllib/FixMyStreet/Cobrand/Irbid.pm` | Cobrand module: languages (Arabic default), Nominatim limits for Irbid, pilot-area check, language switcher, duplicate suggestions |
-| `data/irbid/pilot_area.geojson` | Area the site covers: Irbid Qasabah District from OpenStreetMap (© OpenStreetMap contributors, ODbL), to be confirmed or replaced by the municipality's official boundary |
+| `web/cobrands/irbid/pilot_area.geojson` | Area the site covers: Irbid Qasabah District from OpenStreetMap (© OpenStreetMap contributors, ODbL), to be confirmed or replaced by the municipality's official boundary |
 | `conf/general.yml-irbid` | Development configuration to copy to `conf/general.yml` |
 | `bin/irbid/seed` | Creates bodies, categories, states, demo staff and sample reports |
 | `templates/web/irbid/header.html` | Sets `dir="rtl"` for Arabic, `dir="ltr"` for English |
@@ -56,7 +56,7 @@ each a small hook or fix to propose upstream.
 | `docker/irbid/preview-windows.ps1` | One-line start on Windows: downloads, builds and starts the preview, adds demo data, opens the browser |
 | **Finishing touches** | |
 | `bin/irbid/retention` | Nightly: anonymises closed/fixed reports and unused accounts after two years (core's `FixMyStreet::Script::Inactive`, run with the Irbid cobrand so the warning email is in Arabic under the site's name) |
-| `templates/web/irbid/footer_extra_js.html`, `web/cobrands/irbid/js.js` | Gives staff multi-choice drop-downs an Arabic placeholder instead of the plugin's built-in "-- Select --" |
+| `templates/web/irbid/footer_extra_js.html`, `web/cobrands/irbid/js.js` | Draws the area the site covers on every map (outside shaded, green edge, from `pilot_area.geojson`); gives staff multi-choice drop-downs an Arabic placeholder instead of the plugin's built-in "-- Select --" |
 | `templates/web/irbid/admin/templates/view.html` | Response templates list shows the state's name instead of its code |
 | `locale/irbid/en_irbid.py` | The few English wordings Irbid changes ("Report number" instead of "FixMyStreet ref"); `make-po` builds it into `locale/en_GB.UTF-8/LC_MESSAGES/autoIrbid.mo` |
 | `Irbid.pm` `feature` | Turns on core's `image_first` ("start a report with a photo" on the home page) unless `COBRAND_FEATURES` turns it off; `t/cobrand/irbid-gps.jpg` is the test photo |

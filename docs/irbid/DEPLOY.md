@@ -127,7 +127,7 @@ Then log in at `https://<domain>/auth` as the administrator from `.env` and:
 3. Remove `SUPERUSER_PASSWORD` from `.env` once you have changed the
    administrator's password (otherwise it is reset at each start).
 
-The pilot area is `data/irbid/pilot_area.geojson`. To change it, replace that
+The pilot area is `web/cobrands/irbid/pilot_area.geojson`. To change it, replace that
 file (a GeoJSON polygon, longitude/latitude), commit it, and rebuild
 (section 9).
 

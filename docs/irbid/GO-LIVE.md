@@ -7,7 +7,7 @@ says who usually does it and how to check it. The deployment steps are in
 
 ## Decisions and content
 
-- [ ] **The area the site covers.** `data/irbid/pilot_area.geojson` is now
+- [ ] **The area the site covers.** `web/cobrands/irbid/pilot_area.geojson` is now
   Irbid Qasabah District (لواء قصبة إربد, 241.7 km²) from OpenStreetMap. It
   is not the official boundary of Greater Irbid Municipality: ask the
   municipality to confirm it, or to supply the official boundary (a GeoJSON

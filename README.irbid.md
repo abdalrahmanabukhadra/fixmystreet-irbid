@@ -55,7 +55,7 @@ upstream can still be merged. It is free software under the
 
 | Area | How |
 |---|---|
-| Pilot area | `data/irbid/pilot_area.geojson` (Irbid Qasabah District from OpenStreetMap, ODbL; to be confirmed by the municipality) |
+| Pilot area | `web/cobrands/irbid/pilot_area.geojson` (Irbid Qasabah District from OpenStreetMap, ODbL; to be confirmed by the municipality) |
 | Bodies, categories, states | Created by `bin/irbid/seed`; edited afterwards in the admin |
 | Sending | Email to each category's address; Open311 can be switched on per body later |
 | Maps | OpenStreetMap tiles, Nominatim address search |
