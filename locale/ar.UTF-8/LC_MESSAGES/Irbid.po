@@ -367,6 +367,9 @@ msgstr "السلوك"
 msgid "Body"
 msgstr "الجهة"
 
+msgid "Browse or drag files here to upload"
+msgstr "اختر صورة أو اسحبها إلى هنا"
+
 msgid "By category"
 msgstr "حسب الفئة"
 
@@ -555,6 +558,9 @@ msgstr "حُفظت مسودة البلاغ في %s"
 
 msgid "Draft reports"
 msgstr "مسودات البلاغات"
+
+msgid "Drag or browse a photo"
+msgstr "اختر صورة"
 
 msgid "Drag photos here or <u>browse photos</u>"
 msgstr "اسحب الصور إلى هنا أو <u>اختر صورًا</u>"
@@ -1032,6 +1038,9 @@ msgstr "أو سجّل الدخول بكلمة المرور لتعبئة هذه �
 msgid "Or specify a different radius distance:"
 msgstr "أو حدد مسافة نطاق مختلفة:"
 
+msgid "Or start a report with a photo"
+msgstr "أو ابدأ البلاغ بصورة"
+
 msgid "Or subscribe by RSS"
 msgstr "أو اشترك عبر RSS"
 
@@ -1090,6 +1099,9 @@ msgstr "تمت الموافقة على الصورة وأصبحت ظاهرة لل
 msgid "Photo deleted from this report in this moderation update"
 msgstr "حُذفت صورة من هذا البلاغ في هذا التعديل"
 
+msgid "Photo location detected. Reposition if needed"
+msgstr "حُدّد الموقع تلقائيًا. صحّحه إن لزم"
+
 msgid "Photo on an update"
 msgstr "صورة مرفقة بتحديث"
 
@@ -1098,6 +1110,9 @@ msgstr "صورة مرفقة بالبلاغ"
 
 msgid "Photo upload failed."
 msgstr "فشل رفع الصورة."
+
+msgid "Photo uploaded successfully"
+msgstr "وصلت الصورة"
 
 msgid "Photos added"
 msgstr "أُضيفت صور"
@@ -1611,8 +1626,14 @@ msgstr "موقع تجريبي"
 msgid "Start a new offline report"
 msgstr "ابدأ بلاغًا جديدًا دون اتصال"
 
+msgid "Start a report with a photo"
+msgstr "التقط صورة للمشكلة وابدأ البلاغ"
+
 msgid "Start new report here"
 msgstr "ابدأ بلاغًا جديدًا هنا"
+
+msgid "Start report from photo"
+msgstr "ابدأ البلاغ من الصورة"
 
 msgid "Start time"
 msgstr "وقت البدء"
@@ -1672,6 +1693,9 @@ msgstr "نص التنبيه بالبريد الإلكتروني:"
 
 msgid "Textarea"
 msgstr "مربع نص"
+
+msgid "Thanks for uploading your photo. We now need to locate your problem, so please enter a nearby street name or postcode in the box below."
+msgstr "شكرًا، وصلت الصورة. لم نجد موقعها، فاكتب اسم شارع أو معلم قريب في المربع أدناه، أو اضغط «استخدم موقعي»."
 
 msgid "Thanks, you have successfully enabled two-factor authentication on your account."
 msgstr "شكرًا، فعّلت التحقق بخطوتين على حسابك بنجاح."
@@ -2012,6 +2036,9 @@ msgstr "حدّثه <strong>%s</strong> (%s) في %s"
 msgid "Updated by <strong>%s</strong> at %s"
 msgstr "حدّثه <strong>%s</strong> في %s"
 
+msgid "Uploaded photo preview"
+msgstr "معاينة الصورة"
+
 msgid "Usage notes"
 msgstr "ملاحظات الاستخدام"
 
@@ -2110,6 +2137,9 @@ msgstr "لن نستخدم بريدك إلا لإرسال تنبيهات هذه �
 msgid "We’ve already reported these nearby problems to the council. Is one of them yours?"
 msgstr "أبلغنا الجهة المختصة بهذه المشكلات القريبة مسبقًا. هل إحداها مشكلتك؟"
 
+msgid "We’ve detected the location from your photo. Please check the position is correct on the map."
+msgstr "حدّدنا الموقع تلقائيًا. تأكد أن الدبوس في المكان الصحيح على الخريطة."
+
 msgid "When sent:"
 msgstr "وقت الإرسال:"
 
@@ -2149,6 +2179,9 @@ msgstr "يمكنك إضافة صورة (اختياري)"
 
 msgid "You can choose to subscribe to all problems reported in an area, or reports based on their destination."
 msgstr "يمكنك الاشتراك في كل المشكلات المبلغ عنها في منطقة، أو في البلاغات حسب الجهة المرسلة إليها."
+
+msgid "You can drag the pin on the map to adjust the location if needed, then click Continue."
+msgstr "اسحب الدبوس لتصحيح الموقع إن لزم، ثم اضغط «متابعة»."
 
 msgid ""
 "You can flag any report or user by editing them, and they will be listed on this page.\n"
@@ -2249,6 +2282,9 @@ msgstr "تم إنشاء الرمز"
 
 msgid "Your update has been saved offline for submission when back online."
 msgstr "حُفظ تحديثك على الجهاز وسيُرسل عند عودة الاتصال."
+
+msgid "Your uploaded photo"
+msgstr "الصورة التي أرسلتها"
 
 msgid "You’ll be asked to sign in first, so each person is counted once."
 msgstr "سيُطلب منك تسجيل الدخول أولًا، حتى يُحتسب كل شخص مرة واحدة."

@@ -21,6 +21,8 @@ upstream can still be merged. It is free software under the
 
 * Arabic first, right to left; English at `en.` on the same domain.
   Built for phones: small pages, large tap targets.
+* Start from a photo: take a picture on the phone and the report opens at
+  the photo's location (or the phone's, for a photo just taken).
 * Report in three steps: place a pin, choose the type, describe it and add
   photos. Pins outside the pilot area are refused with an explanation.
 * Three types of problem: potholes and road damage, rainwater drains, and
@@ -127,15 +129,14 @@ Stop it with `docker compose -f docker/irbid/compose.yml -f docker/irbid/compose
 * **Backups:** a copy of the database and photos is made every night at
   02:15 into `docker/irbid/backups` in the code folder, if the computer and
   Docker Desktop are on at that time.
-* **Phones on the same Wi-Fi:** at the end, the one-line start shows an
-  address like `http://192.168.1.5:8080`. The first time, also paste
-  `irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/phone-windows.ps1 | iex`:
-  it opens the Windows firewall for phones (click Yes when Windows asks) and
-  shows the address again. Type it into the phone's browser; the phone must
-  be on the same Wi-Fi (not a guest Wi-Fi) and the computer must stay on. On this address the phone's
-  "use my location" is not offered (that needs a real certificate): search
-  for a street or tap the map instead. Phones elsewhere, and residents, need
-  the site on a server (docs/irbid/DEPLOY.md).
+* **Phones on the same Wi-Fi:** paste
+  `irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/phone-windows.ps1 | iex`
+  (again whenever you change Wi-Fi). It opens the Windows firewall for
+  phones (click Yes when Windows asks) and shows an address like
+  `https://192.168.1.5:8443`. On the phone (same Wi-Fi, not a guest Wi-Fi)
+  type it in, tap "Advanced" then "Proceed" at the certificate warning, and
+  allow the location when asked. The computer must stay on. Phones
+  elsewhere, and residents, need the site on a server (docs/irbid/DEPLOY.md).
 * This is a preview: the site emails go to the inbox at http://localhost:8025,
   not to real people.
 

@@ -3,11 +3,13 @@
 #
 #   irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/phone-windows.ps1 | iex
 #
-# It checks the preview answers on port 8080, opens that port in Windows'
-# firewall (Windows asks once for permission), and prints the addresses to
-# type on the phone.
+# It checks the preview is running, gives it this computer's current Wi-Fi
+# address, opens ports 8443 and 8080 in Windows' firewall (Windows asks once
+# for permission), and prints the address to type on the phone.
 
 $RuleName = 'Irbid preview (phones on the Wi-Fi)'
+$Dir      = Join-Path $HOME 'fixmystreet-irbid'
+$Files    = @('-f', 'docker/irbid/compose.yml', '-f', 'docker/irbid/compose.preview.yml')
 
 function Say($text) { Write-Host ''; Write-Host "==> $text" -ForegroundColor Green }
 function Stop-With($text) {
@@ -31,14 +33,38 @@ function Open-IrbidForPhones {
     }
     Write-Host '   OK'
 
-    # 2. Open port 8080 in the Windows firewall (asks for permission once)
+    # 2. This computer's address on the Wi-Fi
+    $ips = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+        Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and
+                       $_.InterfaceAlias -notmatch 'vEthernet|WSL|Docker|Loopback|VirtualBox|VMware|Bluetooth' } |
+        Sort-Object { if ($_.InterfaceAlias -match 'Wi-?Fi|Wireless|WLAN') { 0 } else { 1 } })
+    if (-not $ips) { Stop-With 'This computer does not seem to be connected to a network.' }
+    $ip = $ips[0].IPAddress
+
+    # 3. Give the site that address (it changes from one Wi-Fi to another)
+    if (-not (Test-Path (Join-Path $Dir 'docker/irbid/.env'))) { Stop-With 'The site is not set up yet. Paste the START line first.' }
+    Set-Location $Dir
+    $envFile = 'docker/irbid/.env'
+    $lines = @(Get-Content $envFile)
+    if (-not ($lines -contains "LAN_IP=$ip")) {
+        Say 'Telling the site about this Wi-Fi...'
+        $lines = @($lines | Where-Object { $_ -notmatch '^LAN_IP=' }) + "LAN_IP=$ip"
+        Set-Content -Path $envFile -Value $lines -Encoding ascii
+        docker compose @Files up -d caddy
+        if ($LASTEXITCODE -ne 0) { Stop-With 'Could not restart the site''s web server.' }
+        Start-Sleep -Seconds 5
+    }
+
+    # 4. Open ports 8443 and 8080 in the Windows firewall (asks for permission once)
     Say 'Opening the Windows firewall for phones on your Wi-Fi...'
     $rule = Get-NetFirewallRule -DisplayName $RuleName -ErrorAction SilentlyContinue
-    if ($rule) {
+    $ports = if ($rule) { @(($rule | Get-NetFirewallPortFilter).LocalPort) } else { @() }
+    if (($ports -contains '8443') -and ($ports -contains '8080')) {
         Write-Host '   Already open.'
     } else {
         Write-Host '   Windows will ask "Do you want to allow this app to make changes to your device?". Click YES.' -ForegroundColor Yellow
-        $cmd = "New-NetFirewallRule -DisplayName '$RuleName' -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Any | Out-Null"
+        $cmd = "Remove-NetFirewallRule -DisplayName '$RuleName' -ErrorAction SilentlyContinue; " +
+               "New-NetFirewallRule -DisplayName '$RuleName' -Direction Inbound -Protocol TCP -LocalPort 8443,8080 -Action Allow -Profile Any | Out-Null"
         try {
             Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList @('-NoProfile', '-Command', $cmd)
         } catch {
@@ -50,25 +76,23 @@ function Open-IrbidForPhones {
         Write-Host '   Done.'
     }
 
-    # 3. This computer's address on the Wi-Fi
-    $ips = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
-        Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and
-                       $_.InterfaceAlias -notmatch 'vEthernet|WSL|Docker|Loopback|VirtualBox|VMware|Bluetooth' } |
-        Sort-Object { if ($_.InterfaceAlias -match 'Wi-?Fi|Wireless|WLAN') { 0 } else { 1 } })
-    if (-not $ips) { Stop-With 'This computer does not seem to be connected to a network.' }
-
     Write-Host ''
     Write-Host '=====================================================' -ForegroundColor Green
     Write-Host ' ON YOUR PHONE, type this address in the browser:' -ForegroundColor Green
     Write-Host ''
-    Write-Host "     http://$($ips[0].IPAddress):8080" -ForegroundColor Yellow
+    Write-Host "     https://${ip}:8443" -ForegroundColor Yellow
     Write-Host ''
-    Write-Host ' For English, use this one (it may not work on every router):'
-    Write-Host "     http://en.$($ips[0].IPAddress).nip.io:8080"
+    Write-Host ' The phone warns that the connection is not private (this is a'
+    Write-Host ' test certificate): tap "Advanced", then "Proceed". When the site'
+    Write-Host ' asks for your location, tap "Allow".'
+    Write-Host ''
+    Write-Host ' English:  https://en.' -NoNewline; Write-Host "${ip}.nip.io:8443"
+    Write-Host " If https does not open:  http://${ip}:8080  (no automatic location)"
     if ($ips.Count -gt 1) {
         Write-Host ''
-        Write-Host ' If the first address does not open, try:'
-        foreach ($ip in $ips[1..($ips.Count - 1)]) { Write-Host "     http://$($ip.IPAddress):8080   ($($ip.InterfaceAlias))" }
+        Write-Host ' This computer has other networks too; if nothing opens, it may be'
+        Write-Host ' on a different one from the phone:'
+        foreach ($other in $ips[1..($ips.Count - 1)]) { Write-Host "     $($other.IPAddress)   ($($other.InterfaceAlias))" }
     }
     Write-Host ''
     Write-Host ' The phone must be on the SAME Wi-Fi as this computer (not a'

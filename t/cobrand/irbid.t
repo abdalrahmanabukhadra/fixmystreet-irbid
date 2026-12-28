@@ -6,6 +6,8 @@ use mySociety::Locale;
 use Test::MockModule;
 use Test::MockObject;
 use URI;
+use Path::Tiny;
+use JSON::MaybeXS;
 use FixMyStreet::Script::Irbid;
 use FixMyStreet::Irbid::Performance;
 
@@ -49,6 +51,18 @@ FixMyStreet::override_config {
         $mech->get_ok('/');
         $mech->content_like(qr/<html[^>]* lang="ar" dir="rtl"/);
         $mech->content_contains('base-rtl.css');
+    };
+
+    subtest 'start a report with a photo: its location opens the form there' => sub {
+        $mech->get_ok('/');
+        $mech->content_contains('id="photoForm"', 'the photo box is on the home page');
+        $mech->content_contains('أو ابدأ البلاغ بصورة');
+        my $file = path(__FILE__)->parent->child('irbid-gps.jpg')->stringify;
+        $mech->post('/photo/upload', Content_Type => 'form-data',
+            Content => { photo => [ $file, undef, Content_Type => 'image/jpeg' ], get_latlon => 1 });
+        my $res = decode_json($mech->content);
+        ok $res->{id}, 'photo stored';
+        is sprintf('%.3f,%.3f', $res->{lat}, $res->{lon}), '32.556,35.850', 'location read from the photo';
     };
 
     subtest '/reports goes to the municipality' => sub {

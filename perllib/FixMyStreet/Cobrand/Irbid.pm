@@ -70,6 +70,16 @@ sub default_map_zoom { 4 }
 
 sub suggest_duplicates { 1 }
 
+# "Start a report with a photo" on the home page (core's image_first): the
+# photo's own location, or the phone's location if it was just taken, opens
+# the report form at that spot. On unless COBRAND_FEATURES turns it off.
+sub feature {
+    my ($self, $feature) = @_;
+    my $value = $self->SUPER::feature($feature);
+    return $value // 1 if $feature eq 'image_first';
+    return $value;
+}
+
 # The cobrand's own body is the municipality; the other three bodies also
 # carry cobrand 'irbid' (so their staff can use the site), so core's
 # find-by-cobrand would match four rows.

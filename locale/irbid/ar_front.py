@@ -303,4 +303,18 @@ T = {
     'last updated %d day ago': ['آخر تحديث قبل %d يوم', 'آخر تحديث قبل %d يوم', 'آخر تحديث قبل %d يوم', 'آخر تحديث قبل %d أيام', 'آخر تحديث قبل %d يومًا', 'آخر تحديث قبل %d يوم'],
     'month': ['أشهر', 'شهر', 'شهران', 'أشهر', 'شهرًا', 'شهر'],
     'report': ['بلاغات', 'بلاغ', 'بلاغان', 'بلاغات', 'بلاغًا', 'بلاغ'],
+    # Start a report with a photo (core's image_first, on for Irbid). The
+    # location can come from the photo or from the phone, so say "automatically".
+    'Or start a report with a photo': 'أو ابدأ البلاغ بصورة',
+    'Start a report with a photo': 'التقط صورة للمشكلة وابدأ البلاغ',
+    'Browse or drag files here to upload': 'اختر صورة أو اسحبها إلى هنا',
+    'Drag or browse a photo': 'اختر صورة',
+    'Start report from photo': 'ابدأ البلاغ من الصورة',
+    'Thanks for uploading your photo. We now need to locate your problem, so please enter a nearby street name or postcode in the box below.': 'شكرًا، وصلت الصورة. لم نجد موقعها، فاكتب اسم شارع أو معلم قريب في المربع أدناه، أو اضغط «استخدم موقعي».',
+    'Your uploaded photo': 'الصورة التي أرسلتها',
+    'Photo uploaded successfully': 'وصلت الصورة',
+    'We’ve detected the location from your photo. Please check the position is correct on the map.': 'حدّدنا الموقع تلقائيًا. تأكد أن الدبوس في المكان الصحيح على الخريطة.',
+    'Uploaded photo preview': 'معاينة الصورة',
+    'You can drag the pin on the map to adjust the location if needed, then click Continue.': 'اسحب الدبوس لتصحيح الموقع إن لزم، ثم اضغط «متابعة».',
+    'Photo location detected. Reposition if needed': 'حُدّد الموقع تلقائيًا. صحّحه إن لزم',
 }

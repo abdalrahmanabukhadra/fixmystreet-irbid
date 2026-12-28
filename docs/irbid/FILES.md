@@ -49,7 +49,7 @@ each a small hook or fix to propose upstream.
 | `docker/irbid/crontab` | Scheduled jobs in the `cron` container |
 | `docker/irbid/backup.sh`, `restore.sh` | Nightly database and photo backups; restore |
 | `docker/irbid/phone-windows.ps1` | One-line step that opens port 8080 in the Windows firewall and shows the phone address |
-| `docker/irbid/Caddyfile.preview` | Preview only: also serves plain HTTP on port 8080 so phones on the same Wi-Fi can open `http://<IP>.nip.io:8080` |
+| `docker/irbid/Caddyfile.preview` | Preview only, in place of `Caddyfile`: the site, plus `https://<IP>:8443` (local certificate, so the phone's location works) and `http://<IP>:8080` for phones on the same Wi-Fi |
 | `docker/irbid/preview.env`, `compose.preview.yml` | Preview on your own computer: local-only settings and Mailpit to catch emails (README.irbid.md) |
 | `bin/irbid/seed --production` | Bodies, categories and states only, without demo staff or sample reports |
 | `docs/irbid/DEPLOY.md`, `GO-LIVE.md`, `staff-guide-ar.md` | Server guide, go-live checklist, Arabic guide for staff |
@@ -59,6 +59,7 @@ each a small hook or fix to propose upstream.
 | `templates/web/irbid/footer_extra_js.html`, `web/cobrands/irbid/js.js` | Gives staff multi-choice drop-downs an Arabic placeholder instead of the plugin's built-in "-- Select --" |
 | `templates/web/irbid/admin/templates/view.html` | Response templates list shows the state's name instead of its code |
 | `locale/irbid/en_irbid.py` | The few English wordings Irbid changes ("Report number" instead of "FixMyStreet ref"); `make-po` builds it into `locale/en_GB.UTF-8/LC_MESSAGES/autoIrbid.mo` |
+| `Irbid.pm` `feature` | Turns on core's `image_first` ("start a report with a photo" on the home page) unless `COBRAND_FEATURES` turns it off; `t/cobrand/irbid-gps.jpg` is the test photo |
 | `bin/irbid/seed` (response templates) | Eight Arabic ready-made replies for staff, linked to states |
 | `README.irbid.md`, `README.irbid.ar.md` | Overview in English and Arabic (`README.md` has a one-line pointer to them) |
 
@@ -111,4 +112,5 @@ stay in this fork.
 | `perllib/FixMyStreet/App/Controller/Report.pm` | New cobrand hook `report_inspect_check_for_errors` | The same rules on the staff inspect form. |
 | `perllib/FixMyStreet/Roles/DB/PhotoSet.pm` | New cobrand hook `photo_cacheable` | Photos are cached to `web/photo/`, which the web server serves as plain files: without this, a photo staff had viewed became public before approval. |
 | `templates/web/base/dashboard/index.html` | Category names shown with `category_display` (translated); "Area:" wrapped in `loc()` | The summary table listed categories by their stored (English) name, and "Area:" was hard-coded English. |
+| `templates/web/base/around/postcode_form.html` | "Or start a report with a photo" wrapped in `loc()` | Hard-coded English. |
 | `perllib/FixMyStreet/DB/Result/Problem.pm` | `meta_line` calls a new cobrand hook `change_service_text` (like the existing `change_category_text`) | The line under a report's title showed "Reported via desktop" or "via phone" with the raw, untranslated `service` value. Irbid shows the channel only for phone and in-person reports, in words. |

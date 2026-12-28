@@ -18,6 +18,25 @@ function Stop-With($text) {
     throw 'stopped'
 }
 
+# This computer's address on the Wi-Fi (or cable), for phones on the same network.
+function Get-LanIp {
+    try {
+        return Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
+            Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and
+                           $_.InterfaceAlias -notmatch 'vEthernet|WSL|Docker|Loopback|VirtualBox|VMware|Bluetooth' } |
+            Sort-Object { if ($_.InterfaceAlias -match 'Wi-?Fi|Wireless|WLAN') { 0 } else { 1 } } |
+            Select-Object -First 1 -ExpandProperty IPAddress
+    } catch { return $null }
+}
+
+# Write LAN_IP into docker/irbid/.env, so the phone address gets a certificate.
+function Set-LanIp($ip) {
+    $envFile = 'docker/irbid/.env'
+    $lines = @(Get-Content $envFile | Where-Object { $_ -notmatch '^LAN_IP=' })
+    if ($ip) { $lines += "LAN_IP=$ip" }
+    Set-Content -Path $envFile -Value $lines -Encoding ascii
+}
+
 function Start-IrbidPreview {
     # 1. The two programs
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -75,6 +94,8 @@ function Start-IrbidPreview {
     if (-not (Test-Path 'docker/irbid/.env')) {
         Copy-Item 'docker/irbid/preview.env' 'docker/irbid/.env'
     }
+    $ip = Get-LanIp
+    Set-LanIp $ip
 
     # 4. Build and start (slow the first time)
     Say 'Building and starting the site. The FIRST time this takes 15 to 40 minutes. Leave this window open.'
@@ -86,16 +107,9 @@ function Start-IrbidPreview {
     docker compose @Files run --rm app bin/irbid/seed --commit
     if ($LASTEXITCODE -ne 0) { Stop-With 'Could not add the demo data.' }
 
-    # 6. The address for phones on the same Wi-Fi (nip.io names point back to the IP)
+    # 6. The address for phones on the same Wi-Fi
     $PhoneUrl = $null
-    try {
-        $ip = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
-            Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and
-                           $_.InterfaceAlias -notmatch 'vEthernet|WSL|Docker|Loopback|VirtualBox|VMware|Bluetooth' } |
-            Sort-Object { if ($_.InterfaceAlias -match 'Wi-?Fi|Wireless|WLAN') { 0 } else { 1 } } |
-            Select-Object -First 1 -ExpandProperty IPAddress
-        if ($ip) { $PhoneUrl = "http://${ip}:8080" }
-    } catch { }
+    if ($ip) { $PhoneUrl = "https://${ip}:8443" }
 
     # 7. Open it
     Start-Process 'https://irbid.localhost'
@@ -118,6 +132,8 @@ function Start-IrbidPreview {
     if ($PhoneUrl) {
         Write-Host ' ON YOUR PHONE (connected to the same Wi-Fi as this computer):' -ForegroundColor Yellow
         Write-Host "   $PhoneUrl" -ForegroundColor Yellow
+        Write-Host '   (the phone warns about the certificate: tap "Advanced", then'
+        Write-Host '    "Proceed"; then allow the site to use your location)'
         Write-Host '   The first time, also paste this line to let phones in'
         Write-Host '   (Windows asks for permission once: click Yes):'
         Write-Host '   irm https://raw.githubusercontent.com/abdalrahmanabukhadra/fixmystreet-irbid/irbid/docker/irbid/phone-windows.ps1 | iex'

@@ -1,11 +1,19 @@
-# Preview only (compose.preview.yml): the normal site, plus plain HTTP on
-# port 8080 so phones on the same Wi-Fi can open it at
-# http://<computer's IP>.nip.io:8080 (nip.io names point to that IP).
-# No certificate, so the phone's "use my location" is not offered: search or
-# tap the map instead.
-import /etc/caddy/Caddyfile.main
+# Preview only (compose.preview.yml), in place of Caddyfile: the site, plus
+# two doors for phones on the same Wi-Fi:
+#
+#   https://<computer's IP>:8443   (phone warns about the certificate once;
+#                                   then "use my location" works)
+#   http://<computer's IP>:8080    (no warning, but no phone location)
+#
+# LAN_IP is the computer's address on the Wi-Fi; the Windows start script
+# writes it to .env. The nip.io names point back to that address and keep the
+# ar./en. language subdomains working.
+{
+	# Phones visiting https://<IP>:8443 send no name; use the IP's certificate.
+	default_sni {$LAN_IP}
+}
 
-http://:8080 {
+(irbid_app) {
 	encode zstd gzip
 	request_body {
 		max_size 20MB
@@ -22,7 +30,22 @@ http://:8080 {
 	}
 	handle {
 		reverse_proxy app:3000 {
-			header_up X-Forwarded-Proto http
+			header_up X-Forwarded-Proto {args[0]}
 		}
 	}
+}
+
+# The normal preview site (like Caddyfile, which production uses; *.localhost
+# names get a local test certificate automatically).
+{$DOMAIN}, ar.{$DOMAIN}, en.{$DOMAIN} {
+	import irbid_app https
+}
+
+https://{$LAN_IP}:8443, https://ar.{$LAN_IP}.nip.io:8443, https://en.{$LAN_IP}.nip.io:8443 {
+	tls internal
+	import irbid_app https
+}
+
+http://:8080 {
+	import irbid_app http
 }

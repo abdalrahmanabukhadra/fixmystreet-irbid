@@ -2,14 +2,16 @@
 # opens the site to phones on the same Wi-Fi.
 #   docker compose -f docker/irbid/compose.yml -f docker/irbid/compose.preview.yml up -d --build
 # Site: https://irbid.localhost   Emails: http://localhost:8025
-# Phones: http://<computer's IP>.nip.io:8080
+# Phones: https://<computer's IP>:8443 (or http://<IP>:8080)
 services:
   caddy:
     ports:
       - "8080:8080"
+      - "8443:8443"
+    environment:
+      LAN_IP: ${LAN_IP:-127.0.0.1}
     volumes:
       - ./Caddyfile.preview:/etc/caddy/Caddyfile:ro
-      - ./Caddyfile:/etc/caddy/Caddyfile.main:ro
 
   mailpit:
     image: axllent/mailpit:latest
