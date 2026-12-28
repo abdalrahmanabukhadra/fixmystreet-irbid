@@ -68,7 +68,10 @@ sub disambiguate_location {
     };
 }
 
-sub default_map_zoom { 4 }
+# Map::Irbid starts two levels further out than core's maps, so 6 here is
+# the same street-level view as core's 4.
+sub map_type { 'Irbid' }
+sub default_map_zoom { 6 }
 
 sub suggest_duplicates { 1 }
 

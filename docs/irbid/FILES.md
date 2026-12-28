@@ -56,6 +56,7 @@ each a small hook or fix to propose upstream.
 | `docker/irbid/preview-windows.ps1` | One-line start on Windows: downloads, builds and starts the preview, adds demo data, opens the browser |
 | **Finishing touches** | |
 | `bin/irbid/retention` | Nightly: anonymises closed/fixed reports and unused accounts after two years (core's `FixMyStreet::Script::Inactive`, run with the Irbid cobrand so the warning email is in Arabic under the site's name) |
+| `perllib/FixMyStreet/Map/Irbid.pm` | OpenStreetMap tiles with two more zoom-out levels, so the whole district fits on a phone (`MAP_TYPE: 'Irbid'`; the cobrand's `default_map_zoom` of 6 is the same street-level start as core's 4) |
 | `templates/web/irbid/footer_extra_js.html`, `web/cobrands/irbid/js.js` | Draws the area the site covers on every map (outside shaded, green edge, from `pilot_area.geojson`); gives staff multi-choice drop-downs an Arabic placeholder instead of the plugin's built-in "-- Select --" |
 | `templates/web/irbid/admin/templates/view.html` | Response templates list shows the state's name instead of its code |
 | `locale/irbid/en_irbid.py` | The few English wordings Irbid changes ("Report number" instead of "FixMyStreet ref"); `make-po` builds it into `locale/en_GB.UTF-8/LC_MESSAGES/autoIrbid.mo` |

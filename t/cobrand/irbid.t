@@ -49,7 +49,16 @@ FixMyStreet::override_config {
     MAPIT_URL => 'http://mapit.uk/',
     MAPIT_TYPES => ['ZZZ'],
     LANGUAGES => [ 'ar,Arabic,ar_JO', 'en-gb,English,en_GB' ],
+    MAP_TYPE => 'Irbid',
 }, sub {
+    FixMyStreet::Map::reload_allowed_maps();
+    subtest 'the map zooms out to the whole district' => sub {
+        $mech->get_ok('/around?latitude=32.556&longitude=35.85');
+        $mech->content_contains('data-numZoomLevels=9', 'nine zoom levels');
+        $mech->content_contains('data-zoomOffset=11', 'starting two levels further out than core');
+        $mech->content_contains('data-zoom=6', 'same street-level start as before');
+    };
+
     subtest 'Arabic by default, right to left' => sub {
         $mech->get_ok('/');
         $mech->content_like(qr/<html[^>]* lang="ar" dir="rtl"/);
