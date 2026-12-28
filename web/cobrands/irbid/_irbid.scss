@@ -48,6 +48,9 @@ h1, h2, h3 {
 #site-logo {
   background-image: none;
   text-indent: 0;
+  // Only as wide as the name: as a full-width block it covered the menu on
+  // wide screens, so the menu links could not be clicked.
+  display: inline-block;
   width: auto;
   height: auto;
   padding: 0.6em 0;

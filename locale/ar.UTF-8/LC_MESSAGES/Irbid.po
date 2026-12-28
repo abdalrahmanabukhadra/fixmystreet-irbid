@@ -440,6 +440,9 @@ msgstr "اضغط على الرابط في تلك الرسالة لتسجيل ا�
 msgid "Click the map or drag the pin to adjust the location"
 msgstr "اضغط على الخريطة أو اسحب العلامة لضبط الموقع"
 
+msgid "Close"
+msgstr "إغلاق"
+
 msgid "Close main navigation"
 msgstr "أغلق القائمة الرئيسية"
 

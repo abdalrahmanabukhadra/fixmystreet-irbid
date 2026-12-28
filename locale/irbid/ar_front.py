@@ -12,6 +12,10 @@
 #   [zero, one, two, few (3-10), many (11-99), other (100+)]
 
 T = {
+    # phone menu button (templates/web/base/js/translation_strings.html)
+    'Close': 'إغلاق',
+    'Close main navigation': 'إغلاق القائمة الرئيسية',
+    'Open main navigation': 'فتح القائمة الرئيسية',
     '%d characters maximum': 'الحد الأقصى %d حرفًا',
     '(covers roughly 200,000 people)': '(تغطي نحو 200,000 شخص)',
     '(no longer exists)': '(لم يعد موجودًا)',
