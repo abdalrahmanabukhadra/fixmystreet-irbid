@@ -40,7 +40,18 @@ subtest 'a failed Gaze lookup restores the locale' => sub {
 
 my $body = $mech->create_body_ok(161, 'Greater Irbid Municipality', { cobrand => 'irbid' });
 my $other = $mech->create_body_ok(161, 'Yarmouk Water Company', { cobrand => 'irbid' });
-$mech->create_contact_ok(body_id => $body->id, category => 'Potholes and road damage', email => 'roads@example.org');
+my $pothole = $mech->create_contact_ok(body_id => $body->id, category => 'Potholes and road damage', email => 'roads@example.org');
+$pothole->set_extra_fields(
+    { code => 'irbid_size', description => 'How big is it?', datatype => 'singlevaluelist',
+      required => 'true', variable => 'true',
+      values => [ { key => 'small', name => 'Small' }, { key => 'large', name => 'Large' } ] },
+);
+$pothole->update;
+$pothole->add_translation_for('category', 'ar', 'حفرة');
+# Another body's staff-only category, as in the pilot (for reassignment).
+$mech->create_contact_ok(body_id => $other->id, category => 'Drains (Yarmouk Water)', email => 'ywc@example.org', state => 'staff');
+$body->add_translation_for('name', 'ar', 'بلدية إربد الكبرى');
+$other->add_translation_for('name', 'ar', 'شركة مياه اليرموك');
 my $staff = $mech->create_user_ok('coordinator@example.org', name => 'Coordinator', from_body => $body);
 my $outsider = $mech->create_user_ok('ywc@example.org', name => 'YWC', from_body => $other);
 
@@ -75,6 +86,77 @@ FixMyStreet::override_config {
         my $res = decode_json($mech->content);
         ok $res->{id}, 'photo stored';
         is sprintf('%.3f,%.3f', $res->{lat}, $res->{lon}), '32.556,35.850', 'location read from the photo';
+    };
+
+    subtest 'quick report: no account, tapped answers, photo required' => sub {
+        # The pilot's single area (the site uses the fake MapIt).
+        my $mapit = Test::MockModule->new('FixMyStreet::MapIt');
+        $mapit->mock(call => sub {
+            my ($url) = @_;
+            return { 161 => { id => 161, name => 'Everywhere', type => 'ZZZ' } } if $url eq 'point';
+            return $mapit->original('call')->(@_);
+        });
+        $mech->log_out_ok;
+        my $file = path(__FILE__)->parent->child('irbid-gps.jpg')->stringify;
+        $mech->post('/photo/upload', Content_Type => 'form-data',
+            Content => { photo => [ $file, undef, Content_Type => 'image/jpeg' ] });
+        my $photo = decode_json($mech->content)->{id};
+
+        $mech->get_ok('/report/new?latitude=32.556&longitude=35.85');
+        $mech->content_contains('أرسل البلاغ', 'one button sends it');
+        $mech->content_contains('سجّل الدخول لمتابعة بلاغاتك', 'signing in is offered, not needed');
+        $mech->content_lacks('شركة مياه اليرموك', 'no warning about the other bodies');
+        $mech->content_lacks('id="form_title"', 'no title to type');
+
+        # The category list and its questions arrive by script; send the
+        # fields as the page would.
+        my $send = sub {
+            my %fields = @_;
+            $mech->get_ok('/report/new?latitude=32.556&longitude=35.85');
+            my $form = $mech->form_id('mapForm');
+            foreach (keys %fields) {
+                if (my $input = $form->find_input($_)) { $input->value($fields{$_}) }
+                else { $form->push_input(hidden => { name => $_, value => $fields{$_} }) }
+            }
+            $mech->click_button(name => 'report_anonymously');
+        };
+        my $json = $mech->get_ok_json('/report/new/category_extras?latitude=32.556&longitude=35.85&category=Potholes+and+road+damage');
+        like $json->{category_extra}, qr/ما حجمها؟.*كبيرة/s, 'questions in Arabic, as tap buttons';
+        like $json->{category_extra}, qr/class="irbid-choice" name="irbid_size"/, 'radio buttons, not a drop-down';
+
+        my %fields = (category => 'Potholes and road damage', irbid_size => 'large');
+        $send->(%fields);
+        $mech->content_contains('يرجى إضافة صورة للمشكلة', 'without a photo, is asked for one');
+
+        $send->(%fields, upload_fileid => $photo);
+        like $mech->uri->path, qr{^/report/confirmation/}, 'with a photo, it is sent';
+        my $report = FixMyStreet::DB->resultset('Problem')->search(undef, { order_by => { -desc => 'id' } })->first;
+        is $report->state, 'confirmed', 'on the map straight away';
+        ok $report->anonymous, 'anonymous';
+        is $report->title, 'حفرة', 'title is the category';
+        is $report->detail, 'ما حجمها؟ كبيرة', 'description is the answers';
+        is $report->bodies_str, $body->id, 'sent to the municipality';
+        ok !$report->bodies_missing, 'not marked as missing the other bodies';
+        ok !$cobrand->photo_approved($report), 'its photo still waits for staff';
+        $report->delete;
+    };
+
+    subtest 'category body names are translated with the right body' => sub {
+        # Core joined each category's body translation on the category's own
+        # id (FixMyStreet::DB::Result::Contact, translation_body).
+        # (a new category, so its id is not also its body's id)
+        my $extra = $mech->create_contact_ok(body_id => $body->id, category => 'Name check', email => 'n@example.org');
+        my $c = Test::MockObject->new->mock(user_exists => sub { 0 });
+        FixMyStreet::DB->schema->lang('ar');
+        my @contacts = FixMyStreet::DB->resultset('Contact')->for_new_reports($c,
+            { $body->id => $body, $other->id => $other })->all;
+        is $_->body->name, 'بلدية إربد الكبرى', $_->category foreach @contacts;
+        is scalar @contacts, 2, 'both resident categories checked';
+        $extra->delete;
+        my $mapit = Test::MockModule->new('FixMyStreet::MapIt');
+        $mapit->mock(call => sub { { 161 => { id => 161, name => 'Everywhere', type => 'ZZZ' } } });
+        my $json = $mech->get_ok_json('/report/new/category_extras?latitude=32.556&longitude=35.85&category=Potholes+and+road+damage');
+        is_deeply $json->{bodies}, [ 'بلدية إربد الكبرى' ];
     };
 
     subtest '/reports goes to the municipality' => sub {
@@ -368,7 +450,8 @@ FixMyStreet::override_config {
         is $waste->{overdue}, 2, 'open for 20 days against 48 hours';
         is $s->{channels}{phone}, 1, 'phone report';
         my %bodies = map { $_->{name} => $_->{received} } @{ $s->{bodies} };
-        is $bodies{'Yarmouk Water Company'}, 1, 'report with another body included';
+        # (named in the language of the last page loaded)
+        is $bodies{'Yarmouk Water Company'} // $bodies{'شركة مياه اليرموك'}, 1, 'report with another body included';
 
         $mech->log_in_ok($outsider->email);
         $mech->get('/admin/performance');

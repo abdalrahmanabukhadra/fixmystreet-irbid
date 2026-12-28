@@ -77,6 +77,10 @@ pulling from upstream (`git diff upstream/master -- templates/web/base/<file>`):
 - `templates/web/base/report/_support.html` (core's staff-only "supporters" count, off by default; Irbid's lets signed-in residents add themselves, using the same `interest_count`)
 - `templates/web/base/admin/templates/view.html` (state name instead of code)
 - `templates/web/base/report/new/extra_name.html` (UK title field in core; Irbid's has the phone/in-person choice instead)
+- `templates/web/base/report/form/user.html` (the last step: one "Send the report" button for people without an account, and "Sign in to follow your reports" under it; core's for signed-in people and updates)
+- `templates/web/base/report/new/category_extras_fields.html` (the category questions as large tap buttons, with their wording translated; core shows a drop-down)
+- `templates/web/base/report/new/form_title.html` (no title box: the title is the category)
+- New, in hooks core already offers: `report/new/after_title.html` and `after_detail.html` (hide the description box, which is filled in from the answers), `after_photo.html` (photo needed notice), `_category_extras_header.html`
 - Email: `submit`, `signature.txt`, `alert-problem-area`, `alert-problem-council`, `questionnaire`, and the
   Arabic copies in `templates/email/irbid/ar/` of the resident emails
 
@@ -114,4 +118,5 @@ stay in this fork.
 | `perllib/FixMyStreet/Roles/DB/PhotoSet.pm` | New cobrand hook `photo_cacheable` | Photos are cached to `web/photo/`, which the web server serves as plain files: without this, a photo staff had viewed became public before approval. |
 | `templates/web/base/dashboard/index.html` | Category names shown with `category_display` (translated); "Area:" wrapped in `loc()` | The summary table listed categories by their stored (English) name, and "Area:" was hard-coded English. |
 | `templates/web/base/around/postcode_form.html` | "Or start a report with a photo" wrapped in `loc()` | Hard-coded English. |
+| `perllib/FixMyStreet/DB/Result/Contact.pm` | `translation_body` joins on the category's `body_id`, not its own `id` | The body name shown with each category ("These will be sent to …") was looked up with the category's id, so another body's translated name appeared (the pothole category said it went to Public Works). Any multi-language site with translated body names is affected. Test in `t/cobrand/irbid.t`. |
 | `perllib/FixMyStreet/DB/Result/Problem.pm` | `meta_line` calls a new cobrand hook `change_service_text` (like the existing `change_category_text`) | The line under a report's title showed "Reported via desktop" or "via phone" with the raw, untranslated `service` value. Irbid shows the channel only for phone and in-person reports, in words. |

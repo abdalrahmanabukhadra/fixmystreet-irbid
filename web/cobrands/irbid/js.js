@@ -75,3 +75,24 @@
         });
     });
 })();
+
+// Residents must add a photo (the server checks too): on the photo step,
+// Continue waits until one has been added. Staff pages have no notice.
+window.jQuery && jQuery(function($) {
+    var $needed = $('.js-irbid-photo-needed');
+    if (!$needed.length) { return; }
+    var $page = $needed.closest('.js-reporting-page');
+    // Core toggles the "(optional)" mark on every category change; the class
+    // hides it for good (_irbid.scss).
+    $page.addClass('irbid-photo-page');
+    $page.on('click', '.js-reporting-page--next', function(e) {
+        if ($('#problem_form input[name="upload_fileid"]').val()) {
+            $needed.prop('hidden', true);
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        $needed.prop('hidden', false);
+        $needed[0].scrollIntoView({ block: 'center' });
+    });
+});

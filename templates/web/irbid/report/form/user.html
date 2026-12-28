@@ -1,0 +1,27 @@
+<!-- report/form/user.html (Irbid) -->
+[%# Irbid: signing in is optional. One big button sends the report without an
+    account (core's report_anonymously); under it, people who want to follow
+    their reports can sign in or give their email (core's next step). Signed-in
+    people continue to core's step that shows their name. %]
+
+[% PROCESS 'auth/form_extra.html' %]
+
+[% IF type == 'report' AND NOT c.user_exists %]
+<div class="form-section-preview form-section-preview--next">
+    <button name="report_anonymously" value="yes" class="btn btn--primary btn--block btn--final irbid-send js-new-report-submit" data-disable>[% loc('Send the report') %]</button>
+    <p class="irbid-send__note">[% loc('No account needed. Your name and contact details are not taken.') %]</p>
+    <p class="irbid-or"><span>[% loc('or') %]</span></p>
+    <button type="button" class="btn btn--block hidden-nojs js-reporting-page--next">[% loc('Sign in to follow your reports') %]</button>
+    <p class="irbid-send__note">[% loc('We will tell you when the problem is fixed, and you can see all your reports in one place.') %]</p>
+</div>
+[% ELSE %]
+[%# As core, without social sign-in (which Irbid does not use). %]
+<div class="[% IF type != 'report' %]js-new-report-user-hidden[% END %] form-section-preview form-section-preview--next hidden-nojs">
+    <h2 class="form-section-heading form-section-heading--private hidden-nojs">
+        [% loc('Next:') %] [% loc('Tell us about you') %]
+    </h2>
+    <button type="button" class="btn btn--block hidden-nojs js-reporting-page--next[% IF type != 'report' %] js-new-report-user-show[% END %]">[% loc('Continue') %]</button>
+</div>
+[% END %]
+
+<!-- /report/form/user.html -->

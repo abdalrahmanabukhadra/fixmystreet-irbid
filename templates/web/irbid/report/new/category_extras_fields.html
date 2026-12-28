@@ -1,0 +1,28 @@
+[%# Irbid: the category's questions as large tap buttons, with their wording
+    translated (it is stored in English; see bin/irbid/seed). Lists of answers
+    that core shows as a drop-down are buttons here too. %]
+[%- FOR meta IN metas %]
+  [%- meta_name = meta.code -%]
+  [%- x_meta_name = 'x' _ meta.code -%]
+  [%- field_id = cat_prefix _ 'form_' _ meta_name -%]
+  [% IF c.cobrand.category_extra_hidden(meta) AND NOT show_hidden %]
+    <input type="hidden" value="[% report_meta.$x_meta_name.value | html %]" name="[% cat_prefix %][% meta_name %]" id="[% field_id %]">
+  [% ELSIF meta.variable == 'false' %]
+    [% IF NOT hide_notices %]<p>[% loc(meta.description OR meta.code) | safe %]</p>[% END %]
+  [% ELSIF meta.item('values').size %]
+    [% multi = meta.datatype == 'multivaluelist' %]
+    <fieldset class="irbid-choices">
+      <legend>[% loc(meta.description OR meta.code) %]</legend>
+      [% IF field_errors.$x_meta_name %]<p class="form-error">[% field_errors.$x_meta_name %]</p>[% END %]
+      [% FOR option IN meta.values %]
+        [% picked = multi ? report_meta.$x_meta_name.value.grep('^' _ option.key _ '$').size : option.key == report_meta.$x_meta_name.value %]
+        <input type="[% multi ? 'checkbox' : 'radio' %]" class="irbid-choice" name="[% cat_prefix %][% meta_name %]" id="[% field_id %]_[% option.key %]" value="[% option.key | html %]"[% ' required data-msg-required="' _ loc('Please pick an answer.') _ '"' IF meta.required == 'true' AND NOT multi %][% ' checked' IF picked %]>
+        <label class="irbid-choice__label" for="[% field_id %]_[% option.key %]">[% loc(option.name) %]</label>
+      [% END %]
+    </fieldset>
+  [% ELSE %]
+    <label for="[% field_id %]">[% loc(meta.description OR meta.code) %]</label>
+    [% IF field_errors.$x_meta_name %]<p class="form-error">[% field_errors.$x_meta_name %]</p>[% END %]
+    <input class="form-control" type="[% meta.datatype == 'datetime' ? 'datetime-local' : (meta.fieldtype OR 'text') %]" value="[% report_meta.$x_meta_name.value | html %]" name="[% cat_prefix %][% meta_name %]" id="[% field_id %]"[% ' required' IF meta.required == 'true' %]>
+  [% END %]
+[%- END %]

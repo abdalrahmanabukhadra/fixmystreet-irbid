@@ -84,13 +84,13 @@ foreach my $key (qw(gim ywc pwd jsc)) {
 
 my @CATEGORIES = (
     { body => 'gim', key => 'pothole', state => 'confirmed', sla => 168,
-      en => 'Potholes and road damage', ar => 'حفر وتلف الطرق',
+      en => 'Potholes and road damage', ar => 'حفرة',
       email => 'roads@gim.irbid.example' },
     { body => 'gim', key => 'drain', state => 'confirmed', sla => 72,
-      en => 'Blocked or broken rainwater drains', ar => 'مصارف مياه الأمطار',
+      en => 'Blocked or broken rainwater drains', ar => 'مصارف',
       email => 'drains@gim.irbid.example' },
     { body => 'gim', key => 'waste', state => 'confirmed', sla => 48,
-      en => 'Waste piles / missed collection', ar => 'تجمع النفايات',
+      en => 'Waste piles / missed collection', ar => 'نفايات',
       email => 'cleaning@gim.irbid.example' },
     { body => 'pwd', key => 'pothole', state => 'staff', sla => 168,
       en => 'Potholes and road damage (Public Works)', ar => 'حفر وتلف الطرق (الأشغال العامة)',
@@ -101,6 +101,44 @@ my @CATEGORIES = (
     { body => 'jsc', key => 'waste', state => 'staff', sla => 48,
       en => 'Waste piles / missed collection (Joint Services Council)', ar => 'تجمع النفايات (مجلس الخدمات المشتركة)',
       email => 'waste@jsc.irbid.example' },
+);
+
+# Residents answer these by tapping instead of typing; the report's title
+# and description are made from the category and the answers
+# (FixMyStreet::Cobrand::Irbid::report_check_for_errors). The wording is in
+# English here and translated in locale/irbid/ar_irbid.py. Only set when a
+# category has no questions yet, so changes made in the admin are kept.
+sub question {
+    my ($code, $text, @answers) = @_;
+    return { code => $code, description => $text, datatype => 'singlevaluelist',
+        required => 'true', variable => 'true',
+        values => [ map { { key => $_->[0], name => $_->[1] } } @answers ] };
+}
+my @YES_NO = ([ 'yes', 'Yes' ], [ 'no', 'No' ]);
+my %QUESTIONS = (
+    pothole => [
+        question('irbid_size', 'How big is it?',
+            [ 'small', 'Small' ], [ 'medium', 'Medium' ], [ 'large', 'Large' ]),
+        question('irbid_where', 'Where is it?',
+            [ 'middle', 'Middle of the road' ], [ 'edge', 'Edge of the road' ], [ 'pavement', 'Pavement' ]),
+        question('irbid_danger', 'Is it dangerous for cars or people?', @YES_NO),
+    ],
+    waste => [
+        question('irbid_waste_type', 'What kind of waste?',
+            [ 'household', 'Household rubbish' ], [ 'rubble', 'Building rubble' ],
+            [ 'furniture', 'Furniture or large items' ], [ 'other', 'Other' ]),
+        question('irbid_amount', 'How much?',
+            [ 'little', 'A little' ], [ 'lot', 'A lot' ], [ 'blocking', 'Blocking the road or pavement' ]),
+        question('irbid_bin', 'What about the bin?',
+            [ 'full', 'It is full' ], [ 'broken', 'It is broken' ], [ 'missing', 'It is missing' ],
+            [ 'none', 'There is no bin here' ]),
+    ],
+    drain => [
+        question('irbid_drain_problem', 'What is the problem?',
+            [ 'blocked', 'Blocked' ], [ 'cover', 'Cover broken or missing' ],
+            [ 'standing', 'Standing water' ], [ 'smell', 'Bad smell' ]),
+        question('irbid_flooding', 'Is there water on the road?', @YES_NO),
+    ],
 );
 
 my %contact;
@@ -118,6 +156,10 @@ foreach my $c (@CATEGORIES) {
     $contact->set_extra_metadata(irbid_sla_hours => $c->{sla})
         unless $contact->get_extra_metadata('irbid_sla_hours');
     $contact->set_extra_metadata(irbid_category_key => $c->{key});
+    if ($c->{state} eq 'confirmed') {
+        $contact->set_extra_fields(@{ $QUESTIONS{$c->{key}} })
+            unless @{ $contact->get_extra_fields };
+    }
     $contact->in_storage ? $contact->update : $contact->insert;
     $contact->add_translation_for('category', 'ar', $c->{ar});
     $contact{"$c->{body}:$c->{key}"} = $contact;

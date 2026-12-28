@@ -236,6 +236,12 @@ msgstr "<strong>لا</strong>، سأؤكد تحديثي عبر البريد ال
 msgid "<u>Take or choose existing photo</u>"
 msgstr "<u>التقط صورة أو اختر صورة موجودة</u>"
 
+msgid "A little"
+msgstr "قليلة"
+
+msgid "A lot"
+msgstr "كثيرة"
+
 msgid "A service ID (Open311 or similar)."
 msgstr "معرّف خدمة (Open311 أو ما يشبهه)."
 
@@ -358,17 +364,29 @@ msgstr "العودة إلى كل البلاغات"
 msgid "Background Colour"
 msgstr "لون الخلفية"
 
+msgid "Bad smell"
+msgstr "رائحة كريهة"
+
 msgid "Ban user"
 msgstr "حظر المستخدم"
 
 msgid "Behaviour"
 msgstr "السلوك"
 
+msgid "Blocked"
+msgstr "مسدود"
+
+msgid "Blocking the road or pavement"
+msgstr "تسد الطريق أو الرصيف"
+
 msgid "Body"
 msgstr "الجهة"
 
 msgid "Browse or drag files here to upload"
 msgstr "اختر صورة أو اسحبها إلى هنا"
+
+msgid "Building rubble"
+msgstr "ردم ومخلفات بناء"
 
 msgid "By category"
 msgstr "حسب الفئة"
@@ -452,6 +470,9 @@ msgstr "رقم المرجع لدى الجهة:&nbsp;%s"
 
 msgid "Council:"
 msgstr "الجهة:"
+
+msgid "Cover broken or missing"
+msgstr "الغطاء مكسور أو مفقود"
 
 msgid "Create message"
 msgstr "أنشئ رسالة"
@@ -576,6 +597,9 @@ msgstr "قائمة منسدلة"
 
 msgid "Duplicate of"
 msgstr "مكرر للبلاغ"
+
+msgid "Edge of the road"
+msgstr "طرف الطريق"
 
 msgid "Edit report category"
 msgstr "عدل تصنيف البلاغ"
@@ -707,6 +731,9 @@ msgstr "من"
 msgid "Frontend staff access only to users assigned to this category"
 msgstr "أدوات الموظفين في الواجهة متاحة فقط للمستخدمين المسندين إلى هذه الفئة"
 
+msgid "Furniture or large items"
+msgstr "أثاث أو قطع كبيرة"
+
 msgid "General Enquiry"
 msgstr "استفسار عام"
 
@@ -768,8 +795,17 @@ msgstr "الساعات حتى أول استجابة"
 msgid "Hours to fix"
 msgstr "الساعات حتى الإصلاح"
 
+msgid "Household rubbish"
+msgstr "نفايات منزلية"
+
+msgid "How big is it?"
+msgstr "ما حجمها؟"
+
 msgid "How it was reported"
 msgstr "طريقة الإبلاغ"
+
+msgid "How much?"
+msgstr "ما كميتها؟"
 
 msgid "How reports came in"
 msgstr "كيف وصلت البلاغات"
@@ -846,8 +882,23 @@ msgstr "لواء قصبة إربد"
 msgid "Is a litter category for the purposes of receiving reports on National Highways roads"
 msgstr "فئة نفايات لاستقبال البلاغات على الطرق الوطنية"
 
+msgid "Is it dangerous for cars or people?"
+msgstr "هل هي خطرة على السيارات أو المشاة؟"
+
+msgid "Is there water on the road?"
+msgstr "هل توجد مياه على الطريق؟"
+
+msgid "It is broken"
+msgstr "مكسورة"
+
 msgid "It is free software under the GNU Affero General Public License: <a href=\"https://github.com/abdalrahmanabukhadra/fixmystreet-irbid\">get the source code</a>."
 msgstr "وهو برنامج حر مرخّص بموجب رخصة غنو أفيرو العامة: <a href=\"https://github.com/abdalrahmanabukhadra/fixmystreet-irbid\">احصل على الشيفرة المصدرية</a>."
+
+msgid "It is full"
+msgstr "ممتلئة"
+
+msgid "It is missing"
+msgstr "غير موجودة في مكانها"
 
 msgid "It looks like you’re not connected to the internet right now. Don’t worry, you can start a report below, save it as a draft and finish it when you’re connected to the internet again. You can create multiple draft reports if you need to report more than one problem."
 msgstr "يبدو أنك غير متصل بالإنترنت الآن. لا بأس، يمكنك بدء بلاغ أدناه وحفظه كمسودة وإكماله عند عودة الاتصال. ويمكنك إنشاء أكثر من مسودة إذا أردت الإبلاغ عن أكثر من مشكلة."
@@ -857,6 +908,9 @@ msgstr "البلاغ في طريقه إلى الجهة المختصة الآن."
 
 msgid "Label"
 msgstr "العنوان"
+
+msgid "Large"
+msgstr "كبيرة"
 
 msgid "Last 30 days"
 msgstr "آخر 30 يومًا"
@@ -902,11 +956,17 @@ msgstr "علّم كمتجاوز"
 msgid "Mark private reports"
 msgstr "تعليم البلاغات كخاصة"
 
+msgid "Medium"
+msgstr "متوسطة"
+
 msgid "Menu"
 msgstr "القائمة"
 
 msgid "Message to show when form is disabled (HTML permitted)"
 msgstr "الرسالة التي تظهر عند تعطيل النموذج (يُسمح بـ HTML)"
+
+msgid "Middle of the road"
+msgstr "وسط الطريق"
 
 msgid "Moderate this update"
 msgstr "تعديل هذا التحديث"
@@ -966,8 +1026,14 @@ msgstr "بلاغات جديدة"
 msgid "New updates on report <a href=\"%s\">%s</a>"
 msgstr "تحديثات جديدة على البلاغ <a href=\"%s\">%s</a>"
 
+msgid "No"
+msgstr "لا"
+
 msgid "No Group"
 msgstr "بلا مجموعة"
+
+msgid "No account needed. Your name and contact details are not taken."
+msgstr "لا حاجة إلى حساب، ولا نطلب اسمك أو أي وسيلة تواصل."
 
 msgid "No council selected"
 msgstr "لم تُحدَّد جهة"
@@ -1047,6 +1113,9 @@ msgstr "أو ابدأ البلاغ بصورة"
 msgid "Or subscribe by RSS"
 msgstr "أو اشترك عبر RSS"
 
+msgid "Other"
+msgstr "غير ذلك"
+
 msgid "Out of hours"
 msgstr "خارج ساعات الدوام"
 
@@ -1067,6 +1136,9 @@ msgstr "أُلغي تغيير كلمة المرور."
 
 msgid "Password expired"
 msgstr "انتهت صلاحية كلمة المرور"
+
+msgid "Pavement"
+msgstr "الرصيف"
 
 msgid "Performance"
 msgstr "الأداء"
@@ -1142,6 +1214,9 @@ msgstr "اختر المنطقة"
 msgid "Please <a href=\"#%s\">check their changes</a> and resolve any differences."
 msgstr "يرجى <a href=\"#%s\">مراجعة تعديلاتهم</a> وحل أي اختلافات."
 
+msgid "Please add a photo of the problem."
+msgstr "يرجى إضافة صورة للمشكلة."
+
 msgid "Please add an “after” photo showing the fix before marking the report fixed."
 msgstr "أضف صورة «بعد الإصلاح» تُظهر المعالجة قبل تحويل البلاغ إلى «تم الإصلاح»."
 
@@ -1184,6 +1259,9 @@ msgstr "يرجى ملاحظة أن بلاغك <strong>لم يتم إرساله �
 
 msgid "Please note your report has <strong>not yet been sent</strong>. Choose a category and add further information below, then submit."
 msgstr "الرجاء ملاحظة أن البلاغ <strong>لم يتم إرساله</strong>. اختر فئة وأضف مزيدًا من المعلومات بالأسفل، ثم قدّم البلاغ."
+
+msgid "Please pick an answer."
+msgstr "يرجى اختيار إجابة."
 
 msgid "Please pick your update preference"
 msgstr "يرجى اختيار طريقة استلام التحديثات"
@@ -1542,6 +1620,9 @@ msgstr "أرسل رسالة تسجيل الدخول"
 msgid "Send state:"
 msgstr "حالة الإرسال:"
 
+msgid "Send the report"
+msgstr "أرسل البلاغ"
+
 #, c-format
 msgid "Sending a confirmation text failed: \"%s\""
 msgstr "فشل إرسال رسالة التأكيد النصية: \"%s\""
@@ -1573,6 +1654,9 @@ msgstr "عرض البلاغات في منطقتك"
 msgid "Sign in by email or text, providing a new password. When you click the link in your email or enter the SMS authentication code, your password will be updated."
 msgstr "سجّل الدخول بالبريد الإلكتروني أو برسالة نصية مع إدخال كلمة مرور جديدة. عند الضغط على الرابط في بريدك أو إدخال رمز الرسالة النصية، ستُحدَّث كلمة المرور."
 
+msgid "Sign in to follow your reports"
+msgstr "سجّل الدخول لمتابعة بلاغاتك"
+
 msgid "Site message"
 msgstr "رسالة الموقع"
 
@@ -1590,6 +1674,9 @@ msgstr "انتقل إلى المحتوى الرئيسي"
 
 msgid "Skipped"
 msgstr "متجاوز"
+
+msgid "Small"
+msgstr "صغيرة"
 
 msgid ""
 "Some endpoints require an <strong>API key</strong> to indicate that the reports are being\n"
@@ -1625,6 +1712,9 @@ msgstr "للموظفين فقط"
 
 msgid "Staging site"
 msgstr "موقع تجريبي"
+
+msgid "Standing water"
+msgstr "تجمّع مياه"
 
 msgid "Start a new offline report"
 msgstr "ابدأ بلاغًا جديدًا دون اتصال"
@@ -1684,6 +1774,9 @@ msgstr "ملخص البلاغات"
 
 msgid "Superuser"
 msgstr "مشرف عام"
+
+msgid "Tap the answers that fit. No need to type anything."
+msgstr "اختر الإجابات المناسبة بلمسة، دون أي كتابة."
 
 msgid "Template email response:"
 msgstr "نص الرد في البريد الإلكتروني:"
@@ -1813,6 +1906,9 @@ msgstr "يوجد قالب آخر بهذا العنوان."
 
 msgid "There is already an auto-response template for this category/state."
 msgstr "يوجد قالب رد تلقائي لهذه الفئة/الحالة."
+
+msgid "There is no bin here"
+msgstr "لا توجد حاوية هنا"
 
 msgid "There must be template text if there is alternative email text."
 msgstr "يجب إدخال نص القالب إذا أُدخل نص بديل للبريد الإلكتروني."
@@ -2133,6 +2229,9 @@ msgstr "نرسله إلى الجهة المختصة نيابةً عنك"
 msgid "We show up to ten matches, please try a different search if yours is not here."
 msgstr "نعرض حتى عشر نتائج؛ إن لم تجد ما تبحث عنه جرّب بحثًا آخر."
 
+msgid "We will tell you when the problem is fixed, and you can see all your reports in one place."
+msgstr "نُعلمك عند إصلاح المشكلة، وتجد كل بلاغاتك في مكان واحد."
+
 #, c-format
 msgid "We won’t use your email for anything beyond sending you alerts within this area. You can find more information in our <a href=\"%s\">privacy policy</a>."
 msgstr "لن نستخدم بريدك إلا لإرسال تنبيهات هذه المنطقة. لمزيد من المعلومات اطّلع على <a href=\"%s\">سياسة الخصوصية</a>."
@@ -2143,8 +2242,20 @@ msgstr "أبلغنا الجهة المختصة بهذه المشكلات الق�
 msgid "We’ve detected the location from your photo. Please check the position is correct on the map."
 msgstr "حدّدنا الموقع تلقائيًا. تأكد أن الدبوس في المكان الصحيح على الخريطة."
 
+msgid "What about the bin?"
+msgstr "ما وضع الحاوية؟"
+
+msgid "What is the problem?"
+msgstr "ما المشكلة؟"
+
+msgid "What kind of waste?"
+msgstr "ما نوع النفايات؟"
+
 msgid "When sent:"
 msgstr "وقت الإرسال:"
+
+msgid "Where is it?"
+msgstr "أين هي؟"
 
 msgid "Where reports are now"
 msgstr "أين البلاغات الآن"
@@ -2157,6 +2268,9 @@ msgstr "هذا البلاغ مكرر لأي بلاغ؟"
 
 msgid "Would you like us to notify you when this problem is updated or fixed?"
 msgstr "هل تريد أن نبلغك عند تحديث هذه المشكلة أو إصلاحها؟"
+
+msgid "Yes"
+msgstr "نعم"
 
 msgid "You are complaining that this problem report was unnecessarily moderated:"
 msgstr "أنت تشتكي من أن بلاغ هذه المشكلة تم تعديله بواسطة الإشراف دون ضرورة لذلك:"

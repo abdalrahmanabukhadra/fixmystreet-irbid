@@ -23,8 +23,12 @@ upstream can still be merged. It is free software under the
   Built for phones: small pages, large tap targets.
 * Start from a photo: take a picture on the phone and the report opens at
   the photo's location (or the phone's, for a photo just taken).
-* Report in three steps: place a pin, choose the type, describe it and add
-  photos. Pins outside Irbid Qasabah District are refused with an explanation.
+* Quick reporting, no typing and no account: pick the type (pothole, waste,
+  drains), tap two or three answers, add a photo, press Send. The title and
+  description are made from the answers. Signing in is optional, for people
+  who want updates and a list of their reports. Reports without an account
+  go on the map at once; their photos wait for staff approval.
+* Pins outside Irbid Qasabah District are refused with an explanation.
 * Three types of problem: potholes and road damage, rainwater drains, and
   waste piles or missed collection.
 * Email updates when the report changes; an "is it fixed?" email after it is

@@ -25,6 +25,7 @@ use JSON::MaybeXS;
 use Scalar::Util qw(blessed);
 use DateTime::Format::Pg;
 use Path::Tiny;
+use URI;
 use FixMyStreet;
 
 sub site_key { 'irbid' }
@@ -341,6 +342,81 @@ sub report_inspect_check_for_errors {
 # instead asks the reporter as soon as staff mark it fixed
 # (FixMyStreet::Script::Irbid, run by bin/irbid/workflow).
 sub send_questionnaire { 0 }
+
+=head2 Quick reporting
+
+Residents do not need an account: the last step has one big "Send" button
+(core's C<report_anonymously> button) and, under it, a link to sign in for
+those who want to follow their reports. Reports sent without an account go
+straight on the map; their photos still wait for staff approval.
+
+Nobody types: the resident picks a category and answers its questions by
+tapping (the questions are the categories' extra fields, set up by
+F<bin/irbid/seed> and editable in the admin). The title is the category's
+name and the description lists the answers, so staff and emails read as
+before.
+
+Residents must add a photo. Staff do not, as they often enter reports taken
+by phone (core's per-category C<photo_required> would stop them too).
+
+=cut
+
+sub allow_anonymous_reports { 'button' }
+
+sub anonymous_account {
+    my $self = shift;
+    my $host = URI->new($self->base_url)->host;
+    return { email => "anonymous\@$host", name => 'مقيم (دون حساب)' };
+}
+
+# The other three bodies only get reports that staff move to them (their
+# categories are staff-only), so residents report to the municipality alone;
+# otherwise core warns residents that those bodies' contact details are
+# missing, and marks every report as not sent to them.
+sub munge_report_new_bodies {
+    my ($self, $bodies) = @_;
+    my $c = $self->{c};
+    return if $c->user_exists && $c->user->from_body;
+    my $gim = $self->body or return;
+    return unless $bodies->{$gim->id};
+    %$bodies = ( $gim->id => $bodies->{$gim->id} );
+}
+
+sub report_check_for_errors {
+    my ($self, $c) = @_;
+    $self->fill_in_title_and_detail($c);
+    my %errors = $self->SUPER::report_check_for_errors($c);
+    $errors{photo} = _('Please add a photo of the problem.')
+        if $self->photo_needed($c) && !$c->stash->{upload_fileid};
+    return %errors;
+}
+
+sub photo_needed {
+    my ($self, $c) = @_;
+    return !($c->user_exists && $c->user->from_body);
+}
+
+sub fill_in_title_and_detail {
+    my ($self, $c) = @_;
+    my $report = $c->stash->{report};
+    return unless $report->category;
+    unless (length($report->title // '')) {
+        # The report has no body yet, so find its category among the page's.
+        my ($contact) = grep { $_->category eq $report->category } @{ $c->stash->{contacts} || [] };
+        $report->title($contact ? $contact->category_display : $report->category);
+    }
+    return if length($report->detail // '');
+
+    my %answer = map { $_->{name} => $_->{value} } @{ $report->get_extra_fields };
+    my @lines;
+    foreach my $q (@{ $c->stash->{category_extras}{$report->category} || [] }) {
+        my $value = $answer{$q->{code}};
+        next unless defined $value && length $value;
+        my ($picked) = grep { $_->{key} eq $value } @{ $q->{values} || [] };
+        push @lines, _($q->{description}) . ' ' . _($picked ? $picked->{name} : $value);
+    }
+    $report->detail(@lines ? join("\n", @lines) : $report->title);
+}
 
 =head2 Reports made for someone else
 

@@ -1,0 +1,13 @@
+[%# Irbid: residents must add a photo (FixMyStreet::Cobrand::Irbid::photo_needed);
+    js.js keeps the step's Continue button from moving on without one. %]
+[% IF c.cobrand.photo_needed(c) %]
+<p class="irbid-photo-needed js-irbid-photo-needed" hidden>[% loc('Please add a photo of the problem.') %]</p>
+[% END %]
+<div class="description_tips" id="js-photo-tips" aria-label="[% loc('Tips for perfect photos') %]">
+    <ul class="do">
+        <li>[% loc('For best results include a close-up and a wide shot') %]</li>
+    </ul>
+    <ul class="dont">
+        <li id="js-photo-tips-avoid-personal-info">[% loc('Avoid personal information and vehicle number plates') %]</li>
+    </ul>
+</div>

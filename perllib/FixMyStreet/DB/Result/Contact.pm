@@ -115,7 +115,7 @@ __PACKAGE__->might_have(
     my $args = shift;
     my $lang = $args->{self_resultsource}->schema->lang;
     return {
-        "$args->{foreign_alias}.object_id" => { -ident => "$args->{self_alias}.id" },
+        "$args->{foreign_alias}.object_id" => { -ident => "$args->{self_alias}.body_id" },
         "$args->{foreign_alias}.tbl" => 'body',
         "$args->{foreign_alias}.col" => 'name',
         "$args->{foreign_alias}.lang" => $lang,
