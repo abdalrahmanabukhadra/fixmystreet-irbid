@@ -312,6 +312,75 @@ sub report_new_munge_after_insert {
     $self->follow_by_email($report);
 }
 
+=head2 Emergency mode
+
+A supervisor (or an admin) switches it on at C</admin/emergency>
+(FixMyStreet::App::Controller::Admin::Emergency), with a short message in
+Arabic and English. While it is on:
+
+=over
+
+=item * every page shows the message, a reminder to call 911 if a life is in
+danger, and a link to C</emergency>, a very light page listing the open
+emergency reports (FixMyStreet::App::Controller::Emergency);
+
+=item * the emergency categories (contacts with the C<irbid_emergency> extra
+metadata, made by bin/irbid/seed) come first in the list on the report
+form, and a photo is optional for them.
+
+=back
+
+While it is off, residents are not offered those categories (staff still
+see them). The state is kept in the municipality body's C<irbid_emergency>
+extra metadata: C<{ on, message_ar, message_en, by, since }>.
+
+=cut
+
+sub emergency {
+    my $self = shift;
+    my $body = $self->body or return;
+    my $e = $body->get_extra_metadata('irbid_emergency') or return;
+    return $e->{on} ? $e : undef;
+}
+
+sub emergency_message {
+    my $self = shift;
+    my $e = $self->emergency or return;
+    my $lang = $self->{c} && $self->{c}->stash->{lang_code} || 'ar';
+    return $lang eq 'ar' ? ($e->{message_ar} || $e->{message_en}) : ($e->{message_en} || $e->{message_ar});
+}
+
+sub emergency_categories {
+    my $self = shift;
+    return $self->{irbid_emergency_categories} ||= do {
+        my $body = $self->body;
+        $body ? [ map { $_->category } grep { $_->get_extra_metadata('irbid_emergency') }
+            $body->contacts->search({ state => 'confirmed' })->all ] : [];
+    };
+}
+
+sub munge_report_new_category_list {
+    my ($self, $options, $contacts, $extras) = @_;
+    my $c = $self->{c};
+    my %emergency = map { $_ => 1 } @{ $self->emergency_categories };
+    return unless %emergency;
+    my $staff = $c && $c->user_exists && $c->user->from_body;
+    if (!$self->emergency && !$staff) {
+        @$options = grep { !$emergency{$_->category} } @$options;
+        @$contacts = grep { !$emergency{$_->category} } @$contacts;
+    }
+}
+
+# Core sorts the list by name; while emergency mode is on, the emergency
+# types come first.
+sub munge_mixed_category_groups {
+    my ($self, $list) = @_;
+    return unless $self->emergency;
+    my %emergency = map { $_ => 1 } @{ $self->emergency_categories };
+    my $is = sub { my $x = shift; blessed($x) && $emergency{$x->category} };
+    @$list = ((grep { $is->($_) } @$list), (grep { !$is->($_) } @$list));
+}
+
 =head2 offline_types
 
 The names of the municipality's public categories, in the page's language,
@@ -324,7 +393,8 @@ category with that name (web/cobrands/irbid/js.js).
 sub offline_types {
     my $self = shift;
     my $body = $self->body or return [];
-    my @contacts = $body->contacts->search({ state => 'confirmed' }, { order_by => 'category' })->all;
+    my @contacts = grep { !$_->get_extra_metadata('irbid_emergency') }
+        $body->contacts->search({ state => 'confirmed' }, { order_by => 'category' })->all;
     return [ map { $_->category_display } @contacts ];
 }
 
@@ -476,8 +546,10 @@ sub report_check_for_errors {
     my $follow = $self->follow_email_param($c);
     $errors{irbid_follow_email} = _('Please check your email address is correct')
         if $follow && !mySociety::EmailUtil::is_valid_email($follow);
+    my $report = $c->stash->{report};
+    my $emergency = $report && $report->category && grep { $_ eq $report->category } @{ $self->emergency_categories };
     $errors{photo} = _('Please add a photo of the problem.')
-        if $self->photo_needed($c) && !$c->stash->{upload_fileid};
+        if $self->photo_needed($c) && !$emergency && !$c->stash->{upload_fileid};
     return %errors;
 }
 
@@ -604,7 +676,21 @@ sub admin_pages {
         if $user->has_body_permission_to('moderate');
     $pages->{performance} = [ _('Performance'), 4 ]
         if $self->user_can_view_performance;
+    $pages->{emergency} = [ _('Emergency mode'), 5 ]
+        if $self->user_can_switch_emergency;
     return $pages;
+}
+
+# Supervisors of the municipality, and admins.
+sub user_can_switch_emergency {
+    my $self = shift;
+    my $c = $self->{c} or return 0;
+    return 0 unless $c->user_exists;
+    my $user = $c->user;
+    return 1 if $user->is_superuser;
+    my $body = $self->body or return 0;
+    return 0 unless $user->from_body && $user->from_body->id == $body->id;
+    return scalar grep { $_->name eq 'Supervisor' } $user->obj->roles->all;
 }
 
 =head2 Performance

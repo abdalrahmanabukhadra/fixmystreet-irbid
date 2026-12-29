@@ -1,0 +1,73 @@
+[%# Irbid: light emergency page (FixMyStreet::App::Controller::Emergency):
+    no map, no shared stylesheet or scripts, so it loads on a weak signal. ~%]
+<!DOCTYPE html>
+<html lang="[% lang_code %]" dir="[% lang_code == 'ar' ? 'rtl' : 'ltr' %]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[% loc('Emergency') %] – [% INCLUDE 'site-name.html' | trim %]</title>
+<style>
+body { font-family: Tahoma, Arial, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.5; }
+header { background: #00463c; color: #fff; padding: .6em 1em; }
+header a { color: #fff; font-weight: bold; text-decoration: none; font-size: 1.2em; }
+main { padding: 1em; max-width: 40em; margin: 0 auto; }
+.alert { background: #b3261e; color: #fff; padding: .8em 1em; border-radius: 4px; }
+.alert p { margin: .2em 0; }
+.call { font-size: 1.15em; font-weight: bold; }
+.call a { color: #fff; }
+.btn { display: block; text-align: center; background: #00463c; color: #fff; padding: .9em; border-radius: 4px; font-weight: bold; text-decoration: none; margin: 1em 0; border: 0; width: 100%; font-size: 1em; font-family: inherit; }
+.btn--light { background: #fff; color: #00463c; border: 2px solid #00463c; }
+ul { list-style: none; padding: 0; }
+li { border-bottom: 1px solid #ddd; padding: .6em 0; }
+li a { color: #00463c; font-weight: bold; }
+small { color: #555; }
+.calm { background: #e6f5c8; padding: .8em 1em; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header><a href="/">[% INCLUDE 'site-name.html' | trim %]</a></header>
+<main>
+[% IF emergency %]
+  <div class="alert" role="alert">
+    <p><strong>[% loc('Emergency') %]:</strong> [% c.cobrand.emergency_message | html %]</p>
+    <p class="call">[% loc('If someone’s life is in danger, call 911 now.') %] <a href="tel:911" dir="ltr">911</a></p>
+  </div>
+  <a class="btn" id="report-here" href="/report/new">[% loc('Report an emergency where I am') %]</a>
+[% ELSE %]
+  <p class="calm">[% loc('There is no emergency at the moment.') %] [% loc('If someone’s life is in danger, call 911 now.') %]</p>
+  <a class="btn" href="/">[% loc('Report a problem') %]</a>
+[% END %]
+
+<h1>[% loc('Emergency reports in the last 7 days') %]</h1>
+[% IF reports.size %]
+<ul>
+  [% FOR r IN reports %]
+  <li>
+    <a href="[% r.url %]">[% r.category_display | html %]</a><br>
+    <small>[% r.detail | html %]</small><br>
+    <small>[% loc('Report number') %] [% r.id %] · <bdi dir="ltr">[% r.confirmed.strftime('%Y-%m-%d %H:%M') %]</bdi>[% IF r.interest_count %] · [% tprintf(loc('supported by %d more people'), r.interest_count) %][% END %]</small>
+  </li>
+  [% END %]
+</ul>
+[% ELSE %]
+<p>[% loc('No emergency reports.') %]</p>
+[% END %]
+<a class="btn btn--light" href="/reports">[% loc('See the problems reported in the city on the map') %]</a>
+</main>
+[% IF emergency %]
+<script nonce="[% csp_nonce %]">
+// Start the report at the phone's location when it can be found quickly.
+document.getElementById('report-here').addEventListener('click', function(e) {
+    if (!navigator.geolocation) { return; }
+    e.preventDefault();
+    var go = function(q) { location.href = '/report/new' + (q || ''); };
+    var timer = setTimeout(function() { go(); }, 8000);
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        clearTimeout(timer);
+        go('?latitude=' + pos.coords.latitude.toFixed(6) + '&longitude=' + pos.coords.longitude.toFixed(6));
+    }, function() { clearTimeout(timer); go(); }, { timeout: 7000, maximumAge: 60000 });
+});
+</script>
+[% END %]
+</body>
+</html>

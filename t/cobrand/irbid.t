@@ -548,6 +548,83 @@ FixMyStreet::override_config {
         $mech->content_contains('لديك بلاغ محفوظ على هاتفك', 'continue box translated');
     };
 
+    subtest 'emergency mode' => sub {
+        my $mapit = Test::MockModule->new('FixMyStreet::MapIt');
+        $mapit->mock(call => sub {
+            my ($url) = @_;
+            return { 161 => { id => 161, name => 'Everywhere', type => 'ZZZ' } } if $url eq 'point';
+            return $mapit->original('call')->(@_);
+        });
+        my $flood = $mech->create_contact_ok(body_id => $body->id, category => 'Emergency: flooding', email => 'emergency@example.org');
+        $flood->set_extra_metadata(irbid_emergency => 1);
+        $flood->update;
+        $flood->add_translation_for('category', 'ar', 'طارئ: فيضان');
+        my $categories = sub {
+            $mech->get_ok('/report/new/ajax?latitude=32.556&longitude=35.85');
+            return decode_json($mech->content)->{category};
+        };
+        my $send = sub {
+            $mech->get_ok('/report/new?latitude=32.556&longitude=35.85');
+            my $form = $mech->form_id('mapForm');
+            my %f = (category => 'Emergency: flooding', @_);
+            foreach (keys %f) {
+                if (my $input = $form->find_input($_)) { $input->value($f{$_}) }
+                else { $form->push_input(hidden => { name => $_, value => $f{$_} }) }
+            }
+            $mech->click_button(name => 'report_anonymously');
+        };
+
+        $mech->log_out_ok;
+        unlike $categories->(), qr/طارئ: فيضان/, 'off: residents are not offered the emergency types';
+        $send->();
+        unlike $mech->uri->path, qr{^/report/confirmation/}, 'and cannot send one';
+        $mech->get_ok('/');
+        $mech->content_lacks('irbid-emergency', 'no banner');
+        $mech->get_ok('/emergency');
+        $mech->content_contains('لا توجد حالة طوارئ حالياً');
+
+        $mech->log_in_ok($staff->email);
+        $mech->get('/admin/emergency');
+        is $mech->res->code, 404, 'coordinators do not get the page';
+        my $role = FixMyStreet::DB->resultset('Role')->find_or_create({ body_id => $body->id, name => 'Supervisor', permissions => [ 'moderate' ] });
+        my $supervisor = $mech->create_user_ok('emergency-supervisor@example.org', name => 'Sup', from_body => $body);
+        $supervisor->add_to_roles($role);
+        $mech->log_in_ok($supervisor->email);
+        $mech->get_ok('/admin/emergency');
+        $mech->content_contains('طارئ: فيضان', 'lists the emergency types');
+        $mech->submit_form_ok({ with_fields => { message_ar => 'أمطار غزيرة', message_en => 'Heavy rain' }, button => 'on' });
+        $mech->content_contains('وضع الطوارئ مُفعّل');
+        ok( FixMyStreet::DB->resultset('AdminLog')->search({ action => 'emergency_on' })->count, 'logged');
+
+        $mech->log_out_ok;
+        $mech->get_ok('/');
+        $mech->content_contains('أمطار غزيرة', 'banner with the message');
+        $mech->content_contains('911');
+        like $categories->(), qr/طارئ: فيضان.*حفرة/s, 'on: emergency types come first';
+        $send->(irbid_passable => 'no');
+        like $mech->uri->path, qr{^/report/confirmation/}, 'sent without a photo';
+        my $report = FixMyStreet::DB->resultset('Problem')->search(undef, { order_by => { -desc => 'id' } })->first;
+        is $report->category, 'Emergency: flooding';
+        $mech->get_ok('/emergency');
+        $mech->content_contains('أمطار غزيرة');
+        $mech->content_contains('href="' . $report->url . '"', 'listed on the light page');
+        $mech->content_lacks('OpenLayers', 'no map on the light page');
+        $send->(category => 'Potholes and road damage', irbid_size => 'large');
+        $mech->content_contains('يرجى إضافة صورة للمشكلة', 'other types still need a photo');
+
+        $mech->log_in_ok($supervisor->email);
+        $mech->get_ok('/admin/emergency');
+        $mech->submit_form_ok({ button => 'off' });
+        $mech->content_contains('وضع الطوارئ متوقف');
+        $mech->log_out_ok;
+        $mech->get_ok('/');
+        $mech->content_lacks('أمطار غزيرة', 'banner gone');
+        $report->delete;
+        $flood->delete;
+        $body->unset_extra_metadata('irbid_emergency');
+        $body->update;
+    };
+
     subtest 'official report of unresolved problems' => sub {
         $mech->log_out_ok;
         my ($open) = $mech->create_problems_for_body(1, $body->id, 'Still open', {

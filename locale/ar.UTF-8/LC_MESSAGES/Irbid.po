@@ -400,6 +400,9 @@ msgstr "حسب الفئة"
 msgid "Calendar hours from when the report is received. Reports still open after this time are emailed to the coordinator as overdue, and escalated to supervisors later. Leave empty for no time limit."
 msgstr "ساعات متواصلة (تشمل العطل) تبدأ من وقت استلام البلاغ. البلاغات التي تبقى مفتوحة بعد انتهاء المهلة تُرسل إلى المنسق بالبريد على أنها متأخرة، ثم تُصعَّد إلى المشرفين لاحقًا. اتركه فارغًا إن لم تكن هناك مهلة."
 
+msgid "Can cars get past?"
+msgstr "هل يمكن للسيارات المرور؟"
+
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -665,6 +668,24 @@ msgstr "أرسل لي رابطًا بالبريد أو رمزًا برسالة �
 msgid "Email me updates on this report (optional)"
 msgstr "أرسل لي تحديثات هذا البلاغ بالبريد الإلكتروني (اختياري)"
 
+msgid "Emergency"
+msgstr "حالة طارئة"
+
+msgid "Emergency mode"
+msgstr "وضع الطوارئ"
+
+msgid "Emergency mode is off."
+msgstr "وضع الطوارئ متوقف."
+
+msgid "Emergency mode is on."
+msgstr "وضع الطوارئ مُفعّل."
+
+msgid "Emergency reports in the last 7 days"
+msgstr "البلاغات الطارئة في آخر 7 أيام"
+
+msgid "Emergency types"
+msgstr "أنواع البلاغات الطارئة"
+
 msgid ""
 "Enable <strong>Open311 update-sending</strong> if the endpoint will send and receive\n"
 "          updates to existing reports. If you're not sure, it probably does not, so leave this unchecked.\n"
@@ -870,6 +891,9 @@ msgstr "أؤيد البلاغ – المشكلة قائمة"
 msgid "If reporting for someone else, how did they contact you?"
 msgstr "إن كنت تقدّم البلاغ نيابة عن شخص آخر، كيف تواصل معك؟"
 
+msgid "If someone’s life is in danger, call 911 now."
+msgstr "إذا كانت حياة أحد في خطر، اتصل بالرقم 911 فوراً."
+
 msgid "If there's a user associated with the address you entered, we've sent a confirmation email."
 msgstr "إذا كان هناك مستخدم مرتبط بالعنوان الذي أدخلته، فقد أرسلنا إليه رسالة تأكيد."
 
@@ -1026,6 +1050,12 @@ msgstr "متوسطة"
 msgid "Menu"
 msgstr "القائمة"
 
+msgid "Message in Arabic"
+msgstr "الرسالة بالعربية"
+
+msgid "Message in English"
+msgstr "الرسالة بالإنجليزية"
+
 msgid "Message to show when form is disabled (HTML permitted)"
 msgstr "الرسالة التي تظهر عند تعطيل النموذج (يُسمح بـ HTML)"
 
@@ -1111,6 +1141,9 @@ msgstr "لا يوجد اتصال. أبقِ هذه الصفحة مفتوحة، و
 msgid "No council selected"
 msgstr "لم تُحدَّد جهة"
 
+msgid "No emergency reports."
+msgstr "لا توجد بلاغات طارئة."
+
 msgid "No personal details will be stored, and you will not receive updates about this report."
 msgstr "لن تُحفظ أي بيانات شخصية، ولن تصلك تحديثات عن هذا البلاغ."
 
@@ -1119,6 +1152,9 @@ msgstr "لا توجد بلاغات متأخرة."
 
 msgid "No reports to show on map, here are some nearby:"
 msgstr "لا توجد بلاغات في هذا الجزء من الخريطة، وهذه بلاغات قريبة:"
+
+msgid "No, the road is closed"
+msgstr "لا، الطريق مغلق"
 
 msgid ""
 "Normal (public) users should not be associated with any <strong>body</strong>.<br>\n"
@@ -1386,6 +1422,9 @@ msgstr[5] "يرجى إرفاق %s صورة"
 msgid "Please verify at least one of email/phone"
 msgstr "أكّد البريد الإلكتروني أو الهاتف على الأقل"
 
+msgid "Please write the message residents will see."
+msgstr "يرجى كتابة الرسالة التي سيراها السكان."
+
 msgid "Postcode or street name and area"
 msgstr "اسم الشارع والمنطقة"
 
@@ -1533,6 +1572,12 @@ msgstr "أبلغ عن مشكلة"
 msgid "Report a problem here"
 msgstr "أبلغ عن مشكلة هنا"
 
+msgid "Report an emergency or see the emergency reports"
+msgstr "أبلغ عن حالة طارئة أو شاهد البلاغات الطارئة"
+
+msgid "Report an emergency where I am"
+msgstr "أبلغ عن حالة طارئة في مكاني"
+
 msgid "Report anonymously"
 msgstr "أبلغ دون إظهار اسمك"
 
@@ -1637,6 +1682,9 @@ msgstr "أعد إرسال التحديث"
 msgid "Reset"
 msgstr "إعادة ضبط"
 
+msgid "Residents see these only while emergency mode is on. Change their names, email addresses and time limits like any other category."
+msgstr "لا يراها السكان إلا عند تفعيل وضع الطوارئ. يمكن تعديل أسمائها وعناوين بريدها ومهلها الزمنية مثل أي فئة أخرى."
+
 msgid "Restore photo"
 msgstr "استعادة الصورة"
 
@@ -1676,6 +1724,9 @@ msgstr "حفظ وإغلاق كبلاغ مكرر"
 msgid "Save draft"
 msgstr "حفظ المسودة"
 
+msgid "Save the message"
+msgstr "احفظ الرسالة"
+
 msgid "Save to this device for offline use"
 msgstr "احفظ على هذا الجهاز للاستخدام دون اتصال"
 
@@ -1696,6 +1747,9 @@ msgstr "لم يعثر البحث على أي بلاغات."
 
 msgid "See the problems reported in the city on the map"
 msgstr "شاهد مشكلات المدينة على الخريطة"
+
+msgid "See the public emergency page"
+msgstr "شاهد صفحة الطوارئ العامة"
 
 msgid "See user detail for reports created as the council"
 msgstr "عرض بيانات المستخدم للبلاغات المنشأة باسم الجهة"
@@ -1769,6 +1823,10 @@ msgstr "سجّل الدخول لمتابعة بلاغاتك"
 
 msgid "Signature"
 msgstr "التوقيع"
+
+#, c-format
+msgid "Since %s."
+msgstr "منذ %s."
 
 msgid "Site message"
 msgstr "رسالة الموقع"
@@ -1896,6 +1954,15 @@ msgstr "مشرف عام"
 
 msgid "Supporters"
 msgstr "المؤيدون"
+
+msgid "Switch emergency mode off"
+msgstr "أوقف وضع الطوارئ"
+
+msgid "Switch emergency mode on"
+msgstr "فعّل وضع الطوارئ"
+
+msgid "Switch this on during floods, storms or snow. Every page then shows your message and a reminder to call 911 if a life is in danger, residents get the emergency types first when reporting (a photo is optional for them), and a very light page lists the emergency reports."
+msgstr "فعّل هذا الوضع أثناء الفيضانات أو العواصف أو الثلوج. عندها تظهر رسالتك في كل صفحة مع تذكير بالاتصال بالرقم 911 إذا كانت حياة أحد في خطر، وتظهر أنواع البلاغات الطارئة أولاً عند الإبلاغ (والصورة اختيارية لها)، وتعرض صفحة خفيفة جداً البلاغات الطارئة."
 
 msgid "Taken from the site’s records at the time shown above. Each report can be checked online by its number or link. Names and contact details of the people who reported are not included."
 msgstr "مأخوذ من سجلات الموقع في الوقت المبيّن أعلاه. يمكن التحقق من كل بلاغ عبر الإنترنت برقمه أو رابطه. لا يتضمن التقرير أسماء مقدّمي البلاغات أو بيانات التواصل معهم."
@@ -2049,6 +2116,9 @@ msgstr "يوجد قالب رد تلقائي لهذه الفئة/الحالة."
 
 msgid "There is no bin here"
 msgstr "لا توجد حاوية هنا"
+
+msgid "There is no emergency at the moment."
+msgstr "لا توجد حالة طوارئ حالياً."
 
 msgid "There must be template text if there is alternative email text."
 msgstr "يجب إدخال نص القالب إذا أُدخل نص بديل للبريد الإلكتروني."
@@ -2436,6 +2506,9 @@ msgstr "عن أي مشكلات تريد تنبيهات؟"
 
 msgid "Which report is it a duplicate of?"
 msgstr "هذا البلاغ مكرر لأي بلاغ؟"
+
+msgid "With difficulty"
+msgstr "بصعوبة"
 
 msgid "Would you like us to notify you when this problem is updated or fixed?"
 msgstr "هل تريد أن نبلغك عند تحديث هذه المشكلة أو إصلاحها؟"

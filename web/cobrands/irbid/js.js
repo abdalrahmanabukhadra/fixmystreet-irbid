@@ -85,8 +85,11 @@ window.jQuery && jQuery(function($) {
     // Core toggles the "(optional)" mark on every category change; the class
     // hides it for good (_irbid.scss).
     $page.addClass('irbid-photo-page');
+    // A photo is optional for the emergency categories (emergency mode).
+    var optional = ($needed.data('optionalCategories') || '').split('|');
     $page.on('click', '.js-reporting-page--next', function(e) {
-        if ($('#problem_form input[name="upload_fileid"]').val()) {
+        var category = $('#form_category_fieldset input:checked').val();
+        if ($('#problem_form input[name="upload_fileid"]').val() || (category && optional.indexOf(category) > -1)) {
             $needed.prop('hidden', true);
             return;
         }

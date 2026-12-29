@@ -1,0 +1,46 @@
+[% INCLUDE 'admin/header.html' title=loc('Emergency mode') %]
+
+[% IF status_message %]<p class="form-success">[% status_message %]</p>[% END %]
+[% IF error %]<p class="form-error">[% error %]</p>[% END %]
+
+<p>[% loc('Switch this on during floods, storms or snow. Every page then shows your message and a reminder to call 911 if a life is in danger, residents get the emergency types first when reporting (a photo is optional for them), and a very light page lists the emergency reports.') %]</p>
+
+<p class="irbid-emergency-state">
+  [% IF state.on %]
+    <strong class="irbid-emergency-state--on">[% loc('Emergency mode is on.') %]</strong>
+    [% IF since %][% tprintf(loc('Since %s.'), since.strftime('%Y-%m-%d %H:%M')) %][% END %]
+  [% ELSE %]
+    <strong>[% loc('Emergency mode is off.') %]</strong>
+  [% END %]
+</p>
+
+<form method="post" action="[% c.uri_for_action('admin/emergency/index') %]">
+  <input type="hidden" name="token" value="[% csrf_token %]">
+  <p>
+    <label for="message_ar">[% loc('Message in Arabic') %]</label>
+    <input type="text" class="form-control" id="message_ar" name="message_ar" dir="rtl" lang="ar" maxlength="300"
+      value="[% (state.message_ar || 'منخفض جوي وأمطار غزيرة: تجنّب الطرق المغمورة بالمياه، وأبلغ عن الحالات الطارئة هنا.') | html %]">
+  </p>
+  <p>
+    <label for="message_en">[% loc('Message in English') %]</label>
+    <input type="text" class="form-control" id="message_en" name="message_en" dir="ltr" lang="en" maxlength="300"
+      value="[% (state.message_en || 'Storm and heavy rain: avoid flooded roads, and report emergencies here.') | html %]">
+  </p>
+  [% IF state.on %]
+    <button type="submit" name="on" value="1" class="btn">[% loc('Save the message') %]</button>
+    <button type="submit" name="off" value="1" class="btn btn--primary">[% loc('Switch emergency mode off') %]</button>
+  [% ELSE %]
+    <button type="submit" name="on" value="1" class="btn btn--primary">[% loc('Switch emergency mode on') %]</button>
+  [% END %]
+</form>
+
+<h2>[% loc('Emergency types') %]</h2>
+<p>[% loc('Residents see these only while emergency mode is on. Change their names, email addresses and time limits like any other category.') %]</p>
+<ul>
+  [% FOR cat IN categories %]
+  <li><a href="[% c.uri_for_action('/admin/bodies/category', [ cat.body_id ], cat.category_safe) %]">[% cat.category_display | html %]</a> – [% cat.email | html %]</li>
+  [% END %]
+</ul>
+<p><a href="/emergency">[% loc('See the public emergency page') %]</a></p>
+
+[% INCLUDE 'admin/footer.html' %]

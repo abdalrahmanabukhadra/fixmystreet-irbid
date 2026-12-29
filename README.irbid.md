@@ -41,6 +41,11 @@ upstream can still be merged. It is free software under the
   start the report (type, location, photo) and keep it on the phone; it
   offers to finish and send it once back online. Pressing Send with no
   connection keeps the form and sends it when the signal returns.
+* Emergency mode: during floods, storms or snow a supervisor switches it
+  on in the admin (Emergency mode) with a short message. Every page then
+  shows the message and 911, five emergency types come first when
+  reporting (photo optional), and `/emergency` is a very light page for a
+  weak signal. Switched off, residents do not see those types.
 * No duplicates: after picking the type, open reports of the same type
   within 50 metres of the pin are shown, with «أؤيد البلاغ – المشكلة قائمة»
   ("I support this report, the problem is still there"). It adds one to that

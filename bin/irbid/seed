@@ -101,6 +101,24 @@ my @CATEGORIES = (
     { body => 'jsc', key => 'waste', state => 'staff', sla => 48,
       en => 'Waste piles / missed collection (Joint Services Council)', ar => 'تجمع النفايات (مجلس الخدمات المشتركة)',
       email => 'waste@jsc.irbid.example' },
+    # Emergency mode (FixMyStreet::Cobrand::Irbid, "Emergency mode"): shown
+    # to residents only while a supervisor has switched it on, first in the
+    # list, photo optional, 4-hour time limit.
+    { body => 'gim', key => 'flood', state => 'confirmed', sla => 4, emergency => 1,
+      en => 'Emergency: flooding or water on the road', ar => 'طارئ: فيضان أو مياه على الطريق',
+      email => 'emergency@gim.irbid.example' },
+    { body => 'gim', key => 'fallen', state => 'confirmed', sla => 4, emergency => 1,
+      en => 'Emergency: fallen tree or object blocking the road', ar => 'طارئ: شجرة أو جسم ساقط يغلق الطريق',
+      email => 'emergency@gim.irbid.example' },
+    { body => 'gim', key => 'collapse', state => 'confirmed', sla => 4, emergency => 1,
+      en => 'Emergency: road collapse, landslide or wall about to fall', ar => 'طارئ: انهيار طريق أو انجراف أو جدار آيل للسقوط',
+      email => 'emergency@gim.irbid.example' },
+    { body => 'gim', key => 'power', state => 'confirmed', sla => 4, emergency => 1,
+      en => 'Emergency: fallen electricity pole or wire', ar => 'طارئ: عمود أو سلك كهرباء ساقط',
+      email => 'emergency@gim.irbid.example' },
+    { body => 'gim', key => 'snow', state => 'confirmed', sla => 4, emergency => 1,
+      en => 'Emergency: snow or ice blocking the road', ar => 'طارئ: ثلوج أو جليد يغلق الطريق',
+      email => 'emergency@gim.irbid.example' },
 );
 
 # Residents answer these by tapping instead of typing; the report's title
@@ -140,6 +158,11 @@ my %QUESTIONS = (
         question('irbid_flooding', 'Is there water on the road?', @YES_NO),
     ],
 );
+# The same short question for every emergency category.
+$QUESTIONS{$_} = [
+    question('irbid_passable', 'Can cars get past?',
+        [ 'yes', 'Yes' ], [ 'hardly', 'With difficulty' ], [ 'no', 'No, the road is closed' ]),
+] foreach qw(flood fallen collapse power snow);
 
 my %contact;
 foreach my $c (@CATEGORIES) {
@@ -156,6 +179,8 @@ foreach my $c (@CATEGORIES) {
     $contact->set_extra_metadata(irbid_sla_hours => $c->{sla})
         unless $contact->get_extra_metadata('irbid_sla_hours');
     $contact->set_extra_metadata(irbid_category_key => $c->{key});
+    if ($c->{emergency}) { $contact->set_extra_metadata(irbid_emergency => 1) }
+    else { $contact->unset_extra_metadata('irbid_emergency') }
     if ($c->{state} eq 'confirmed') {
         $contact->set_extra_fields(@{ $QUESTIONS{$c->{key}} })
             unless @{ $contact->get_extra_fields };

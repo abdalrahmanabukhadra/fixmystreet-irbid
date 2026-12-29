@@ -1,0 +1,10 @@
+[%# Irbid: emergency mode banner on every page (see "Emergency mode" in
+    FixMyStreet::Cobrand::Irbid). %]
+[% emergency_message = c.cobrand.emergency_message %]
+[% IF emergency_message %]
+<div class="irbid-emergency" role="alert">
+  <p class="irbid-emergency__message"><strong>[% loc('Emergency') %]:</strong> [% emergency_message | html %]</p>
+  <p class="irbid-emergency__call">[% loc('If someone’s life is in danger, call 911 now.') %]</p>
+  <p><a class="irbid-emergency__link" href="/emergency">[% loc('Report an emergency or see the emergency reports') %]</a></p>
+</div>
+[% END %]
