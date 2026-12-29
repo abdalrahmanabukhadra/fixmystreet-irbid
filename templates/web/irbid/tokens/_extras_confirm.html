@@ -1,0 +1,5 @@
+[%# Irbid: after a report sent with an email to follow it
+    (follow_by_email in the cobrand). %]
+[% IF c.session.irbid_follow_sent AND c.session.irbid_follow_sent == report.id %]
+  <p class="irbid-follow-sent">[% loc('We have sent you an email. Click the link in it to get updates on this report.') %]</p>
+[% END %]

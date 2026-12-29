@@ -312,3 +312,13 @@ h1, h2, h3 {
   gap: 0.5em;
   .btn { flex: 1 1 10em; text-align: center; }
 }
+
+.irbid-follow {
+  margin-bottom: 1em;
+  label { font-weight: bold; }
+}
+.irbid-follow-sent {
+  background: $lime;
+  padding: 0.75em 1em;
+  border-radius: 4px;
+}

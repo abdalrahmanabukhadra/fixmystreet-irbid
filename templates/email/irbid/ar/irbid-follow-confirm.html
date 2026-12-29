@@ -1,0 +1,20 @@
+[%
+
+email_columns = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% only_column_style %]">
+  <h1 style="[% h1_style %]">أكّد رغبتك في متابعة بلاغك</h1>
+  <p style="[% p_style %]">اضغط على الزر أدناه لتصلك رسالة كلما تغيّرت حالة بلاغك «[% report.title | html %]» (رقم [% report.id %]).</p>
+  <p style="margin: 20px auto; text-align: center">
+    <a style="[% button_style %]" href="[% token_url %]">نعم، أرسل لي التحديثات</a>
+  </p>
+  <p style="[% p_style %]">لن نستخدم بريدك إلا لإخبارك عن هذا البلاغ، ولن يظهر على الموقع. إذا لم تطلب ذلك، فتجاهل هذه الرسالة.</p>
+</th>
+
+[% INCLUDE '_email_bottom.html' %]

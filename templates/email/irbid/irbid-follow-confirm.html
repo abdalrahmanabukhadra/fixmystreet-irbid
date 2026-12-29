@@ -1,0 +1,20 @@
+[%
+
+email_columns = 1;
+
+PROCESS '_email_settings.html';
+
+INCLUDE '_email_top.html';
+
+%]
+
+<th style="[% td_style %][% only_column_style %]">
+  <h1 style="[% h1_style %]">Confirm you want to follow your report</h1>
+  <p style="[% p_style %]">Click the button below to get an email whenever the status of your report “[% report.title | html %]” (number [% report.id %]) changes.</p>
+  <p style="margin: 20px auto; text-align: center">
+    <a style="[% button_style %]" href="[% token_url %]">Yes, send me updates</a>
+  </p>
+  <p style="[% p_style %]">We will only use your email to tell you about this report, and it is not shown on the site. If you did not ask for this, ignore this email.</p>
+</th>
+
+[% INCLUDE '_email_bottom.html' %]

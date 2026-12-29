@@ -18,6 +18,10 @@ T = {
     'We will tell you when the problem is fixed, and you can see all your reports in one place.': 'نُعلمك عند إصلاح المشكلة، وتجد كل بلاغاتك في مكان واحد.',
     'Please add a photo of the problem.': 'يرجى إضافة صورة للمشكلة.',
     'Please pick an answer.': 'يرجى اختيار إجابة.',
+    # following a report by email without an account
+    'Email me updates on this report (optional)': 'أرسل لي تحديثات هذا البلاغ بالبريد الإلكتروني (اختياري)',
+    'We will only use it to tell you about this report. You will get an email to confirm first.': 'لن نستخدمه إلا لإخبارك عن هذا البلاغ. ستصلك رسالة لتأكيده أولاً.',
+    'We have sent you an email. Click the link in it to get updates on this report.': 'أرسلنا لك رسالة بالبريد الإلكتروني. اضغط على الرابط فيها لتصلك تحديثات هذا البلاغ.',
     # official report export (OfficialReport controller)
     'Official report of unresolved problems': 'تقرير رسمي بالمشكلات غير المحلولة',
     'Move and zoom the map to the area you want, then export its unresolved reports to hand to the municipality, the local council or the education directorate.': 'حرّك الخريطة وكبّرها على المنطقة التي تريدها، ثم صدّر بلاغاتها غير المحلولة لتسليمها للبلدية أو المجلس المحلي أو مديرية التربية.',

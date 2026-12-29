@@ -26,6 +26,7 @@ use Scalar::Util qw(blessed);
 use DateTime::Format::Pg;
 use Path::Tiny;
 use URI;
+use mySociety::EmailUtil;
 use FixMyStreet;
 
 sub site_key { 'irbid' }
@@ -308,6 +309,53 @@ sub report_new_munge_after_insert {
     my $c = $self->{c} or return;
     my @mine = ($report->id, @{ $c->session->{irbid_my_reports} || [] });
     $c->session->{irbid_my_reports} = [ grep { defined } @mine[0..19] ];
+    $self->follow_by_email($report);
+}
+
+=head2 Following a report by email, without an account
+
+On the last step a resident who has not signed in can give an email address
+(C<irbid_follow_email>). After the report is saved, an unconfirmed
+"updates on this report" alert is made for that address and a confirmation
+email is sent (C<irbid-follow-confirm>); the link in it confirms the alert,
+using core's alert tokens (C</A/...>). The address is not shown on the
+report and the report stays anonymous.
+
+=cut
+
+sub follow_email_param {
+    my ($self, $c) = @_;
+    return if $c->user_exists;
+    my $email = lc( $c->get_param('irbid_follow_email') // '' );
+    $email =~ s/\s+//g;
+    return $email;
+}
+
+sub follow_by_email {
+    my ($self, $report) = @_;
+    my $c = $self->{c} or return;
+    my $email = $self->follow_email_param($c) or return;
+    return unless mySociety::EmailUtil::is_valid_email($email);
+
+    my $user = $c->model('DB::User')->find_or_create({ email => $email });
+    my $alert = $c->model('DB::Alert')->find_or_create({
+        user => $user,
+        alert_type => 'new_updates',
+        parameter => $report->id,
+        cobrand => $self->moniker,
+        cobrand_data => '',
+        lang => $c->stash->{lang_code},
+    });
+    return if $alert->confirmed;
+
+    my $token = $c->model('DB::Token')->create({
+        scope => 'alert',
+        data => { id => $alert->id, type => 'subscribe' },
+    });
+    $c->stash->{token_url} = $c->uri_for_email( '/A', $token->token );
+    $c->stash->{report} = $report;
+    $c->send_email( 'irbid-follow-confirm.txt', { to => $email } );
+    $c->session->{irbid_follow_sent} = $report->id;
 }
 
 =head2 Status rules
@@ -409,6 +457,9 @@ sub report_check_for_errors {
     my ($self, $c) = @_;
     $self->fill_in_title_and_detail($c);
     my %errors = $self->SUPER::report_check_for_errors($c);
+    my $follow = $self->follow_email_param($c);
+    $errors{irbid_follow_email} = _('Please check your email address is correct')
+        if $follow && !mySociety::EmailUtil::is_valid_email($follow);
     $errors{photo} = _('Please add a photo of the problem.')
         if $self->photo_needed($c) && !$c->stash->{upload_fileid};
     return %errors;

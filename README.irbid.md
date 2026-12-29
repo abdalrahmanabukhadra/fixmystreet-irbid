@@ -33,7 +33,9 @@ upstream can still be merged. It is free software under the
 * Pins outside Irbid Qasabah District are refused with an explanation.
 * Three types of problem: potholes and road damage, rainwater drains, and
   waste piles or missed collection.
-* Email updates when the report changes; an "is it fixed?" email after it is
+* Email updates when the report changes, also without an account: an
+  optional email box on the last step (confirmed by a link, not shown on the
+  site); an "is it fixed?" email after it is
   marked fixed, with the option to reopen it.
 * No duplicates: after picking the type, open reports of the same type
   within 50 metres of the pin are shown, with «أؤيد البلاغ – المشكلة قائمة»

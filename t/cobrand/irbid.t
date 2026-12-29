@@ -154,6 +154,30 @@ FixMyStreet::override_config {
         $someone->get("/photo/$rid.0.jpeg");
         is $someone->res->code, 404, 'and cannot fetch it';
         $report->delete;
+
+        # Following it by email, still without an account.
+        $send->(%fields, upload_fileid => $photo, irbid_follow_email => 'not an email');
+        $mech->content_contains('الرجاء التحقق من أن عنوان البريد الإلكتروني صحيح', 'a bad address is refused');
+        $mech->clear_emails_ok;
+        $send->(%fields, upload_fileid => $photo, irbid_follow_email => ' Follower@Example.org ');
+        like $mech->uri->path, qr{^/report/confirmation/}, 'sent';
+        $mech->content_contains('اضغط على الرابط فيها لتصلك تحديثات هذا البلاغ', 'told to check their email');
+        my $followed = FixMyStreet::DB->resultset('Problem')->search(undef, { order_by => { -desc => 'id' } })->first;
+        ok $followed->anonymous, 'the report stays anonymous';
+        isnt $followed->user->email, 'follower@example.org', 'and is not under their address';
+        my $alert = FixMyStreet::DB->resultset('Alert')->search({
+            alert_type => 'new_updates', parameter => $followed->id })->first;
+        is $alert->user->email, 'follower@example.org';
+        ok !$alert->confirmed, 'not until they click the link';
+        my $email = $mech->get_email;
+        is $email->header('To'), 'follower@example.org';
+        like $mech->get_text_body_from_email($email), qr/رقم @{[ $followed->id ]}/, 'Arabic email naming the report';
+        my $link = $mech->get_link_from_email($email);
+        $mech->get_ok($link);
+        $alert->discard_changes;
+        ok $alert->confirmed, 'confirmed by the link';
+        $alert->delete;
+        $followed->delete;
     };
 
     subtest 'category body names are translated with the right body' => sub {

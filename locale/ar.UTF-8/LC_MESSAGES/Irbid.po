@@ -644,6 +644,9 @@ msgstr "تعديل البلاغ %d"
 msgid "Email me a link or text me a code to sign in"
 msgstr "أرسل لي رابطًا بالبريد أو رمزًا برسالة نصية لتسجيل الدخول"
 
+msgid "Email me updates on this report (optional)"
+msgstr "أرسل لي تحديثات هذا البلاغ بالبريد الإلكتروني (اختياري)"
+
 msgid ""
 "Enable <strong>Open311 update-sending</strong> if the endpoint will send and receive\n"
 "          updates to existing reports. If you're not sure, it probably does not, so leave this unchecked.\n"
@@ -2338,11 +2341,17 @@ msgstr "نجمع أقل قدر ممكن من البيانات الشخصية ل�
 msgid "We found more than one match for that location."
 msgstr "وجدنا أكثر من نتيجة لهذا الموقع."
 
+msgid "We have sent you an email. Click the link in it to get updates on this report."
+msgstr "أرسلنا لك رسالة بالبريد الإلكتروني. اضغط على الرابط فيها لتصلك تحديثات هذا البلاغ."
+
 msgid "We send it to the council on your behalf"
 msgstr "نرسله إلى الجهة المختصة نيابةً عنك"
 
 msgid "We show up to ten matches, please try a different search if yours is not here."
 msgstr "نعرض حتى عشر نتائج؛ إن لم تجد ما تبحث عنه جرّب بحثًا آخر."
+
+msgid "We will only use it to tell you about this report. You will get an email to confirm first."
+msgstr "لن نستخدمه إلا لإخبارك عن هذا البلاغ. ستصلك رسالة لتأكيده أولاً."
 
 msgid "We will tell you when the problem is fixed, and you can see all your reports in one place."
 msgstr "نُعلمك عند إصلاح المشكلة، وتجد كل بلاغاتك في مكان واحد."
