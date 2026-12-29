@@ -600,7 +600,8 @@ FixMyStreet::override_config {
         $mech->get_ok('/');
         $mech->content_contains('أمطار غزيرة', 'banner with the message');
         $mech->content_contains('911');
-        like $categories->(), qr/طارئ: فيضان.*حفرة/s, 'on: emergency types come first';
+        $mech->get_ok('/report/new?latitude=32.556&longitude=35.85');
+        like $mech->content, qr/طارئ: فيضان.*حفرة/s, 'on: emergency types come first';
         $send->(irbid_passable => 'no');
         like $mech->uri->path, qr{^/report/confirmation/}, 'sent without a photo';
         my $report = FixMyStreet::DB->resultset('Problem')->search(undef, { order_by => { -desc => 'id' } })->first;
