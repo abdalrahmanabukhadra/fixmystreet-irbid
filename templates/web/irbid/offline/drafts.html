@@ -1,0 +1,26 @@
+[%# Irbid: core's list of drafts made offline, translated. ~%]
+[% INCLUDE 'header.html' %]
+
+<h1>[% loc('Reports waiting to be sent') %]</h1>
+
+<p>[% loc('These reports were kept on your phone while you had no connection. Tap “Continue” to check and send one, or “Delete” to remove it.') %]</p>
+
+<div>
+    <ul class="item-list item-list--reports" id="offline_draft_list">
+    </ul>
+    <template id="draft-item">
+        <li class="item-list__item irbid-draft" data-id="">
+        <img height="60" width="90" src="" alt="" data-template-field="photo" class="hidden">
+        <div class="irbid-draft__text">
+        <h3 class="item-list__heading" data-template-field="title"></h3>
+        <small><span data-template-field="location" dir="ltr"></span><span data-template-field="date"></span></small>
+        </div>
+        <div class="irbid-draft__actions">
+        <button class="btn js-continue-draft">[% loc('Continue') %]</button>
+        <button class="fake-link js-delete-draft" data-confirm="[% loc('Are you sure you wish to delete this draft report?') %]">[% loc('Delete') %]</button>
+        </div>
+        </li>
+    </template>
+</div>
+
+[% INCLUDE 'footer.html' %]

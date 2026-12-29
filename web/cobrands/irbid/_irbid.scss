@@ -322,3 +322,30 @@ h1, h2, h3 {
   padding: 0.75em 1em;
   border-radius: 4px;
 }
+
+.irbid-offline__types { margin-bottom: 1em; }
+.irbid-offline__locate { text-align: center; }
+.irbid-draft {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  .irbid-draft__text { flex: 1; }
+  .irbid-draft__actions { text-align: center; }
+}
+
+// The "continue your saved report" box on the home page (core's offline
+// drafts): core's red with a white button made the button text unreadable.
+#front-main .draft-info-box p {
+  background-color: $lime;
+  color: $brand;
+  border-radius: 4px;
+  font-weight: bold;
+  .btn { margin-top: 0.5em; }
+}
+.irbid-offline-wait {
+  background: #fff4d6;
+  border: 2px solid #e0a800;
+  padding: 0.75em 1em;
+  border-radius: 4px;
+  font-weight: bold;
+}

@@ -5,7 +5,7 @@ fixmystreet.offlineReporting = (function() {
         if (ts) {
             var b = ts.split(/\D+/);
             var d = new Date(Date.UTC(b[0], --b[1], b[2], b[3], b[4], b[5], b[6]));
-            ts = new Intl.DateTimeFormat(undefined, { timeStyle: 'short', dateStyle: 'long' }).format(d);
+            ts = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { timeStyle: 'short', dateStyle: 'long' }).format(d);
             $("#draft_save_message").removeClass("hidden").find("span").text(ts);
         } else {
             $("#draft_save_message").addClass("hidden").find("span").text("");
@@ -35,7 +35,7 @@ fixmystreet.offlineReporting = (function() {
                 var loc = draft.latitude ? '(' + draft.latitude + ',' + draft.longitude + '), ' : '';
                 var b = draft.saved.split(/\D+/);
                 var d = new Date(Date.UTC(b[0], --b[1], b[2], b[3], b[4], b[5], b[6]));
-                var ts = new Intl.DateTimeFormat(undefined, { timeStyle: 'short', dateStyle: 'long' }).format(d);
+                var ts = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { timeStyle: 'short', dateStyle: 'long' }).format(d);
 
                 var $entry = $(tpl);
                 $entry.find('[data-template-field="title"]').text(draft.title);
@@ -119,11 +119,13 @@ fixmystreet.offlineReporting = (function() {
 
     function removeDraftPhoto(file) {
         loadDraft().then(function(draft) {
+            // Only store a draft that had this photo: resetting the form after
+            // saving removes the photos from Dropzone, and storing then would
+            // leave an empty draft in the list.
             if (file.name in draft.photos) {
                 delete draft.photos[file.name];
+                return storeDraft(undefined, draft);
             }
-
-            return storeDraft(undefined, draft);
         });
     }
 
@@ -205,11 +207,11 @@ fixmystreet.offlineReporting = (function() {
         $("input[name=latitude]").val(draft.latitude);
         $("input[name=longitude]").val(draft.longitude);
         if (draft.longitude || draft.latitude) {
-            $("#offline_geolocate span").text("Update location");
-            $('#offline_geolocate_location').text('Location stored: (' + draft.latitude + ',' + draft.longitude + ')');
+            $("#offline_geolocate span").text(translation_strings.offline_update_location);
+            $('#offline_geolocate_location').text(translation_strings.offline_location_stored.replace('%s', '(' + draft.latitude + ',' + draft.longitude + ')'));
         } else {
             $('#offline_geolocate_location').text('');
-            $("#offline_geolocate span").text("Use my location");
+            $("#offline_geolocate span").text(translation_strings.offline_use_location);
         }
         $("input[name=title]").val(draft.title);
         $("textarea[name=detail]").val(draft.detail);
@@ -222,7 +224,7 @@ fixmystreet.offlineReporting = (function() {
         $("input[name=latitude]").val('');
         $("input[name=longitude]").val('');
         $('#offline_geolocate_location').text('');
-        $("#offline_geolocate span").text("Use my location");
+        $("#offline_geolocate span").text(translation_strings.offline_use_location);
         $("input[name=title]").val('');
         $("textarea[name=detail]").val('');
         updateDraftSavedTimestamp(null);
@@ -397,8 +399,8 @@ fixmystreet.offlineReporting = (function() {
             var lon = pos.coords.longitude.toFixed(6);
             $("input[name=latitude]").val(lat);
             $("input[name=longitude]").val(lon);
-            $("#offline_geolocate span").text("Update location");
-            $('#offline_geolocate_location').text('Location stored: (' + lat + ',' + lon + ')');
+            $("#offline_geolocate span").text(translation_strings.offline_update_location);
+            $('#offline_geolocate_location').text(translation_strings.offline_location_stored.replace('%s', '(' + lat + ',' + lon + ')'));
             updateDraft();
          },
 

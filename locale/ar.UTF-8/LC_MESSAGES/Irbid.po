@@ -400,6 +400,9 @@ msgstr "حسب الفئة"
 msgid "Calendar hours from when the report is received. Reports still open after this time are emailed to the coordinator as overdue, and escalated to supervisors later. Leave empty for no time limit."
 msgstr "ساعات متواصلة (تشمل العطل) تبدأ من وقت استلام البلاغ. البلاغات التي تبقى مفتوحة بعد انتهاء المهلة تُرسل إلى المنسق بالبريد على أنها متأخرة، ثم تُصعَّد إلى المشرفين لاحقًا. اتركه فارغًا إن لم تكن هناك مهلة."
 
+msgid "Cancel"
+msgstr "إلغاء"
+
 #, c-format
 msgid "Can’t use the map to start a report? <a href=\"%s\" rel=\"nofollow\">Skip this step</a>"
 msgstr "لا يمكنك استخدام الخريطة؟ <a href=\"%s\" rel=\"nofollow\">تخطَّ هذه الخطوة</a>"
@@ -467,6 +470,12 @@ msgstr "تصغير الخريطة"
 msgid "Confirmed: "
 msgstr "تاريخ التأكيد: "
 
+msgid "Continue"
+msgstr "متابعة"
+
+msgid "Continue draft report"
+msgstr "أكمل البلاغ وأرسله"
+
 msgid "Continue draft report..."
 msgstr "متابعة مسودة البلاغ..."
 
@@ -530,6 +539,9 @@ msgstr "إيقاف التحقق بخطوتين"
 msgid "Default to creating reports/updates as the council"
 msgstr "إنشاء البلاغات والتحديثات باسم الجهة المختصة افتراضيًا"
 
+msgid "Delete"
+msgstr "حذف"
+
 msgid "Delete theme"
 msgstr "احذف المظهر"
 
@@ -582,6 +594,9 @@ msgstr "العنوان المعروض"
 msgid "Done"
 msgstr "تم"
 
+msgid "Don’t worry: start your report here. It is kept on your phone, with the photo and the location, and you can send it when you are connected again."
+msgstr "لا تقلق: ابدأ بلاغك هنا. سيُحفظ على هاتفك مع الصورة والموقع، ويمكنك إرساله عند عودة الاتصال."
+
 msgid "Down one"
 msgstr "إلى الأسفل"
 
@@ -618,6 +633,9 @@ msgstr "مكرر للبلاغ"
 
 msgid "Edge of the road"
 msgstr "طرف الطريق"
+
+msgid "Edit"
+msgstr "تعديل"
 
 msgid "Edit report category"
 msgstr "عدل تصنيف البلاغ"
@@ -936,6 +954,9 @@ msgstr "يبدو أنك غير متصل بالإنترنت الآن. لا بأس
 msgid "It’s on its way to the council right now."
 msgstr "البلاغ في طريقه إلى الجهة المختصة الآن."
 
+msgid "Keep it on my phone"
+msgstr "احفظه على هاتفي"
+
 msgid "Label"
 msgstr "العنوان"
 
@@ -969,6 +990,10 @@ msgstr "حدد موقع المشكلة على الخريطة"
 
 msgid "Location"
 msgstr "الموقع"
+
+#, c-format
+msgid "Location stored: %s"
+msgstr "حُفظ الموقع: %s"
 
 msgid "Log in with email/text"
 msgstr "تسجيل الدخول بالبريد الإلكتروني أو رسالة نصية"
@@ -1076,6 +1101,12 @@ msgstr "بلا مجموعة"
 
 msgid "No account needed. Your name and contact details are not taken."
 msgstr "لا حاجة إلى حساب، ولا نطلب اسمك أو أي وسيلة تواصل."
+
+msgid "No connection right now"
+msgstr "لا يوجد اتصال الآن"
+
+msgid "No connection. Keep this page open: your report will be sent by itself when the connection is back."
+msgstr "لا يوجد اتصال. أبقِ هذه الصفحة مفتوحة، وسيُرسل بلاغك تلقائياً عند عودة الاتصال."
 
 msgid "No council selected"
 msgstr "لم تُحدَّد جهة"
@@ -1583,7 +1614,7 @@ msgid "Reports saved offline."
 msgstr "حُفظت البلاغات على الجهاز."
 
 msgid "Reports waiting to be sent"
-msgstr "البلاغات في انتظار الإرسال"
+msgstr "بلاغات تنتظر الإرسال"
 
 msgid "Reports with photos in them tend to get fixed more quickly"
 msgstr "البلاغات المرفقة بصور تُعالج عادةً بشكل أسرع"
@@ -1800,6 +1831,9 @@ msgstr "تجمّع مياه"
 
 msgid "Start a new offline report"
 msgstr "ابدأ بلاغًا جديدًا دون اتصال"
+
+msgid "Start a report"
+msgstr "ابدأ بلاغاً"
 
 msgid "Start a report with a photo"
 msgstr "التقط صورة للمشكلة وابدأ البلاغ"
@@ -2049,6 +2083,9 @@ msgstr "لا تظهر هذه الصور للعامة حتى توافق عليه�
 msgid "These problems of the same type have already been reported within 50 metres of your pin. If yours is one of them, tap “I support this report” instead of sending it again."
 msgstr "هذه مشكلات من النوع نفسه سبق الإبلاغ عنها على بُعد 50 متراً من موقعك. إذا كانت مشكلتك واحدة منها، اضغط «أؤيد البلاغ» بدلاً من إرسالها مرة أخرى."
 
+msgid "These reports were kept on your phone while you had no connection. Tap “Continue” to check and send one, or “Delete” to remove it."
+msgstr "حُفظت هذه البلاغات على هاتفك عندما لم يكن هناك اتصال. اضغط «متابعة» لمراجعة البلاغ وإرساله، أو «حذف» لإزالته."
+
 msgid ""
 "These settings are for bodies that use Open311 (or other back-end integration) to receive problem reports.<br>\n"
 "           <strong>You don't need to set them if the Send Method is email.</strong>.\n"
@@ -2167,6 +2204,10 @@ msgstr "مهلة الإصلاح (بالساعات)"
 msgid "To"
 msgstr "إلى"
 
+#, c-format
+msgid "To continue draft%s enter its location."
+msgstr "لإكمال البلاغ%s حدّد موقعه."
+
 msgid "To limit this collection of fields to a single cobrand, select it here."
 msgstr "لقصر مجموعة الحقول هذه على نسخة موقع واحدة، اخترها هنا."
 
@@ -2238,6 +2279,9 @@ msgstr "عُلّم التحديث كمُرسل."
 
 msgid "Update has been marked to be skipped from sending."
 msgstr "عُلّم التحديث لتجاوز إرساله."
+
+msgid "Update location"
+msgstr "حدّث الموقع"
 
 msgid "Update message"
 msgstr "رسالة التحديث"
@@ -2378,6 +2422,9 @@ msgstr "ما نوع النفايات؟"
 msgid "When sent:"
 msgstr "وقت الإرسال:"
 
+msgid "When you are connected again, open the site: it will offer to finish and send it."
+msgstr "عند عودة الاتصال افتح الموقع، وسيعرض عليك إكمال البلاغ وإرساله."
+
 msgid "Where is it?"
 msgstr "أين هي؟"
 
@@ -2442,6 +2489,9 @@ msgstr "لا يمكن تغيير اسم الفئة إلى اسم فئة موجو
 #, c-format
 msgid "You have <a id=\"oFN\" href=\"\"><span>%s</span> saved to submit</a>."
 msgstr "لديك <a id=\"oFN\" href=\"\"><span>%s</span> محفوظة للإرسال</a>."
+
+msgid "You have a draft report made while offline:"
+msgstr "لديك بلاغ محفوظ على هاتفك منذ انقطاع الاتصال:"
 
 msgid "You have already attached files to this report.  Note that you can attach a maximum of 3 to this report (if you try to upload more, the oldest will be removed)."
 msgstr "أرفقت ملفات بهذا البلاغ مسبقًا. يمكنك إرفاق 3 ملفات كحد أقصى (إذا رفعت المزيد، سيُحذف الأقدم)."

@@ -146,3 +146,56 @@ window.jQuery && jQuery(function($){
         this.href = '/official-report?' + $.param(params);
     });
 });
+
+// Continuing a report kept on the phone while offline (core's offline drafts,
+// /report/new?restoreDraft=<id>): the draft's title is the type tapped on the
+// offline page (templates/web/irbid/offline/fallback.html), so pick the
+// category with that name once the list has loaded.
+window.jQuery && jQuery(function($){
+    var id = new URLSearchParams(location.search).get('restoreDraft');
+    if (!id || !window.idbKeyval) { return; }
+    idbKeyval.get('draftOfflineReports').then(function(drafts) {
+        var draft = drafts && drafts[id];
+        if (!draft || !draft.title) { return; }
+        var tries = 0;
+        (function pick() {
+            var $label = $('#form_category_fieldset label').filter(function() {
+                return $.trim($(this).text()) === draft.title;
+            }).first();
+            if ($label.length) {
+                var $input = $('#' + $label.attr('for'));
+                if (!$input.prop('checked')) { $input.prop('checked', true).trigger('change'); }
+            } else if (tries++ < 40) {
+                setTimeout(pick, 250);
+            }
+        })();
+    });
+});
+
+// Pressing Send with no connection: keep the filled-in form on the page and
+// send it by itself as soon as the phone is back online, instead of showing
+// the browser's error page (which would lose the answers).
+(function(){
+    var waiting = null;
+    document.addEventListener('submit', function(e) {
+        var form = e.target;
+        if (!form || !form.getAttribute || form.getAttribute('id') !== 'mapForm' || navigator.onLine !== false) { return; }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var note = document.querySelector('.js-irbid-offline-wait');
+        if (note) {
+            note.hidden = false;
+            note.scrollIntoView({ block: 'center' });
+        }
+        if (waiting) { return; }
+        var submitter = e.submitter;
+        waiting = function() {
+            window.removeEventListener('online', waiting);
+            waiting = null;
+            if (note) { note.hidden = true; }
+            if (form.requestSubmit) { form.requestSubmit(submitter || undefined); }
+            else { form.submit(); }
+        };
+        window.addEventListener('online', waiting);
+    }, true);
+})();

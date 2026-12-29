@@ -535,6 +535,19 @@ FixMyStreet::override_config {
         $p->delete;
     };
 
+    subtest 'offline page: tap the type, no typing' => sub {
+        $mech->get_ok('/offline/fallback');
+        $mech->content_contains('لا يوجد اتصال الآن');
+        $mech->content_contains('name="irbid_offline_type"');
+        $mech->content_contains('value="حفرة"', 'the category names, as on the report form');
+        $mech->content_lacks('Summarise the problem', 'no title to type');
+        $mech->content_contains('احفظه على هاتفي');
+        $mech->get_ok('/offline/drafts');
+        $mech->content_contains('بلاغات تنتظر الإرسال');
+        $mech->get_ok('/');
+        $mech->content_contains('لديك بلاغ محفوظ على هاتفك', 'continue box translated');
+    };
+
     subtest 'official report of unresolved problems' => sub {
         $mech->log_out_ok;
         my ($open) = $mech->create_problems_for_body(1, $body->id, 'Still open', {

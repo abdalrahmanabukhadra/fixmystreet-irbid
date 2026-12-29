@@ -37,6 +37,10 @@ upstream can still be merged. It is free software under the
   optional email box on the last step (confirmed by a link, not shown on the
   site); an "is it fixed?" email after it is
   marked fixed, with the option to reopen it.
+* Works with a weak signal: with no connection the site shows a page to
+  start the report (type, location, photo) and keep it on the phone; it
+  offers to finish and send it once back online. Pressing Send with no
+  connection keeps the form and sends it when the signal returns.
 * No duplicates: after picking the type, open reports of the same type
   within 50 metres of the pin are shown, with «أؤيد البلاغ – المشكلة قائمة»
   ("I support this report, the problem is still there"). It adds one to that

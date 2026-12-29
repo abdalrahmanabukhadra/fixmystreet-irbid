@@ -1,0 +1,86 @@
+[%# Irbid: core's offline page (shown by the service worker when there is no
+    connection), with the three types to tap instead of a title and
+    description to type. The type is kept as the draft's title; when the draft
+    is continued online, web/cobrands/irbid/js.js picks that type. Field names
+    and ids are core's, used by web/cobrands/fixmystreet/offline_report.js. ~%]
+[% SET bodyclass = "offlinepage" ~%]
+[% INCLUDE 'header.html' %]
+
+<div class="irbid-offline">
+<h1>[% loc('No connection right now') %]</h1>
+
+<p>[% loc('Don’t worry: start your report here. It is kept on your phone, with the photo and the location, and you can send it when you are connected again.') %]</p>
+
+<ul class="item-list item-list--reports" id="offline_list"></ul>
+<div id="offline_clear"></div>
+
+<div id="offline_drafts" class="hidden">
+    <h2>[% loc('Reports waiting to be sent') %]</h2>
+    <ul class="item-list item-list--reports" id="offline_draft_list">
+    </ul>
+    <template id="draft-item">
+        <li class="item-list__item irbid-draft" data-id="">
+        <img height="60" width="90" src="" alt="" data-template-field="photo" class="hidden">
+        <div class="irbid-draft__text">
+        <h3 class="item-list__heading" data-template-field="title"></h3>
+        <small><span data-template-field="location" dir="ltr"></span><span data-template-field="date"></span></small>
+        </div>
+        <div class="irbid-draft__actions">
+        <button class="btn btn--small js-edit-draft">[% loc('Edit') %]</button>
+        <button class="fake-link js-delete-draft" data-confirm="[% loc('Are you sure you wish to delete this draft report?') %]">[% loc('Delete') %]</button>
+        </div>
+        </li>
+    </template>
+</div>
+
+<div id="offline_form">
+    <h2>[% loc('Start a report') %]</h2>
+    <fieldset class="irbid-choices irbid-offline__types">
+        <legend>[% loc('What is the problem?') %]</legend>
+        [% FOR type IN c.cobrand.offline_types %]
+        <input type="radio" class="irbid-choice" name="irbid_offline_type" id="irbid_offline_type_[% loop.index %]" value="[% type | html %]">
+        <label class="irbid-choice__label" for="irbid_offline_type_[% loop.index %]">[% type | html %]</label>
+        [% END %]
+    </fieldset>
+    <form id="offline_report">
+        <input name=id type=hidden />
+        <input name=latitude type=hidden />
+        <input name=longitude type=hidden />
+        <input name=title type=hidden id="form_title" />
+        <textarea name=detail id="form_detail" hidden></textarea>
+        <p class="irbid-offline__locate">
+        <button id=offline_geolocate class="btn btn--block">[% INCLUDE 'around/geolocate_link_icon.html' %]<span>[% loc('Use my location') %]</span></button>
+        <small id=offline_geolocate_location dir="ltr"></small>
+        </p>
+        <div id="form_photos" class="dropzone"></div>
+    </form>
+    <p id="draft_save_message" class="hidden"><small>[% tprintf(loc('Draft report saved on %s'), '<span></span>') %]</small></p>
+    <p class="submit-and-cancel">
+        <button class="btn btn--primary btn--block js-save-draft">[% loc('Keep it on my phone') %]</button>
+    </p>
+    <p class="irbid-send__note">[% loc('When you are connected again, open the site: it will offer to finish and send it.') %]</p>
+</div>
+</div>
+
+<script nonce="[% csp_nonce %]">
+(function(){
+    // Tapping a type stores it as the draft's title (core saves the draft on
+    // "input" in the form). Editing a draft shows its type again.
+    var title = document.getElementById('form_title');
+    var radios = document.querySelectorAll('input[name=irbid_offline_type]');
+    radios.forEach(function(r) {
+        r.addEventListener('change', function() {
+            title.value = r.value;
+            title.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    });
+    function sync() {
+        radios.forEach(function(r) { r.checked = (r.value === title.value); });
+    }
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.js-edit-draft, .js-save-draft')) { setTimeout(sync, 300); }
+    });
+})();
+</script>
+
+[% INCLUDE 'footer.html' %]

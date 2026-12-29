@@ -19,12 +19,12 @@
         %]
 
         <div class="hidden js-continue-draft draft-info-box">
-            <p>You have a draft report made while offline:<br>
-            <a href="#" class="btn continue-draft-btn">Continue draft report</a>
+            <p>[% loc('You have a draft report made while offline:') %]<br>
+            <a href="#" class="btn continue-draft-btn">[% loc('Continue draft report') %]</a>
         </div>
         <div class="hidden js-setting-location-for-draft draft-info-box">
-            <p>To continue draft<span class="js-draft-name"></span> enter its location.<br>
-            <a href="/" class="btn">Cancel</a>
+            <p>[% tprintf(loc('To continue draft%s enter its location.'), '<span class="js-draft-name"></span>') %]<br>
+            <a href="/" class="btn">[% loc('Cancel') %]</a>
         </div>
 
 

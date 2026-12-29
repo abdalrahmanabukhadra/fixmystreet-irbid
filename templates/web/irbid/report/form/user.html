@@ -16,6 +16,7 @@
         <input type="email" class="form-control" name="irbid_follow_email" id="irbid_follow_email" value="[% c.get_param('irbid_follow_email') | html %]" autocomplete="email" inputmode="email" dir="ltr">
         <p class="irbid-send__note">[% loc('We will only use it to tell you about this report. You will get an email to confirm first.') %]</p>
     </div>
+    <p class="irbid-offline-wait js-irbid-offline-wait" hidden role="status">[% loc('No connection. Keep this page open: your report will be sent by itself when the connection is back.') %]</p>
     <button name="report_anonymously" value="yes" class="btn btn--primary btn--block btn--final irbid-send js-new-report-submit" data-disable>[% loc('Send the report') %]</button>
     <p class="irbid-send__note">[% loc('No account needed. Your name and contact details are not taken.') %]</p>
     <p class="irbid-or"><span>[% loc('or') %]</span></p>

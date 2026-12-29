@@ -312,6 +312,22 @@ sub report_new_munge_after_insert {
     $self->follow_by_email($report);
 }
 
+=head2 offline_types
+
+The names of the municipality's public categories, in the page's language,
+for the offline page (templates/web/irbid/offline/fallback.html). Tapping
+one keeps it as the draft's title; continuing the draft online picks the
+category with that name (web/cobrands/irbid/js.js).
+
+=cut
+
+sub offline_types {
+    my $self = shift;
+    my $body = $self->body or return [];
+    my @contacts = $body->contacts->search({ state => 'confirmed' }, { order_by => 'category' })->all;
+    return [ map { $_->category_display } @contacts ];
+}
+
 =head2 Following a report by email, without an account
 
 On the last step a resident who has not signed in can give an email address
